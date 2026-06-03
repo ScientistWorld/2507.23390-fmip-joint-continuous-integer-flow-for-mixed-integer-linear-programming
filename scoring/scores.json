@@ -1,0 +1,14 @@
+{
+  "experiments": {
+    "fixed_charge_core": {
+      "results": {
+        "greedy": {
+          "mean_primal_gap": 0.9841643425791778,
+          "mean_relative_gap": 0.01083632449055856,
+          "mean_constraint_violation": 0.0,
+          "feasible_rate": 1.0
+        }
+      }
+    }
+  }
+}
