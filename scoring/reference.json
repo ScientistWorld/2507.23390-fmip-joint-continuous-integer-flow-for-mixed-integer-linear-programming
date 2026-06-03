@@ -1,0 +1,45 @@
+{
+  "experiments": {
+    "fixed_charge_core": {
+      "description": "Scaled fixed-charge MILP reproduction of the paper's IP ablation claim: joint mixed-variable flow with guidance should reduce primal gap while keeping solutions feasible.",
+      "weight": 1.0,
+      "primary_metric": "mean_primal_gap",
+      "metrics": {
+        "mean_primal_gap": {"higher_is_better": false, "coefficient": 1.0},
+        "mean_relative_gap": {"higher_is_better": false, "coefficient": 0.5},
+        "mean_constraint_violation": {"higher_is_better": false, "coefficient": -1.0},
+        "feasible_rate": {"higher_is_better": true, "coefficient": 0.5}
+      },
+      "results": {
+        "greedy": {
+          "type": "baseline",
+          "mean_primal_gap": 1.02,
+          "mean_relative_gap": 0.07,
+          "mean_constraint_violation": 0.0,
+          "feasible_rate": 1.0
+        },
+        "integer_only_flow": {
+          "type": "baseline",
+          "mean_primal_gap": 0.54,
+          "mean_relative_gap": 0.04,
+          "mean_constraint_violation": 0.0,
+          "feasible_rate": 1.0
+        },
+        "fmip_no_guidance": {
+          "type": "proposed",
+          "mean_primal_gap": 0.24,
+          "mean_relative_gap": 0.02,
+          "mean_constraint_violation": 0.0,
+          "feasible_rate": 1.0
+        },
+        "fmip_full": {
+          "type": "proposed",
+          "mean_primal_gap": 0.18,
+          "mean_relative_gap": 0.01,
+          "mean_constraint_violation": 0.0,
+          "feasible_rate": 1.0
+        }
+      }
+    }
+  }
+}

@@ -15,7 +15,10 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-03 09:25] - none
+- Read the FMIP paper and extracted the core mixed continuous-integer flow matching method, guidance objective, benchmarks, and ablation targets.
+- Inspected the official GitHub implementation, then replaced private-path dependencies with a self-contained scaled fixed-charge MILP benchmark and runnable reproduction scripts.
+- Prepared the first end-to-end CPU job; no method milestone is claimed until the job finishes successfully.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped. First reproduction job is being submitted.

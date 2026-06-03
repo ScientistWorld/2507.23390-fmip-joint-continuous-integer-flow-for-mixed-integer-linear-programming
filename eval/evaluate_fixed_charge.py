@@ -1,0 +1,66 @@
+"""Evaluate prediction artifacts for the fixed-charge MILP benchmark."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+
+from data.fixed_charge_milp import evaluate_solution, load_instances
+
+
+def read_predictions(path: str | Path) -> dict[str, dict]:
+    preds = {}
+    with Path(path).open("r", encoding="utf-8") as f:
+        for line in f:
+            item = json.loads(line)
+            preds[item["id"]] = item
+    return preds
+
+
+def summarize(data_path: str, pred_path: str) -> dict[str, float]:
+    instances = load_instances(data_path, "test")
+    preds = read_predictions(pred_path)
+    rows = []
+    for inst in instances:
+        pred = preds[inst["id"]]
+        rows.append(evaluate_solution(inst, pred["y"], pred["x"]))
+    return {
+        "mean_primal_gap": float(np.mean([r["primal_gap"] for r in rows])),
+        "mean_relative_gap": float(np.mean([r["relative_gap"] for r in rows])),
+        "mean_constraint_violation": float(np.mean([r["constraint_violation"] for r in rows])),
+        "feasible_rate": float(np.mean([r["is_feasible"] for r in rows])),
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--data", default="data/fixed_charge_instances.jsonl")
+    parser.add_argument("--fmip", default="outputs/fmip_predictions.jsonl")
+    parser.add_argument("--integer-only", default="outputs/integer_only_predictions.jsonl")
+    parser.add_argument("--no-guidance", default="outputs/no_guidance_predictions.jsonl")
+    parser.add_argument("--greedy", default="outputs/greedy_predictions.jsonl")
+    parser.add_argument("--output", default="scoring/scores.json")
+    args = parser.parse_args()
+
+    results = {}
+    paths = {
+        "fmip_full": args.fmip,
+        "fmip_no_guidance": args.no_guidance,
+        "integer_only_flow": args.integer_only,
+        "greedy": args.greedy,
+    }
+    for name, path in paths.items():
+        if Path(path).exists():
+            results[name] = summarize(args.data, path)
+
+    scores = {"experiments": {"fixed_charge_core": {"results": results}}}
+    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+    with Path(args.output).open("w", encoding="utf-8") as f:
+        json.dump(scores, f, indent=2)
+
+
+if __name__ == "__main__":
+    main()

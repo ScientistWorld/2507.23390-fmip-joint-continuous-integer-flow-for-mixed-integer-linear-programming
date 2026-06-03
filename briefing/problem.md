@@ -1,17 +1,13 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can a learned heuristic produce high-quality complete assignments for mixed-integer linear programs, including both discrete and continuous decision variables, so that a solver or evaluator can quickly obtain low-gap feasible primal solutions?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+MILPs are central to scheduling, allocation, network design, and supply-chain planning, but exact solution can be slow. Better primal heuristics can reduce search effort and provide useful feasible decisions under tight time budgets.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system returns complete mixed-variable assignments with low objective gap to the best known solution, low or zero constraint violation, and useful performance beyond simple heuristics that ignore the coupling between binary and continuous variables.

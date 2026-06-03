@@ -10,5 +10,30 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+mkdir -p checkpoints outputs
+
+python -m method.fmip_repro.train_and_sample \
+  --data data/fixed_charge_instances.jsonl \
+  --checkpoint checkpoints/fmip_fixed_charge.pt \
+  --output outputs/fmip_predictions.jsonl \
+  --variant full \
+  --epochs "${FMIP_EPOCHS:-80}" \
+  --batch-size 64
+
+python -m method.fmip_repro.train_and_sample \
+  --data data/fixed_charge_instances.jsonl \
+  --checkpoint checkpoints/fmip_no_guidance.pt \
+  --output outputs/no_guidance_predictions.jsonl \
+  --variant no_guidance \
+  --epochs "${FMIP_EPOCHS:-80}" \
+  --batch-size 64
+
+python -m method.fmip_repro.train_and_sample \
+  --data data/fixed_charge_instances.jsonl \
+  --checkpoint checkpoints/integer_only_flow.pt \
+  --output outputs/integer_only_predictions.jsonl \
+  --variant integer_only \
+  --epochs "${FMIP_EPOCHS:-80}" \
+  --batch-size 64
+
+bash scripts/evaluate.sh

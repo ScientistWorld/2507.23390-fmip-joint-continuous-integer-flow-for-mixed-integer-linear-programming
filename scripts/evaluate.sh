@@ -26,5 +26,10 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+python -m eval.evaluate_fixed_charge \
+  --data data/fixed_charge_instances.jsonl \
+  --fmip outputs/fmip_predictions.jsonl \
+  --integer-only outputs/integer_only_predictions.jsonl \
+  --no-guidance outputs/no_guidance_predictions.jsonl \
+  --greedy outputs/greedy_predictions.jsonl \
+  --output scoring/scores.json
