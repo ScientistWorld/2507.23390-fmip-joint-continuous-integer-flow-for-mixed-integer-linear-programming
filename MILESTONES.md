@@ -21,4 +21,4 @@
 - Prepared the first end-to-end CPU job; no method milestone is claimed until the job finishes successfully.
 
 ## Stop Justification
-- Not stopped. First reproduction job is being submitted.
+- Completed at milestone `none`.
