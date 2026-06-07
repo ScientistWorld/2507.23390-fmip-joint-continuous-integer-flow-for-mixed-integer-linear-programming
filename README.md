@@ -135,6 +135,21 @@ Run `scripts/reproduce.sh` to generate the fixed train/validation/test split, tr
 
 </details>
 
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 15m | **GPU**: 0.0h
+- **Jobs**: 4 total (0 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-03 09:25] - none
+- Read the FMIP paper and extracted the core mixed continuous-integer flow matching method, guidance objective, benchmarks, and ablation targets.
+- Inspected the official GitHub implementation, then replaced private-path dependencies with a self-contained scaled fixed-charge MILP benchmark and runnable reproduction scripts.
+- Prepared the first end-to-end CPU job; no method milestone is claimed until the job finishes successfully.
+
+</details>
+
 
 ---
 
