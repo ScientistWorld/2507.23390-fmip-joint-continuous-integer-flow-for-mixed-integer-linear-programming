@@ -43,4 +43,4 @@
 - This strengthens the same fixed-charge core setting, so the milestone remains `core_claim` rather than `core_claim_plus`.
 
 ## Stop Justification
-- Stopping at `core_claim`. The environment is packaged and validated, and the longer run improved the reproduced core result. Higher milestones would require adding additional paper benchmark families or settings beyond the current scaled fixed-charge MILP gym.
+- Completed at milestone `core_claim`.
