@@ -2,7 +2,29 @@
   "experiments": {
     "fixed_charge_core": {
       "results": {
-        "greedy": {
+        "fmip_full": {
+          "mean_objective": 118.75659075283428,
+          "mean_primal_gap": 801.6788753269542,
+          "mean_relative_gap": 9.481236542188588,
+          "mean_constraint_violation": 7.693603760951687,
+          "feasible_rate": 0.025
+        },
+        "fmip_no_guidance": {
+          "mean_objective": 82.285787621125,
+          "mean_primal_gap": 3227.638848757209,
+          "mean_relative_gap": 37.72274745159427,
+          "mean_constraint_violation": 32.31791152657133,
+          "feasible_rate": 0.0
+        },
+        "integer_only_flow": {
+          "mean_objective": 97.34216747311572,
+          "mean_primal_gap": 57.95113535461767,
+          "mean_relative_gap": 0.58051487110758,
+          "mean_constraint_violation": 0.47047059402550745,
+          "feasible_rate": 0.9375
+        },
+        "sl_baseline": {
+          "mean_objective": 87.42225586362798,
           "mean_primal_gap": 0.9841643425791778,
           "mean_relative_gap": 0.01083632449055856,
           "mean_constraint_violation": 0.0,
