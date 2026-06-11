@@ -2,7 +2,7 @@
 
 ## Primary: fixed_charge_core
 Tests whether a learned heuristic can produce high-quality complete solutions on a mixed binary-continuous MILP benchmark.
-- **Metric**: `mean_primal_gap` (lower is better)
+- **Metric**: `mean_relative_gap` (lower is better). This is the scale-compatible analogue of the paper's GAP column for the synthetic fixed-charge benchmark.
 - **How to run**: `bash scripts/reproduce.sh`, then inspect `scoring/scores.json`.
 
 ## Constraint: fixed_charge_core

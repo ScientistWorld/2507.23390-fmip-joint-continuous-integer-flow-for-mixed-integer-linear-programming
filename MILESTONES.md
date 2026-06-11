@@ -38,7 +38,7 @@
 
 ### [2026-06-11 05:14] - core_claim
 - Job `b2a25188-e4f` completed successfully with the longer 220-epoch configuration.
-- Final reproduced scores: `fmip_full` mean relative gap `0.014`, mean primal gap `3.43`, mean objective `245.35`, mean constraint violation approximately `1.14e-6`, and feasible rate `1.0`.
+- Final reproduced scores: `fmip_full` primary mean relative gap `0.014`, mean primal gap `3.43`, mean objective `245.35`, mean constraint violation approximately `1.14e-6`, and feasible rate `1.0`.
 - Full FMIP outperformed the local baseline and ablations on the core metric while maintaining feasibility: `sl_baseline` relative gap `0.144`, `integer_only_flow` `0.139`, and `fmip_no_guidance` `0.036`.
 - This strengthens the same fixed-charge core setting, so the milestone remains `core_claim` rather than `core_claim_plus`.
 
