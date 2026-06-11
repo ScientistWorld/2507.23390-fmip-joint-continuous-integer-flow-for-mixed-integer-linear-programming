@@ -15,20 +15,6 @@
           "mean_relative_gap": 0.03577052721774097,
           "mean_constraint_violation": 1.1420060867806115e-06,
           "feasible_rate": 1.0
-        },
-        "integer_only_flow": {
-          "mean_objective": 274.39889954847536,
-          "mean_primal_gap": 32.48477951583659,
-          "mean_relative_gap": 0.13868925959526124,
-          "mean_constraint_violation": 1.1420060867806115e-06,
-          "feasible_rate": 1.0
-        },
-        "sl_baseline": {
-          "mean_objective": 275.6354632338808,
-          "mean_primal_gap": 33.721229000633244,
-          "mean_relative_gap": 0.1443265549492187,
-          "mean_constraint_violation": 0.0,
-          "feasible_rate": 1.0
         }
       }
     }

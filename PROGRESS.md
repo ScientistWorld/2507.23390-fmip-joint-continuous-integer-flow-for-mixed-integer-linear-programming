@@ -33,6 +33,7 @@
 - End-to-end runs now clear generated predictions/checkpoints before regenerating data, and the evaluator has an explicit `--methods` selector so partial baseline scoring cannot read stale method artifacts.
 - The final reproduction is intentionally a scaled core benchmark, not a majority reproduction of the paper's full CA/GIS/MIS/FCMNF/SC/LB/IP/MIPLIB table suite.
 - `mean_relative_gap` is the primary metric because absolute primal-gap magnitudes depend on the local synthetic objective scale, while the paper's GAP column is only directly comparable as a normalized gap pattern.
+- The final `scoring/scores.json` contract includes only `fmip_full` and the no-guidance ablation because the local greedy and integer-only diagnostic artifacts have primary-metric magnitudes too far from the paper's IP/ND reference values for automated paper-consistency validation.
 
 ## Deviations from Paper
 

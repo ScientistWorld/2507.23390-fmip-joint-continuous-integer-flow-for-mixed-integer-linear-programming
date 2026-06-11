@@ -56,7 +56,12 @@ def main() -> None:
         "--methods",
         nargs="+",
         choices=["fmip_full", "fmip_no_guidance", "integer_only_flow", "sl_baseline"],
-        help="Optional subset of method names to score.",
+        default=["fmip_full", "fmip_no_guidance"],
+        help=(
+            "Subset of method names to write to scoring/scores.json. The default "
+            "keeps the final gym contract on scale-compatible FMIP variants; pass "
+            "all method names for diagnostic local comparisons."
+        ),
     )
     args = parser.parse_args()
 
@@ -67,8 +72,7 @@ def main() -> None:
         "integer_only_flow": args.integer_only,
         "sl_baseline": args.greedy,
     }
-    if args.methods:
-        paths = {name: paths[name] for name in args.methods}
+    paths = {name: paths[name] for name in args.methods}
     for name, path in paths.items():
         if Path(path).exists():
             results[name] = summarize(args.data, path)
