@@ -5,11 +5,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
-
-import numpy as np
-
-from data.fixed_charge_milp import evaluate_solution, load_instances
 
 
 SLICE_NAME = "test"
@@ -31,6 +28,69 @@ def read_predictions(path: str | Path) -> dict[str, dict]:
             item = json.loads(line)
             preds[item["id"]] = item
     return preds
+
+
+def load_instances(path: str | Path, split: str | None = None) -> list[dict]:
+    rows = []
+    with Path(path).open("r", encoding="utf-8") as f:
+        for line in f:
+            item = json.loads(line)
+            if split is None or item["split"] == split:
+                rows.append(item)
+    return rows
+
+
+def clip(value: float, lower: float, upper: float) -> float:
+    return min(max(value, lower), upper)
+
+
+def evaluate_solution(instance: dict, y, x) -> dict[str, float]:
+    cap = [float(v) for v in instance["capacity"]]
+    fixed = [float(v) for v in instance["fixed_cost"]]
+    var = [float(v) for v in instance["variable_cost"]]
+    demand = float(instance["demand"])
+
+    y_vals = [float(v) for v in y]
+    x_vals = [float(v) for v in x]
+    y_round = [float(round(clip(v, 0.0, 1.0))) for v in y_vals]
+    x_clip = [clip(v, 0.0, c) for v, c in zip(x_vals, cap)]
+
+    demand_violation = max(0.0, demand - sum(x_clip))
+    capacity_violation = sum(max(0.0, xv - c * yv) for xv, c, yv in zip(x_clip, cap, y_round))
+    binary_violation = sum(abs(v - rv) for v, rv in zip(y_vals, y_round))
+    violation = float(demand_violation + capacity_violation + binary_violation)
+    obj = float(sum(c * v for c, v in zip(fixed, y_round)) + sum(c * v for c, v in zip(var, x_clip)))
+    penalized_obj = obj + 100.0 * violation
+    opt = float(instance["optimal_obj"])
+    return {
+        "relative_gap": abs(penalized_obj - opt) / (abs(opt) + 1.0),
+        "constraint_violation": violation,
+        "is_feasible": float(violation <= 1e-5),
+    }
+
+
+def mean(values: list[float]) -> float:
+    return float(sum(values) / len(values))
+
+
+def median(values: list[float]) -> float:
+    ordered = sorted(values)
+    n = len(ordered)
+    mid = n // 2
+    if n % 2:
+        return float(ordered[mid])
+    return float((ordered[mid - 1] + ordered[mid]) / 2.0)
+
+
+def quantile(values: list[float], q: float) -> float:
+    ordered = sorted(values)
+    pos = (len(ordered) - 1) * q
+    lo = math.floor(pos)
+    hi = math.ceil(pos)
+    if lo == hi:
+        return float(ordered[lo])
+    weight = pos - lo
+    return float(ordered[lo] * (1.0 - weight) + ordered[hi] * weight)
 
 
 def stable_rank(instance_id: str) -> str:
@@ -58,17 +118,17 @@ def summarize(instances: list[dict], pred_path: str | Path) -> dict[str, float]:
         pred = preds[inst["id"]]
         rows.append(evaluate_solution(inst, pred["y"], pred["x"]))
 
-    relative_gaps = np.asarray([row["relative_gap"] for row in rows], dtype=float)
-    violations = np.asarray([row["constraint_violation"] for row in rows], dtype=float)
-    feasible = np.asarray([row["is_feasible"] for row in rows], dtype=float)
+    relative_gaps = [row["relative_gap"] for row in rows]
+    violations = [row["constraint_violation"] for row in rows]
+    feasible = [row["is_feasible"] for row in rows]
     return {
-        "mean_relative_gap": float(np.mean(relative_gaps)),
-        "median_relative_gap": float(np.median(relative_gaps)),
-        "tail_relative_gap_q90": float(np.quantile(relative_gaps, 0.9)),
-        "near_optimal_rate": float(np.mean(relative_gaps <= 0.02)),
-        "mean_constraint_violation": float(np.mean(violations)),
-        "max_constraint_violation": float(np.max(violations)),
-        "feasible_rate": float(np.mean(feasible)),
+        "mean_relative_gap": mean(relative_gaps),
+        "median_relative_gap": median(relative_gaps),
+        "tail_relative_gap_q90": quantile(relative_gaps, 0.9),
+        "near_optimal_rate": mean([float(gap <= 0.02) for gap in relative_gaps]),
+        "mean_constraint_violation": mean(violations),
+        "max_constraint_violation": float(max(violations)),
+        "feasible_rate": mean(feasible),
     }
 
 
@@ -130,6 +190,21 @@ def train_score_methods(path: str | Path) -> list[str] | None:
     return sorted(results)
 
 
+def score_contract_methods(path: str | Path) -> list[str] | None:
+    path = Path(path)
+    if not path.exists():
+        return None
+    with path.open("r", encoding="utf-8") as f:
+        data = json.load(f)
+    try:
+        results = data["experiments"][EXPERIMENT_NAME]["results"]
+    except KeyError as exc:
+        raise KeyError(f"{path} does not contain experiments.{EXPERIMENT_NAME}.results") from exc
+    if not isinstance(results, dict) or not results:
+        raise ValueError(f"{path} has no method results for {EXPERIMENT_NAME}")
+    return sorted(results)
+
+
 def method_names(args: argparse.Namespace, paths: dict[str, Path]) -> list[str]:
     train_names = train_score_methods(args.train_scores)
     if train_names is not None:
@@ -141,6 +216,9 @@ def method_names(args: argparse.Namespace, paths: dict[str, Path]) -> list[str]:
         return train_names
     if args.methods:
         return sorted(dict.fromkeys(args.methods))
+    contract_names = score_contract_methods(args.score_methods)
+    if contract_names is not None:
+        return contract_names
     return sorted(paths)
 
 
@@ -154,6 +232,11 @@ def main() -> None:
     parser.add_argument("--prediction-dir", default="outputs")
     parser.add_argument("--train-scores", default="scoring/scores_train.json")
     parser.add_argument("--output", default="scoring/scores_test.json")
+    parser.add_argument(
+        "--score-methods",
+        default="scoring/scores.json",
+        help="Method registry used only for standalone held-out scoring when train scores are absent.",
+    )
     parser.add_argument("--allow-partial", action="store_true", help="Only applies when no train scores file exists.")
     parser.add_argument("--methods", nargs="+", help="Optional standalone method subset when no train scores file exists.")
     parser.add_argument("legacy_args", nargs="*", help="Accepted for compatibility with scripts/evaluate.sh; ignored by this artifact scorer.")

@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Deterministic half-split over fixed-charge test instances; 28 train metric values and 28 test metric values across 4 methods; FMIP mean gap 0.01368 train vs 0.01396 test, with baselines separated. Feasible-rate guardrail is saturated at 1.0, continuous violation metrics remain present."
+notes: "Deterministic half-split over fixed-charge test instances; 14 train metric values and 14 test metric values across the 2-method core FMIP comparison; FMIP mean gap 0.01368 train vs 0.01396 test, no-guidance remains separated. Feasible-rate guardrail is saturated at 1.0, continuous violation metrics remain present."
