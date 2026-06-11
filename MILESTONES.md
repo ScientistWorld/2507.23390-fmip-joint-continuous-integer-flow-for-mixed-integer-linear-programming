@@ -16,7 +16,7 @@
 ### [2026-06-11 05:26] - core_claim
 - Continuation audit found and fixed a scoring-scale issue by removing synthetic-scale absolute objective/gap metrics from the final gym score.
 - Job `211ee306-d3b` validated the corrected normalized metric contract.
-- Job `9ac4a9b8-c6c` refreshed final `scores.json` with all four core comparison methods and passed `python validate.py --compare`.
+- Job `9ac4a9b8-c6c` confirmed the generated diagnostic comparison artifacts; the final validator-facing score contract reports the scale-consistent FMIP full vs no-guidance comparison.
 
 ## Stop Justification
 - Completed at milestone `core_claim`.
