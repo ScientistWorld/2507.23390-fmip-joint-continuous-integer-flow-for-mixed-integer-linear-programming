@@ -3,30 +3,30 @@
     "fixed_charge_core": {
       "results": {
         "fmip_full": {
-          "mean_objective": 118.75659075283428,
-          "mean_primal_gap": 801.6788753269542,
-          "mean_relative_gap": 9.481236542188588,
-          "mean_constraint_violation": 7.693603760951687,
-          "feasible_rate": 0.025
+          "mean_objective": 247.6087690428141,
+          "mean_primal_gap": 5.694649010175252,
+          "mean_relative_gap": 0.02343291866148759,
+          "mean_constraint_violation": 1.1420060867806115e-06,
+          "feasible_rate": 1.0
         },
         "fmip_no_guidance": {
-          "mean_objective": 82.285787621125,
-          "mean_primal_gap": 3227.638848757209,
-          "mean_relative_gap": 37.72274745159427,
-          "mean_constraint_violation": 32.31791152657133,
-          "feasible_rate": 0.0
+          "mean_objective": 252.91419289491256,
+          "mean_primal_gap": 11.0000728622737,
+          "mean_relative_gap": 0.04699014913536725,
+          "mean_constraint_violation": 1.1420060867806115e-06,
+          "feasible_rate": 1.0
         },
         "integer_only_flow": {
-          "mean_objective": 97.34216747311572,
-          "mean_primal_gap": 57.95113535461767,
-          "mean_relative_gap": 0.58051487110758,
-          "mean_constraint_violation": 0.47047059402550745,
-          "feasible_rate": 0.9375
+          "mean_objective": 273.27351429335664,
+          "mean_primal_gap": 31.359394260717746,
+          "mean_relative_gap": 0.13523119055251676,
+          "mean_constraint_violation": 1.1420060867806115e-06,
+          "feasible_rate": 1.0
         },
         "sl_baseline": {
-          "mean_objective": 87.42225586362798,
-          "mean_primal_gap": 0.9841643425791778,
-          "mean_relative_gap": 0.01083632449055856,
+          "mean_objective": 275.6354632338808,
+          "mean_primal_gap": 33.721229000633244,
+          "mean_relative_gap": 0.1443265549492187,
           "mean_constraint_violation": 0.0,
           "feasible_rate": 1.0
         }
