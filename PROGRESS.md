@@ -8,6 +8,7 @@
 - The method now consumes the fixed-charge instances through generic MILP matrix fields (`A`, row bounds, variable bounds, objective coefficients) and uses separate integer-variable, continuous-variable, and constraint node embeddings with coefficient-weighted message passing.
 - Evaluation is method-agnostic and reads prediction artifacts from `outputs/`.
 - Continuation audit confirmed that the implementation is a recognizable scaled FMIP reproduction rather than a generic surrogate: it uses typed MILP graph message passing, mixed integer/continuous corruption paths, joint denoising heads, rate-style discrete sampling, continuous flow updates, and holistic objective/feasibility guidance.
+- Second continuation audit on 2026-06-11 restored the reset milestone to `core_claim`. The audit found no blocking implementation, evaluation, script, or deliverable issue. The main scope caveat remains that the reproduction covers a scaled fixed-charge MILP benchmark rather than the paper's full eight-benchmark solver-wrapper suite.
 
 ## Results
 
@@ -32,6 +33,7 @@
 
 - The official code release exists but assumes private dataset roots and heavy solver infrastructure. It was inspected for fidelity, but the runnable environment uses a scaled self-contained implementation.
 - The paper's printed integer guidance equation weights candidates by `exp(+f / psi)` even though the text says to minimize `f`. The implementation uses `exp(-f / psi)` to follow the stated minimization objective.
+- Local bare Python lacks `numpy`, so `scripts/evaluate.sh` is expected to run inside the packaged environment where `environment/setup.sh` installs `numpy`, `scipy`, and `torch`.
 - The workspace `README.md` appears as a modified character device; it is unrelated to this reproduction and is left untouched.
 - The initial synthetic benchmark was too easy for a simple fixed-charge greedy rule, so it was redesigned to create stronger fixed/variable cost trade-offs.
 - End-to-end runs now clear generated predictions/checkpoints before regenerating data, and the evaluator has an explicit `--methods` selector so partial baseline scoring cannot read stale method artifacts.
