@@ -4,6 +4,10 @@
 
 ## Progress Log
 
+### [2026-06-11 06:11] - core_claim_plus
+- Fixed a scoring-reference scale mismatch: `reference.json` now documents that the gym uses normalized local synthetic-benchmark gaps rather than directly comparable paper-table GAP units.
+- Re-ran `python validate.py` and `python validate.py --compare`; both passed.
+
 ### [2026-06-11 06:10] - core_claim_plus
 - Expanded the scored contract to include median gap, q90 tail gap, near-optimal rate, max violation, integer-only flow, and greedy baseline artifacts.
 - Verified deterministic visible/held-out split scoring: full FMIP keeps feasible rate 1.0 and improves mean relative gap over no-guidance on both slices (`0.0137` vs. `0.0350` train slice, `0.0140` vs. `0.0366` held-out slice).

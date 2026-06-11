@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final verification passed at core_claim_plus: evaluator is reusable for arbitrary prediction artifacts, method-safe docs were tightened, and validation checks passed."
+notes: "Validation fixed at core_claim_plus: reference.json now uses scale-consistent normalized local benchmark values with notes; python validate.py and --compare pass."

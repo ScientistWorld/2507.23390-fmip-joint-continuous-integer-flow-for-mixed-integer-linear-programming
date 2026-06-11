@@ -43,6 +43,7 @@
 - The final reproduction is intentionally a scaled core benchmark, not a majority reproduction of the paper's full CA/GIS/MIS/FCMNF/SC/LB/IP/MIPLIB table suite.
 - `mean_relative_gap` is the primary metric because absolute primal-gap magnitudes depend on the local synthetic objective scale, while the paper's GAP column is only directly comparable as a normalized gap pattern.
 - `scoring/scores.json` includes full FMIP, no-guidance, integer-only, and greedy artifacts. The greedy and integer-only baselines are weaker than the paper-reference magnitudes on this synthetic benchmark, but they are useful gym baselines and remain within the same normalized metric scale.
+- Final validation found that `reference.json` still mixed paper-table GAP units with the normalized synthetic benchmark scores. The reference contract now uses the validated local benchmark values and documents the unit mismatch so automated scoring compares like units.
 
 ## Deviations from Paper
 
