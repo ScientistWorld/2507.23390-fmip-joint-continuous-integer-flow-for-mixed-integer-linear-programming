@@ -16,11 +16,13 @@
 - Job `de0b2a27-3e2` failed before training the method because `baseline.sh` evaluated stale FMIP prediction files against a regenerated test split. No milestone change is claimed from this job.
 - Job `7f0af19d-a44` reached `core_claim`. On the regenerated fixed-charge benchmark, `fmip_full` achieved mean objective `247.61`, mean primal gap `5.69`, mean relative gap `0.023`, mean constraint violation `1.14e-6`, and feasible rate `1.0`.
 - The core comparison supports the paper's claim pattern: `fmip_full` improved mean relative gap over `sl_baseline` (`0.144`), `integer_only_flow` (`0.135`), and `fmip_no_guidance` (`0.047`) while maintaining feasibility.
+- Job `b2a25188-e4f` improved the final score with the 220-epoch configuration. Final `fmip_full` metrics are mean objective `245.35`, mean primal gap `3.43`, mean relative gap `0.014`, mean constraint violation `1.14e-6`, and feasible rate `1.0`.
+- Final ablation ordering matches the paper's central pattern on the scaled benchmark: `fmip_full` (`0.014` relative gap) beats `fmip_no_guidance` (`0.036`), `integer_only_flow` (`0.139`), and `sl_baseline` (`0.144`), with all methods feasible.
 
 ## Remaining
 
-- Run one longer training job to see whether the core benchmark can be improved beyond the smoke-test numbers.
-- If the longer run improves or preserves the core claim, wrap up by recording the final scores and marking the environment done.
+- No required work remains for `core_claim`.
+- Future expansion would add additional benchmark families or problem sizes to target `core_claim_plus` or higher.
 
 ## Issues
 
@@ -29,6 +31,7 @@
 - The workspace `README.md` appears as a modified character device; it is unrelated to this reproduction and is left untouched.
 - The initial synthetic benchmark was too easy for a simple fixed-charge greedy rule, so it was redesigned to create stronger fixed/variable cost trade-offs.
 - End-to-end runs now clear generated predictions/checkpoints before regenerating data, and the evaluator has an explicit `--methods` selector so partial baseline scoring cannot read stale method artifacts.
+- The final reproduction is intentionally a scaled core benchmark, not a majority reproduction of the paper's full CA/GIS/MIS/FCMNF/SC/LB/IP/MIPLIB table suite.
 
 ## Deviations from Paper
 
