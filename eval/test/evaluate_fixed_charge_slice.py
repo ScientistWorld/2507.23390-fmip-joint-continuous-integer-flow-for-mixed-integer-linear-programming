@@ -58,10 +58,17 @@ def summarize(instances: list[dict], pred_path: str | Path) -> dict[str, float]:
         pred = preds[inst["id"]]
         rows.append(evaluate_solution(inst, pred["y"], pred["x"]))
 
+    relative_gaps = np.asarray([row["relative_gap"] for row in rows], dtype=float)
+    violations = np.asarray([row["constraint_violation"] for row in rows], dtype=float)
+    feasible = np.asarray([row["is_feasible"] for row in rows], dtype=float)
     return {
-        "mean_relative_gap": float(np.mean([row["relative_gap"] for row in rows])),
-        "mean_constraint_violation": float(np.mean([row["constraint_violation"] for row in rows])),
-        "feasible_rate": float(np.mean([row["is_feasible"] for row in rows])),
+        "mean_relative_gap": float(np.mean(relative_gaps)),
+        "median_relative_gap": float(np.median(relative_gaps)),
+        "tail_relative_gap_q90": float(np.quantile(relative_gaps, 0.9)),
+        "near_optimal_rate": float(np.mean(relative_gaps <= 0.02)),
+        "mean_constraint_violation": float(np.mean(violations)),
+        "max_constraint_violation": float(np.max(violations)),
+        "feasible_rate": float(np.mean(feasible)),
     }
 
 
