@@ -1,0 +1,13 @@
+{
+  "experiments": {
+    "fixed_charge_core": {
+      "results": {
+        "sl_baseline": {
+          "mean_relative_gap": 0.1443265549492187,
+          "mean_constraint_violation": 0.0,
+          "feasible_rate": 1.0
+        }
+      }
+    }
+  }
+}
