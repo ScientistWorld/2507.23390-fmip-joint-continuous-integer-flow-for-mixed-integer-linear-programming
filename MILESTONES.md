@@ -1,8 +1,13 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
+
+### [2026-06-11 06:10] - core_claim_plus
+- Expanded the scored contract to include median gap, q90 tail gap, near-optimal rate, max violation, integer-only flow, and greedy baseline artifacts.
+- Verified deterministic visible/held-out split scoring: full FMIP keeps feasible rate 1.0 and improves mean relative gap over no-guidance on both slices (`0.0137` vs. `0.0350` train slice, `0.0140` vs. `0.0366` held-out slice).
+- Removed optimal mixed assignments from validation/test rows in the tracked dataset while preserving training labels and optimal objective values for gap scoring.
 
 ### [2026-06-11 05:32] - core_claim
 - Continued from a reset `method_runs` audit and re-read the method, data generator, evaluator, scripts, scoring files, and briefing.

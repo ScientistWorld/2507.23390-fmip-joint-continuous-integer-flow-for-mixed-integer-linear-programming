@@ -105,13 +105,16 @@ def tensorize(instances: list[dict], device: torch.device) -> dict[str, torch.Te
     def arr(key):
         return torch.tensor([i[key] for i in instances], dtype=torch.float32, device=device)
 
+    n_vars = len(instances[0]["capacity"])
+    y_values = [i.get("optimal_y", [0.0] * n_vars) for i in instances]
+    x_values = [i.get("optimal_x", [0.0] * n_vars) for i in instances]
     return {
         "capacity": arr("capacity"),
         "fixed": arr("fixed_cost"),
         "variable": arr("variable_cost"),
         "demand": torch.tensor([i["demand"] for i in instances], dtype=torch.float32, device=device),
-        "y": arr("optimal_y"),
-        "x": arr("optimal_x"),
+        "y": torch.tensor(y_values, dtype=torch.float32, device=device),
+        "x": torch.tensor(x_values, dtype=torch.float32, device=device),
         "A_y": torch.tensor([[row[: len(i["capacity"])] for row in i["A"]] for i in instances], dtype=torch.float32, device=device),
         "A_x": torch.tensor([[row[len(i["capacity"]) :] for row in i["A"]] for i in instances], dtype=torch.float32, device=device),
         "constraint_lower": torch.tensor([i["constraint_lower"] for i in instances], dtype=torch.float32, device=device),

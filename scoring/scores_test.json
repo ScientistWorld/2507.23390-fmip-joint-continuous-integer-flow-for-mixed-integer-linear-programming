@@ -26,6 +26,24 @@
           "mean_constraint_violation": 1.165878727533709e-06,
           "max_constraint_violation": 7.023655911098103e-06,
           "feasible_rate": 1.0
+        },
+        "integer_only_flow": {
+          "mean_relative_gap": 0.12841947944893314,
+          "median_relative_gap": 0.1160983723794506,
+          "tail_relative_gap_q90": 0.21345058650587473,
+          "near_optimal_rate": 0.02,
+          "mean_constraint_violation": 1.165878727533709e-06,
+          "max_constraint_violation": 7.023655911098103e-06,
+          "feasible_rate": 1.0
+        },
+        "sl_baseline": {
+          "mean_relative_gap": 0.14824201895217365,
+          "median_relative_gap": 0.1272113265242355,
+          "tail_relative_gap_q90": 0.2502434163193849,
+          "near_optimal_rate": 0.0,
+          "mean_constraint_violation": 0.0,
+          "max_constraint_violation": 0.0,
+          "feasible_rate": 1.0
         }
       }
     }

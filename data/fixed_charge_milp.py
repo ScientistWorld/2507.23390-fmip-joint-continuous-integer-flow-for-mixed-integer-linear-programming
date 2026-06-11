@@ -138,7 +138,13 @@ def generate_dataset(
     with output.open("w", encoding="utf-8") as f:
         for i in range(total):
             instance = make_instance(rng, i, n_facilities=n_facilities)
-            instance["split"] = split_name(i, n_train, n_valid)
+            split = split_name(i, n_train, n_valid)
+            instance["split"] = split
+            if split != "train":
+                # Public validation/test rows keep the optimum value for gap
+                # scoring but not the optimal mixed assignment itself.
+                instance.pop("optimal_y")
+                instance.pop("optimal_x")
             f.write(json.dumps(instance) + "\n")
 
 
