@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "GPU smoke test: generate fixed-charge MILP data, train graph-based FMIP plus no-guidance and integer-only ablations, run greedy baseline, evaluate all artifacts, and validate scores."
+milestone: method_runs
+notes: "Repaired GPU test: regenerate harder fixed-charge MILP data, train graph-based FMIP plus ablations with feasible decoding, evaluate all artifacts, and check whether full FMIP supports the core claim."

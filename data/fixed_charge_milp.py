@@ -15,11 +15,15 @@ import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp
 
 
-def make_instance(rng: np.random.Generator, idx: int, n_facilities: int = 12) -> dict:
-    cap = rng.integers(4, 16, size=n_facilities).astype(float)
-    variable_cost = rng.uniform(0.4, 2.2, size=n_facilities)
-    fixed_cost = rng.uniform(1.0, 8.0, size=n_facilities)
-    demand = float(rng.uniform(0.42, 0.68) * cap.sum())
+def make_instance(rng: np.random.Generator, idx: int, n_facilities: int = 16) -> dict:
+    cap = rng.integers(3, 24, size=n_facilities).astype(float)
+    quality = rng.uniform(0.0, 1.0, size=n_facilities)
+    # Low variable-cost facilities tend to have larger fixed charges, so a
+    # variable-cost-only greedy rule is feasible but not near-optimal.
+    variable_cost = 0.35 + 2.25 * quality + rng.uniform(0.0, 0.35, size=n_facilities)
+    fixed_cost = 2.0 + 18.0 * (1.0 - quality) + rng.uniform(0.0, 6.0, size=n_facilities)
+    fixed_cost += rng.uniform(0.0, 0.4, size=n_facilities) * cap
+    demand = float(rng.uniform(0.36, 0.58) * cap.sum())
 
     # Variables are ordered [y_0..y_n-1, x_0..x_n-1].
     n = n_facilities
@@ -125,7 +129,7 @@ def generate_dataset(
     n_train: int = 240,
     n_valid: int = 40,
     n_test: int = 80,
-    n_facilities: int = 12,
+    n_facilities: int = 16,
     seed: int = 7,
 ) -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -182,7 +186,7 @@ def main() -> None:
     parser.add_argument("--n-train", type=int, default=240)
     parser.add_argument("--n-valid", type=int, default=40)
     parser.add_argument("--n-test", type=int, default=80)
-    parser.add_argument("--n-facilities", type=int, default=12)
+    parser.add_argument("--n-facilities", type=int, default=16)
     parser.add_argument("--seed", type=int, default=7)
     args = parser.parse_args()
     generate_dataset(

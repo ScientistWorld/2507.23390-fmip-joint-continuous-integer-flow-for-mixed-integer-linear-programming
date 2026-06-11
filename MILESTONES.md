@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -20,5 +20,10 @@
 - Inspected the official GitHub implementation, then replaced private-path dependencies with a self-contained scaled fixed-charge MILP benchmark and runnable reproduction scripts.
 - Prepared the first end-to-end CPU job; no method milestone is claimed until the job finishes successfully.
 
+### [2026-06-11 05:01] - method_runs
+- Job `92fdcd59-98e` completed successfully: generated the fixed-charge benchmark, trained full FMIP plus no-guidance and integer-only ablations, wrote prediction artifacts, evaluated them, and passed `validate.py --compare`.
+- The results did not support the core claim: full FMIP had high constraint violation and worse primal gap than the simple baseline, while the baseline was too close to optimal for a useful benchmark.
+- Started a follow-up iteration adding feasible decoding/projection, removing holistic guidance from ablations that should not use it, and regenerating a harder fixed-charge benchmark.
+
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped. Current milestone is `method_runs`; core-claim reproduction still requires the repaired full FMIP run to beat baselines while maintaining feasibility.

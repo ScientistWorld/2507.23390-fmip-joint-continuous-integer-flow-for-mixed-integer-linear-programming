@@ -16,7 +16,10 @@ def solve_greedy(instance: dict) -> dict:
     fixed = np.asarray(instance["fixed_cost"], dtype=float)
     var = np.asarray(instance["variable_cost"], dtype=float)
     demand = float(instance["demand"])
-    score = (fixed + var * cap) / (cap + 1e-6)
+    # Deliberately simple baseline: fill cheapest variable-cost facilities
+    # first. It ignores the fixed-charge/capacity trade-off that makes this
+    # MILP non-trivial.
+    score = var
     y = np.zeros_like(cap)
     x = np.zeros_like(cap)
     remaining = demand

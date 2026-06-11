@@ -18,7 +18,9 @@ python -m method.fmip_repro.train_and_sample \
   --output outputs/fmip_predictions.jsonl \
   --variant full \
   --epochs "${FMIP_EPOCHS:-80}" \
-  --batch-size 64
+  --batch-size 64 \
+  --psi 0.1 \
+  --discrete-samples 32
 
 python -m method.fmip_repro.train_and_sample \
   --data data/fixed_charge_instances.jsonl \

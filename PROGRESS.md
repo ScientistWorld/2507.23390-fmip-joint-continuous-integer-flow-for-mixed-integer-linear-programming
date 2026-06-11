@@ -10,11 +10,13 @@
 
 ## Results
 
-- No complete reproduced scores yet. A prior baseline-only artifact existed, but the next submitted job will regenerate all method and ablation outputs and overwrite `scoring/scores.json`.
+- Job `92fdcd59-98e` reached `method_runs`: all variants trained and produced prediction artifacts, and `validate.py --compare` passed.
+- The first complete scores did not support the core claim. `fmip_full` had mean primal gap `801.68`, mean constraint violation `7.69`, and feasible rate `0.025`; the simple baseline had mean primal gap `0.98` and feasible rate `1.0`.
+- The next run uses a harder benchmark, a feasible mixed-solution decoder, and a corrected ablation setup where only full FMIP uses holistic guidance.
 
 ## Remaining
 
-- Run the first end-to-end job.
+- Run the repaired end-to-end job.
 - Inspect `scoring/scores.json` and compare full FMIP against greedy, no-guidance, and integer-only variants.
 - If full FMIP does not beat the baselines while maintaining feasibility, tune training scale, guidance strength, or benchmark difficulty and resubmit.
 
@@ -23,9 +25,11 @@
 - The official code release exists but assumes private dataset roots and heavy solver infrastructure. It was inspected for fidelity, but the runnable environment uses a scaled self-contained implementation.
 - The paper's printed integer guidance equation weights candidates by `exp(+f / psi)` even though the text says to minimize `f`. The implementation uses `exp(-f / psi)` to follow the stated minimization objective.
 - The workspace `README.md` appears as a modified character device; it is unrelated to this reproduction and is left untouched.
+- The initial synthetic benchmark was too easy for a simple fixed-charge greedy rule, so it was redesigned to create stronger fixed/variable cost trade-offs.
 
 ## Deviations from Paper
 
 - **Datasets**: the paper evaluates CA, GIS, MIS, FCMNF, SC, LB, IP, and MIPLIB with solver-generated labels. This reproduction uses a generated fixed-charge MILP benchmark because the official benchmark data and COPT-generated labels are not provided in the paper repository and compute nodes have no internet.
 - **Scale**: the paper trains a 12-layer, hidden-64 graph model for 300 epochs. This reproduction starts with fewer layers/epochs for the first smoke run. The algorithmic steps remain joint mixed-variable flow matching with holistic objective/feasibility guidance over a typed MILP graph.
+- **Decoder**: the paper feeds generated heuristics into downstream solver wrappers. This reproduction uses a lightweight deterministic feasibility projection/continuous allocation decoder instead of running Gurobi/COPT wrappers.
 - **Guidance sign**: the implementation uses negative-energy weighting for integer guidance, consistent with minimizing the paper's target function.

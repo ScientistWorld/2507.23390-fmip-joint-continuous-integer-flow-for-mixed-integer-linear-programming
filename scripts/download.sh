@@ -21,12 +21,10 @@ cd /home/user
 
 mkdir -p data data/downloads
 
-if [ ! -f data/fixed_charge_instances.jsonl ]; then
-  python -m data.fixed_charge_milp \
-    --output data/fixed_charge_instances.jsonl \
-    --n-train 240 \
-    --n-valid 40 \
-    --n-test 80 \
-    --n-facilities 12 \
-    --seed 7
-fi
+python -m data.fixed_charge_milp \
+  --output data/fixed_charge_instances.jsonl \
+  --n-train "${FMIP_N_TRAIN:-360}" \
+  --n-valid "${FMIP_N_VALID:-60}" \
+  --n-test "${FMIP_N_TEST:-100}" \
+  --n-facilities "${FMIP_N_FACILITIES:-16}" \
+  --seed 7

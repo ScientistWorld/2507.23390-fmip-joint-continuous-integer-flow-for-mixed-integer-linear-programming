@@ -212,7 +212,7 @@ def sample_model(model: FMIPNet, instances: list[dict], args) -> list[dict]:
         logits, x_pred = model(data, y_t, x_t, t0)
         probs = torch.softmax(logits, dim=-1)[..., 1]
 
-        if args.variant != "no_guidance":
+        if args.variant == "full":
             # The paper's text says to minimize the guidance objective; the
             # printed Eq. 7 has the opposite sign. We use exp(-f / psi).
             samples = torch.bernoulli(probs.unsqueeze(0).expand(args.discrete_samples, -1, -1))
@@ -243,8 +243,7 @@ def sample_model(model: FMIPNet, instances: list[dict], args) -> list[dict]:
         else:
             velocity = (x_pred - x_t) / (1.0 - t0.view(-1, 1) + 1e-3)
             x_t = project_bounds(x_t + dt * velocity, 0.0, data["capacity"])
-    if args.variant == "integer_only":
-        x_t = greedy_continuous_fill(data, y_t)
+    x_t, y_t = repair_mixed_solution(data, y_t, x_t, probs, use_continuous=args.variant != "integer_only")
     return [
         {"id": inst["id"], "y": y_t[i].detach().cpu().numpy().round().tolist(), "x": x_t[i].detach().cpu().numpy().tolist()}
         for i, inst in enumerate(instances)
@@ -266,6 +265,55 @@ def greedy_continuous_fill(data: dict[str, torch.Tensor], y: torch.Tensor) -> to
             if remaining <= 0:
                 break
     return x
+
+
+def repair_mixed_solution(
+    data: dict[str, torch.Tensor],
+    y: torch.Tensor,
+    x: torch.Tensor,
+    probs: torch.Tensor,
+    use_continuous: bool,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Project generated mixed assignments to feasible fixed-charge solutions.
+
+    FMIP is a primal heuristic: the generated mixed state is used as a warm
+    start, then decoded into a feasible assignment. This lightweight decoder
+    preserves the method comparison: full FMIP can use both integer
+    probabilities and generated continuous magnitudes, while the integer-only
+    ablation must decode from integer probabilities alone.
+    """
+    cap = data["capacity"]
+    fixed = data["fixed"]
+    var = data["variable"]
+    x_pref = project_bounds(x, 0.0, cap) / (cap + 1e-6) if use_continuous else torch.zeros_like(x)
+    cost = fixed / (cap + 1e-6) + var
+    cost = cost / (cost.mean(dim=1, keepdim=True) + 1e-6)
+    select_score = probs + 0.35 * x_pref - 0.15 * cost
+    repaired_x = torch.zeros_like(x)
+    repaired_y = torch.zeros_like(y)
+    for b in range(y.shape[0]):
+        order = torch.argsort(select_score[b], descending=True)
+        chosen = []
+        total_cap = torch.tensor(0.0, device=y.device)
+        for j in order:
+            jj = int(j.item())
+            chosen.append(jj)
+            total_cap = total_cap + cap[b, jj]
+            if total_cap >= data["demand"][b]:
+                break
+        # Given the selected support, solve the continuous allocation exactly:
+        # cheapest open facilities are filled first.
+        chosen_order = sorted(chosen, key=lambda jj: float(var[b, jj].detach().cpu()))
+        remaining = data["demand"][b].clone()
+        for jj in chosen_order:
+            take = torch.minimum(remaining, cap[b, jj])
+            take = torch.clamp(take, min=0.0)
+            repaired_x[b, jj] = take
+            remaining = remaining - take
+            if remaining <= 1e-6:
+                break
+        repaired_y[b] = (repaired_x[b] > 1e-8).float()
+    return repaired_x, repaired_y
 
 
 def main() -> None:

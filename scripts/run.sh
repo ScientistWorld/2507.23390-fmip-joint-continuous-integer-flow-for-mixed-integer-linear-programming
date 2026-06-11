@@ -13,6 +13,6 @@ set -e
 
 cd /home/user
 
-export FMIP_EPOCHS="${FMIP_EPOCHS:-80}"
+export FMIP_EPOCHS="${FMIP_EPOCHS:-120}"
 bash scripts/reproduce.sh
 python validate.py --compare
