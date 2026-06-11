@@ -16,51 +16,89 @@ import torch.nn.functional as F
 from data.fixed_charge_milp import load_instances
 
 
+def project_bounds(x: torch.Tensor, lower: torch.Tensor | float, upper: torch.Tensor) -> torch.Tensor:
+    if not torch.is_tensor(lower):
+        lower = torch.full_like(x, float(lower))
+    return torch.minimum(torch.maximum(x, lower), upper)
+
+
 class FMIPNet(nn.Module):
     def __init__(self, n_facilities: int, hidden_dim: int = 64, layers: int = 4):
         super().__init__()
         self.n = n_facilities
-        self.var_in = nn.Linear(8, hidden_dim)
-        self.con_in = nn.Linear(3, hidden_dim)
-        self.var_layers = nn.ModuleList([nn.Linear(2 * hidden_dim, hidden_dim) for _ in range(layers)])
-        self.con_layers = nn.ModuleList([nn.Linear(2 * hidden_dim, hidden_dim) for _ in range(layers)])
+        self.ivar_in = nn.Linear(7, hidden_dim)
+        self.cvar_in = nn.Linear(7, hidden_dim)
+        self.con_in = nn.Linear(5, hidden_dim)
+        self.ivar_layers = nn.ModuleList([nn.Linear(2 * hidden_dim, hidden_dim) for _ in range(layers)])
+        self.cvar_layers = nn.ModuleList([nn.Linear(2 * hidden_dim, hidden_dim) for _ in range(layers)])
+        self.con_layers = nn.ModuleList([nn.Linear(3 * hidden_dim, hidden_dim) for _ in range(layers)])
         self.y_head = nn.Linear(hidden_dim, 2)
         self.x_head = nn.Linear(hidden_dim, 1)
 
     def forward(self, features: dict[str, torch.Tensor], y_t: torch.Tensor, x_t: torch.Tensor, t: torch.Tensor):
         bsz, n = y_t.shape
-        t_var = t.view(bsz, 1, 1).expand(-1, n, 1)
-        static = torch.stack(
+        t_node = t.view(bsz, 1).expand(-1, n)
+        y_upper = features["var_upper_y"]
+        x_upper = features["var_upper_x"]
+        ivar_raw = torch.stack(
             [
-                features["fixed"],
-                features["variable"],
-                features["capacity"],
-                features["demand"].view(bsz, 1).expand(-1, n) / (features["capacity"].sum(1, keepdim=True) + 1e-6),
-                y_t,
-                x_t / (features["capacity"] + 1e-6),
-                t_var.squeeze(-1),
+                features["objective_y"],
+                features["var_lower_y"],
+                y_upper,
                 torch.ones_like(y_t),
+                torch.ones_like(y_t),
+                y_t,
+                t_node,
             ],
             dim=-1,
         )
-        var_h = torch.relu(self.var_in(static))
-        con_raw = torch.stack(
+        cvar_raw = torch.stack(
             [
-                features["demand"] / (features["capacity"].sum(1) + 1e-6),
-                (x_t.sum(1) - features["demand"]) / (features["capacity"].sum(1) + 1e-6),
-                t,
+                features["objective_x"],
+                features["var_lower_x"],
+                x_upper,
+                torch.ones_like(x_t),
+                torch.ones_like(x_t),
+                x_t / (x_upper + 1e-6),
+                t_node,
             ],
             dim=-1,
-        ).unsqueeze(1)
+        )
+        finite_lower = torch.isfinite(features["constraint_lower"]).float()
+        finite_upper = torch.isfinite(features["constraint_upper"]).float()
+        lower = torch.nan_to_num(features["constraint_lower"], neginf=0.0, posinf=0.0)
+        upper = torch.nan_to_num(features["constraint_upper"], neginf=0.0, posinf=0.0)
+        scale = features["capacity"].sum(1, keepdim=True) + 1e-6
+        con_raw = torch.stack(
+            [
+                lower / scale,
+                upper / scale,
+                finite_lower,
+                finite_upper,
+                t.view(bsz, 1).expand_as(lower),
+            ],
+            dim=-1,
+        )
+
+        ivar_h = torch.relu(self.ivar_in(ivar_raw))
+        cvar_h = torch.relu(self.cvar_in(cvar_raw))
         con_h = torch.relu(self.con_in(con_raw))
-        for v_layer, c_layer in zip(self.var_layers, self.con_layers):
-            con_msg = var_h.mean(dim=1, keepdim=True)
-            con_h = con_h + torch.relu(c_layer(torch.cat([con_h, con_msg], dim=-1)))
-            var_msg = con_h.expand(-1, n, -1)
-            var_h = var_h + torch.relu(v_layer(torch.cat([var_h, var_msg], dim=-1)))
-        y_logits = self.y_head(var_h)
-        x_pred = self.x_head(var_h).squeeze(-1) * features["capacity"]
-        return y_logits, torch.clamp(x_pred, 0.0, features["capacity"])
+        a_y = features["A_y"]
+        a_x = features["A_x"]
+        con_norm = (a_y.abs().sum(2, keepdim=True) + a_x.abs().sum(2, keepdim=True)).clamp_min(1.0)
+        y_norm = a_y.abs().sum(1).unsqueeze(-1).clamp_min(1.0)
+        x_norm = a_x.abs().sum(1).unsqueeze(-1).clamp_min(1.0)
+        for iy_layer, cx_layer, con_layer in zip(self.ivar_layers, self.cvar_layers, self.con_layers):
+            msg_y_to_con = torch.bmm(a_y, ivar_h) / con_norm
+            msg_x_to_con = torch.bmm(a_x, cvar_h) / con_norm
+            con_h = con_h + torch.relu(con_layer(torch.cat([con_h, msg_y_to_con, msg_x_to_con], dim=-1)))
+            msg_con_to_y = torch.bmm(a_y.transpose(1, 2), con_h) / y_norm
+            msg_con_to_x = torch.bmm(a_x.transpose(1, 2), con_h) / x_norm
+            ivar_h = ivar_h + torch.relu(iy_layer(torch.cat([ivar_h, msg_con_to_y], dim=-1)))
+            cvar_h = cvar_h + torch.relu(cx_layer(torch.cat([cvar_h, msg_con_to_x], dim=-1)))
+        y_logits = self.y_head(ivar_h)
+        x_pred = self.x_head(cvar_h).squeeze(-1) * x_upper
+        return y_logits, project_bounds(x_pred, 0.0, features["capacity"])
 
 
 def tensorize(instances: list[dict], device: torch.device) -> dict[str, torch.Tensor]:
@@ -74,6 +112,16 @@ def tensorize(instances: list[dict], device: torch.device) -> dict[str, torch.Te
         "demand": torch.tensor([i["demand"] for i in instances], dtype=torch.float32, device=device),
         "y": arr("optimal_y"),
         "x": arr("optimal_x"),
+        "A_y": torch.tensor([[row[: len(i["capacity"])] for row in i["A"]] for i in instances], dtype=torch.float32, device=device),
+        "A_x": torch.tensor([[row[len(i["capacity"]) :] for row in i["A"]] for i in instances], dtype=torch.float32, device=device),
+        "constraint_lower": torch.tensor([i["constraint_lower"] for i in instances], dtype=torch.float32, device=device),
+        "constraint_upper": torch.tensor([i["constraint_upper"] for i in instances], dtype=torch.float32, device=device),
+        "var_lower_y": torch.tensor([i["var_lower"][: len(i["capacity"])] for i in instances], dtype=torch.float32, device=device),
+        "var_upper_y": torch.tensor([i["var_upper"][: len(i["capacity"])] for i in instances], dtype=torch.float32, device=device),
+        "var_lower_x": torch.tensor([i["var_lower"][len(i["capacity"]) :] for i in instances], dtype=torch.float32, device=device),
+        "var_upper_x": torch.tensor([i["var_upper"][len(i["capacity"]) :] for i in instances], dtype=torch.float32, device=device),
+        "objective_y": torch.tensor([i["objective"][: len(i["capacity"])] for i in instances], dtype=torch.float32, device=device),
+        "objective_x": torch.tensor([i["objective"][len(i["capacity"]) :] for i in instances], dtype=torch.float32, device=device),
     }
 
 
@@ -93,19 +141,25 @@ def sample_training_state(batch: dict[str, torch.Tensor], only_discrete: bool):
     random_y = torch.randint(0, 2, y1.shape, device=y1.device).float()
     keep = (torch.rand(y1.shape, device=y1.device) < t.view(-1, 1)).float()
     y_t = keep * y1 + (1 - keep) * random_y
-    noise = torch.rand_like(x1) * batch["capacity"]
+    # FMIP uses a Gaussian-to-data continuous flow path. The fixed-charge
+    # benchmark has bounded variables, so sampled states are projected back to
+    # the MILP variable bounds after adding Gaussian noise.
+    noise = torch.randn_like(x1)
     x_t = x1 if only_discrete else t.view(-1, 1) * x1 + (1 - t.view(-1, 1)) * noise
+    x_t = project_bounds(x_t, 0.0, batch["capacity"])
     return y_t, x_t, t
 
 
 def target_value(features: dict[str, torch.Tensor], y: torch.Tensor, x: torch.Tensor, gamma: float):
-    cap = features["capacity"]
-    y = torch.clamp(y, 0.0, 1.0)
-    x = torch.clamp(x, 0.0, cap)
-    obj = (features["fixed"] * y + features["variable"] * x).sum(dim=1)
-    demand_v = torch.relu(features["demand"] - x.sum(dim=1))
-    cap_v = torch.relu(x - cap * y).sum(dim=1)
-    return obj + gamma * (demand_v.square() + cap_v.square())
+    y = project_bounds(y, features["var_lower_y"], features["var_upper_y"])
+    x = project_bounds(x, features["var_lower_x"], features["var_upper_x"])
+    obj = (features["objective_y"] * y + features["objective_x"] * x).sum(dim=1)
+    ax = torch.bmm(features["A_y"], y.unsqueeze(-1)).squeeze(-1) + torch.bmm(features["A_x"], x.unsqueeze(-1)).squeeze(-1)
+    lower = features["constraint_lower"]
+    upper = features["constraint_upper"]
+    lower_v = torch.where(torch.isfinite(lower), torch.relu(lower - ax), torch.zeros_like(ax))
+    upper_v = torch.where(torch.isfinite(upper), torch.relu(ax - upper), torch.zeros_like(ax))
+    return obj + gamma * (lower_v.square().sum(dim=1) + upper_v.square().sum(dim=1))
 
 
 def train(args) -> FMIPNet:
@@ -149,7 +203,7 @@ def sample_model(model: FMIPNet, instances: list[dict], args) -> list[dict]:
     data = tensorize(instances, device)
     bsz, n = data["y"].shape
     y_t = torch.randint(0, 2, (bsz, n), device=device).float()
-    x_t = torch.rand((bsz, n), device=device) * data["capacity"]
+    x_t = project_bounds(torch.randn((bsz, n), device=device), 0.0, data["capacity"])
     times = cosine_times(args.inference_steps, device)
     for k in range(args.inference_steps):
         t0 = times[k].expand(bsz)
@@ -164,7 +218,11 @@ def sample_model(model: FMIPNet, instances: list[dict], args) -> list[dict]:
             samples = torch.bernoulli(probs.unsqueeze(0).expand(args.discrete_samples, -1, -1))
             x_rep = x_pred.unsqueeze(0).expand(args.discrete_samples, -1, -1).reshape(-1, n)
             sample_flat = samples.reshape(-1, n)
-            features_rep = {key: val.repeat(args.discrete_samples, 1) if val.ndim == 2 else val.repeat(args.discrete_samples) for key, val in data.items() if key not in {"y", "x"}}
+            features_rep = {
+                key: val.repeat(args.discrete_samples, *([1] * (val.ndim - 1)))
+                for key, val in data.items()
+                if key not in {"y", "x"}
+            }
             score = target_value(features_rep, sample_flat, x_rep, args.gamma).view(args.discrete_samples, bsz)
             weights = torch.softmax(-score / args.psi, dim=0).unsqueeze(-1)
             probs = (weights * samples).sum(dim=0)
@@ -173,14 +231,18 @@ def sample_model(model: FMIPNet, instances: list[dict], args) -> list[dict]:
             y_soft = probs.detach()
             f = target_value(data, y_soft, x_guided, args.gamma).sum()
             grad = torch.autograd.grad(f, x_guided)[0]
-            x_pred = torch.clamp(x_pred - args.rho * grad, 0.0, data["capacity"])
+            x_pred = project_bounds(x_pred - args.rho * grad, 0.0, data["capacity"])
 
-        y_t = torch.bernoulli((1 - dt) * y_t + dt * probs).float()
+        rate_to_one = probs / (1.0 - t0.view(-1, 1) + 1e-3)
+        rate_to_zero = (1.0 - probs) / (1.0 - t0.view(-1, 1) + 1e-3)
+        flip_prob = torch.where(y_t > 0.5, rate_to_zero, rate_to_one) * dt
+        flips = torch.bernoulli(torch.clamp(flip_prob, 0.0, 1.0)).float()
+        y_t = torch.where(flips > 0.5, 1.0 - y_t, y_t)
         if args.variant == "integer_only":
             x_t = greedy_continuous_fill(data, y_t)
         else:
             velocity = (x_pred - x_t) / (1.0 - t0.view(-1, 1) + 1e-3)
-            x_t = torch.clamp(x_t + dt * velocity, 0.0, data["capacity"])
+            x_t = project_bounds(x_t + dt * velocity, 0.0, data["capacity"])
     if args.variant == "integer_only":
         x_t = greedy_continuous_fill(data, y_t)
     return [

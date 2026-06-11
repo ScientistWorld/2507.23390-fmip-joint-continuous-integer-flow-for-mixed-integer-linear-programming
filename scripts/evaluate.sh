@@ -32,4 +32,5 @@ python -m eval.evaluate_fixed_charge \
   --integer-only outputs/integer_only_predictions.jsonl \
   --no-guidance outputs/no_guidance_predictions.jsonl \
   --greedy outputs/greedy_predictions.jsonl \
-  --output scoring/scores.json
+  --output scoring/scores.json \
+  "$@"

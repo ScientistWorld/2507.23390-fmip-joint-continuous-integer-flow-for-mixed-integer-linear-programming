@@ -11,6 +11,6 @@ Tests whether low objective gap is achieved without violating the MILP constrain
 - **How to run**: `bash scripts/evaluate.sh` after prediction artifacts exist.
 
 ## Ablation: fixed_charge_core
-Tests whether the full system improves over variants that remove guidance or continuous-variable modeling.
+Tests whether the full system improves over variants that remove guidance or continuous-variable modeling. The local greedy method is scored as `sl_baseline`, a scaled proxy for the paper's supervised baseline slot.
 - **Metric**: `mean_relative_gap` (lower is better)
 - **How to run**: `bash scripts/method.sh` trains and writes all ablation prediction artifacts.

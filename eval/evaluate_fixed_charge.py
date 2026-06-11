@@ -28,6 +28,7 @@ def summarize(data_path: str, pred_path: str) -> dict[str, float]:
         pred = preds[inst["id"]]
         rows.append(evaluate_solution(inst, pred["y"], pred["x"]))
     return {
+        "mean_objective": float(np.mean([r["objective"] for r in rows])),
         "mean_primal_gap": float(np.mean([r["primal_gap"] for r in rows])),
         "mean_relative_gap": float(np.mean([r["relative_gap"] for r in rows])),
         "mean_constraint_violation": float(np.mean([r["constraint_violation"] for r in rows])),
@@ -43,6 +44,7 @@ def main() -> None:
     parser.add_argument("--no-guidance", default="outputs/no_guidance_predictions.jsonl")
     parser.add_argument("--greedy", default="outputs/greedy_predictions.jsonl")
     parser.add_argument("--output", default="scoring/scores.json")
+    parser.add_argument("--allow-partial", action="store_true", help="Score available artifacts without requiring every reference method.")
     args = parser.parse_args()
 
     results = {}
@@ -50,11 +52,13 @@ def main() -> None:
         "fmip_full": args.fmip,
         "fmip_no_guidance": args.no_guidance,
         "integer_only_flow": args.integer_only,
-        "greedy": args.greedy,
+        "sl_baseline": args.greedy,
     }
     for name, path in paths.items():
         if Path(path).exists():
             results[name] = summarize(args.data, path)
+        elif not args.allow_partial:
+            raise FileNotFoundError(f"Missing prediction artifact for {name}: {path}")
 
     scores = {"experiments": {"fixed_charge_core": {"results": results}}}
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)

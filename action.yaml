@@ -28,7 +28,7 @@
 #   notes: "Reproduced the core claim. Environment packaged."
 
 action: submit
-gpus: 0
+gpus: 1
 test: true
 milestone: none
-notes: "CPU smoke test: install deps, generate fixed-charge MILP data, train FMIP plus ablations, run greedy baseline, evaluate scores, and validate."
+notes: "GPU smoke test: generate fixed-charge MILP data, train graph-based FMIP plus no-guidance and integer-only ablations, run greedy baseline, evaluate all artifacts, and validate scores."

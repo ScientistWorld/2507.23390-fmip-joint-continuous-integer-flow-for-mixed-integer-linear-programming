@@ -58,7 +58,7 @@ def make_instance(rng: np.random.Generator, idx: int, n_facilities: int = 12) ->
     sol = np.asarray(result.x, dtype=float)
     y = np.rint(sol[:n]).astype(float)
     x = np.clip(sol[n:], 0.0, cap)
-    return {
+    instance = {
         "id": f"fc_{idx:05d}",
         "n_facilities": n,
         "capacity": cap.tolist(),
@@ -68,6 +68,47 @@ def make_instance(rng: np.random.Generator, idx: int, n_facilities: int = 12) ->
         "optimal_y": y.tolist(),
         "optimal_x": x.tolist(),
         "optimal_obj": float(c @ np.concatenate([y, x])),
+    }
+    instance.update(milp_matrix_fields(instance))
+    return instance
+
+
+def milp_matrix_fields(instance: dict) -> dict:
+    """Return the generic MILP tuple fields for a fixed-charge instance.
+
+    Variables are ordered [binary activation y_0..y_n-1, continuous
+    allocation x_0..x_n-1]. Constraints use lower/upper row bounds so the same
+    representation covers >= demand and <= capacity-coupling rows.
+    """
+    cap = np.asarray(instance["capacity"], dtype=float)
+    fixed = np.asarray(instance["fixed_cost"], dtype=float)
+    var = np.asarray(instance["variable_cost"], dtype=float)
+    demand = float(instance["demand"])
+    n = int(instance["n_facilities"])
+    rows = []
+    lower = []
+    upper = []
+    demand_row = np.zeros(2 * n)
+    demand_row[n:] = 1.0
+    rows.append(demand_row)
+    lower.append(demand)
+    upper.append(float("inf"))
+    for i in range(n):
+        row = np.zeros(2 * n)
+        row[i] = -cap[i]
+        row[n + i] = 1.0
+        rows.append(row)
+        lower.append(float("-inf"))
+        upper.append(0.0)
+    return {
+        "A": np.vstack(rows).tolist(),
+        "constraint_lower": lower,
+        "constraint_upper": upper,
+        "var_lower": np.zeros(2 * n).tolist(),
+        "var_upper": np.concatenate([np.ones(n), cap]).tolist(),
+        "objective": np.concatenate([fixed, var]).tolist(),
+        "integer_indices": list(range(n)),
+        "continuous_indices": list(range(n, 2 * n)),
     }
 
 
@@ -102,6 +143,8 @@ def load_instances(path: str | Path, split: str | None = None) -> list[dict]:
     with Path(path).open("r", encoding="utf-8") as f:
         for line in f:
             item = json.loads(line)
+            if "A" not in item:
+                item.update(milp_matrix_fields(item))
             if split is None or item["split"] == split:
                 rows.append(item)
     return rows
