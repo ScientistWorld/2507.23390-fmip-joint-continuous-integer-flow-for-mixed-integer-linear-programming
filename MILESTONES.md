@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -13,6 +13,10 @@
 - Full FMIP achieved lower mean relative gap (`0.014`) than no-guidance FMIP (`0.036`), integer-only flow (`0.139`), and greedy SL baseline (`0.144`) while keeping feasible rate `1.0`.
 - The result supports the paper's central claim pattern on the scaled benchmark: joint mixed-variable generation with holistic guidance improves primal solution quality without sacrificing feasibility.
 
+### [2026-06-11 05:26] - core_claim
+- Continuation audit found and fixed a scoring-scale issue by removing synthetic-scale absolute objective/gap metrics from the final gym score.
+- Job `211ee306-d3b` validated the corrected normalized metric contract.
+- Job `9ac4a9b8-c6c` refreshed final `scores.json` with all four core comparison methods and passed `python validate.py --compare`.
+
 ## Stop Justification
-- Continuation audit reset the active milestone to `method_runs`.
-- A scoring-scale issue was found and fixed: absolute objective and absolute primal-gap metrics were removed from the gym score because the scaled synthetic benchmark has different objective magnitudes from the paper's IP table. The next submitted job will rerun reproduction and validation before restoring `core_claim`.
+- Completed at milestone `core_claim`.

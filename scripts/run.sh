@@ -13,5 +13,6 @@ set -e
 
 cd /home/user
 
-bash scripts/evaluate.sh
+export FMIP_EPOCHS="${FMIP_EPOCHS:-220}"
+bash scripts/reproduce.sh
 python validate.py --compare

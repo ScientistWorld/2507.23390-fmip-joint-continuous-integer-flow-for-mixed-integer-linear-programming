@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: true
-milestone: method_runs
-notes: "Refresh scores.json with all core comparison methods under the corrected metric contract and run validate.py --compare."
+milestone: core_claim
+notes: "Core FMIP claim restored after audit fixes; corrected normalized scoring validated in jobs 211ee306-d3b and 9ac4a9b8-c6c."
