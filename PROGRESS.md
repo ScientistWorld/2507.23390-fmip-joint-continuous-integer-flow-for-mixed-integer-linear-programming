@@ -13,6 +13,7 @@
 - Job `92fdcd59-98e` reached `method_runs`: all variants trained and produced prediction artifacts, and `validate.py --compare` passed.
 - The first complete scores did not support the core claim. `fmip_full` had mean primal gap `801.68`, mean constraint violation `7.69`, and feasible rate `0.025`; the simple baseline had mean primal gap `0.98` and feasible rate `1.0`.
 - The next run uses a harder benchmark, a feasible mixed-solution decoder, and a corrected ablation setup where only full FMIP uses holistic guidance.
+- Job `de0b2a27-3e2` failed before training the method because `baseline.sh` evaluated stale FMIP prediction files against a regenerated test split. No milestone change is claimed from this job.
 
 ## Remaining
 
@@ -26,6 +27,7 @@
 - The paper's printed integer guidance equation weights candidates by `exp(+f / psi)` even though the text says to minimize `f`. The implementation uses `exp(-f / psi)` to follow the stated minimization objective.
 - The workspace `README.md` appears as a modified character device; it is unrelated to this reproduction and is left untouched.
 - The initial synthetic benchmark was too easy for a simple fixed-charge greedy rule, so it was redesigned to create stronger fixed/variable cost trade-offs.
+- End-to-end runs now clear generated predictions/checkpoints before regenerating data, and the evaluator has an explicit `--methods` selector so partial baseline scoring cannot read stale method artifacts.
 
 ## Deviations from Paper
 

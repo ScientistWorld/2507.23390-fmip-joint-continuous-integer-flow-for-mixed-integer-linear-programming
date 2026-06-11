@@ -23,6 +23,13 @@ def read_predictions(path: str | Path) -> dict[str, dict]:
 def summarize(data_path: str, pred_path: str) -> dict[str, float]:
     instances = load_instances(data_path, "test")
     preds = read_predictions(pred_path)
+    missing = [inst["id"] for inst in instances if inst["id"] not in preds]
+    if missing:
+        preview = ", ".join(missing[:5])
+        raise ValueError(
+            f"{pred_path} is missing predictions for {len(missing)} test instances "
+            f"(first missing IDs: {preview}). Regenerate predictions for the current data file."
+        )
     rows = []
     for inst in instances:
         pred = preds[inst["id"]]
@@ -45,6 +52,12 @@ def main() -> None:
     parser.add_argument("--greedy", default="outputs/greedy_predictions.jsonl")
     parser.add_argument("--output", default="scoring/scores.json")
     parser.add_argument("--allow-partial", action="store_true", help="Score available artifacts without requiring every reference method.")
+    parser.add_argument(
+        "--methods",
+        nargs="+",
+        choices=["fmip_full", "fmip_no_guidance", "integer_only_flow", "sl_baseline"],
+        help="Optional subset of method names to score.",
+    )
     args = parser.parse_args()
 
     results = {}
@@ -54,6 +67,8 @@ def main() -> None:
         "integer_only_flow": args.integer_only,
         "sl_baseline": args.greedy,
     }
+    if args.methods:
+        paths = {name: paths[name] for name in args.methods}
     for name, path in paths.items():
         if Path(path).exists():
             results[name] = summarize(args.data, path)

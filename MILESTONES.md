@@ -25,5 +25,10 @@
 - The results did not support the core claim: full FMIP had high constraint violation and worse primal gap than the simple baseline, while the baseline was too close to optimal for a useful benchmark.
 - Started a follow-up iteration adding feasible decoding/projection, removing holistic guidance from ablations that should not use it, and regenerating a harder fixed-charge benchmark.
 
+### [2026-06-11 05:06] - method_runs
+- Job `de0b2a27-3e2` failed during the baseline scoring step because stale FMIP prediction artifacts from the previous dataset were evaluated against a regenerated test split.
+- Fixed the run scripts to clear generated artifacts before end-to-end reproduction and added explicit method selection for partial baseline evaluation.
+- Resubmitting a GPU test without changing the claimed milestone.
+
 ## Stop Justification
 - Not stopped. Current milestone is `method_runs`; core-claim reproduction still requires the repaired full FMIP run to beat baselines while maintaining feasibility.

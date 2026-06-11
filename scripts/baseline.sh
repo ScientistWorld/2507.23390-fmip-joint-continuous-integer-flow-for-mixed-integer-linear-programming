@@ -21,4 +21,4 @@ mkdir -p outputs
 python -m baseline.greedy_fixed_charge \
   --data data/fixed_charge_instances.jsonl \
   --output outputs/greedy_predictions.jsonl
-bash scripts/evaluate.sh --allow-partial
+bash scripts/evaluate.sh --allow-partial --methods sl_baseline

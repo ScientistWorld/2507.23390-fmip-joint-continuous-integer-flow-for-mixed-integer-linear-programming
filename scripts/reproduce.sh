@@ -18,6 +18,15 @@ set -e
 
 cd /home/user
 
+mkdir -p outputs checkpoints scoring
+rm -f \
+  outputs/greedy_predictions.jsonl \
+  outputs/fmip_predictions.jsonl \
+  outputs/no_guidance_predictions.jsonl \
+  outputs/integer_only_predictions.jsonl \
+  checkpoints/fmip_*.pt \
+  scoring/scores.json
+
 bash scripts/download.sh
 bash scripts/baseline.sh
 bash scripts/method.sh

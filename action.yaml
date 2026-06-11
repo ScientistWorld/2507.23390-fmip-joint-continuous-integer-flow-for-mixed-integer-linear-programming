@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Repaired GPU test: regenerate harder fixed-charge MILP data, train graph-based FMIP plus ablations with feasible decoding, evaluate all artifacts, and check whether full FMIP supports the core claim."
+notes: "Retry GPU smoke test after clearing stale generated artifacts and limiting partial baseline evaluation to sl_baseline; expect full FMIP and ablations to regenerate predictions for the current test split."
