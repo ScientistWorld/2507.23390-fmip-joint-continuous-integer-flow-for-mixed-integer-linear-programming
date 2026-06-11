@@ -17,14 +17,34 @@
 
 set -e
 
-cd /home/user
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+
+cd "${REPO_ROOT}"
 
 mkdir -p data data/downloads
 
+OUTPUT="data/fixed_charge_instances.jsonl"
+N_TRAIN="${FMIP_N_TRAIN:-360}"
+N_VALID="${FMIP_N_VALID:-60}"
+N_TEST="${FMIP_N_TEST:-100}"
+N_FACILITIES="${FMIP_N_FACILITIES:-16}"
+SEED="${FMIP_SEED:-7}"
+
+if [[ -f "${OUTPUT}" &&
+      -z "${FMIP_N_TRAIN:-}" &&
+      -z "${FMIP_N_VALID:-}" &&
+      -z "${FMIP_N_TEST:-}" &&
+      -z "${FMIP_N_FACILITIES:-}" &&
+      -z "${FMIP_SEED:-}" ]]; then
+  echo "Using tracked synthetic benchmark at ${OUTPUT}"
+  exit 0
+fi
+
 python -m data.fixed_charge_milp \
-  --output data/fixed_charge_instances.jsonl \
-  --n-train "${FMIP_N_TRAIN:-360}" \
-  --n-valid "${FMIP_N_VALID:-60}" \
-  --n-test "${FMIP_N_TEST:-100}" \
-  --n-facilities "${FMIP_N_FACILITIES:-16}" \
-  --seed 7
+  --output "${OUTPUT}" \
+  --n-train "${N_TRAIN}" \
+  --n-valid "${N_VALID}" \
+  --n-test "${N_TEST}" \
+  --n-facilities "${N_FACILITIES}" \
+  --seed "${SEED}"
