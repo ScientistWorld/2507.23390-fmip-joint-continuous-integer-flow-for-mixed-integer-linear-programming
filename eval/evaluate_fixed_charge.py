@@ -58,11 +58,11 @@ def main() -> None:
         "--methods",
         nargs="+",
         choices=["fmip_full", "fmip_no_guidance", "integer_only_flow", "sl_baseline"],
-        default=["fmip_full", "fmip_no_guidance"],
+        default=["fmip_full", "fmip_no_guidance", "integer_only_flow", "sl_baseline"],
         help=(
             "Subset of method names to write to scoring/scores.json. The default "
-            "keeps the final gym contract on scale-compatible FMIP variants; pass "
-            "all method names for diagnostic local comparisons."
+            "writes the full core comparison: FMIP, its no-guidance and "
+            "integer-only ablations, and the greedy baseline."
         ),
     )
     args = parser.parse_args()

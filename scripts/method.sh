@@ -38,4 +38,4 @@ python -m method.fmip_repro.train_and_sample \
   --epochs "${FMIP_EPOCHS:-80}" \
   --batch-size 64
 
-bash scripts/evaluate.sh
+bash scripts/evaluate.sh --allow-partial

@@ -20,11 +20,13 @@
 - Job `b2a25188-e4f` improved the final score with the 220-epoch configuration. Final `fmip_full` metrics are mean objective `245.35`, mean primal gap `3.43`, primary mean relative gap `0.014`, mean constraint violation `1.14e-6`, and feasible rate `1.0`.
 - Final ablation ordering matches the paper's central pattern on the scaled benchmark: `fmip_full` (`0.014` relative gap) beats `fmip_no_guidance` (`0.036`), `integer_only_flow` (`0.139`), and `sl_baseline` (`0.144`), with all methods feasible.
 - Continuation audit found that absolute objective and absolute primal-gap metrics in `scores.json` were not scale-compatible with the paper-reference IP values. The evaluator and `reference.json` now score only normalized relative gap plus feasibility constraints.
+- Job `211ee306-d3b` validated the corrected metric contract and reproduced the core pattern for `fmip_full` and `fmip_no_guidance`: full FMIP relative gap `0.014`, no-guidance relative gap `0.036`, both feasible.
+- A follow-up score-refresh job is pending because the default evaluator still omitted generated greedy and integer-only diagnostic artifacts from final `scores.json`; the evaluator default now includes all four core comparison methods.
 
 ## Remaining
 
 - No required work remains for `core_claim`.
-- A fresh validation job is pending after the scoring-scale fix. Restore `core_claim` after `scripts/reproduce.sh` and `python validate.py --compare` pass in the container.
+- Restore `core_claim` after the score-refresh validation confirms that final `scores.json` includes FMIP, no-guidance, integer-only, and greedy under the corrected metric set.
 - Future expansion would add additional benchmark families or problem sizes to target `core_claim_plus` or higher.
 
 ## Issues
