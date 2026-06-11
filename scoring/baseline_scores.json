@@ -4,7 +4,11 @@
       "results": {
         "sl_baseline": {
           "mean_relative_gap": 0.1443265549492187,
+          "median_relative_gap": 0.12875388355533074,
+          "tail_relative_gap_q90": 0.25024341631938496,
+          "near_optimal_rate": 0.0,
           "mean_constraint_violation": 0.0,
+          "max_constraint_violation": 0.0,
           "feasible_rate": 1.0
         }
       }

@@ -28,7 +28,10 @@ rm -f \
   outputs/no_guidance_predictions.jsonl \
   outputs/integer_only_predictions.jsonl \
   checkpoints/fmip_*.pt \
-  scoring/scores.json
+  scoring/scores.json \
+  scoring/scores_train.json \
+  scoring/scores_test.json \
+  scoring/baseline_scores.json
 
 bash scripts/download.sh
 bash scripts/baseline.sh

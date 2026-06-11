@@ -26,6 +26,7 @@
 - The validator-facing `scores.json` now includes all generated comparison artifacts and all normalized reference-contract metrics. On the full test split, `fmip_full` achieves mean relative gap `0.0138`, median relative gap `0.0096`, q90 relative gap `0.0368`, near-optimal rate `0.76`, and feasible rate `1.0`. It improves over `fmip_no_guidance` (`0.0358` mean relative gap), `integer_only_flow` (`0.1387`), and `sl_baseline` (`0.1443`).
 - Deterministic split evaluation supports `core_claim_plus`: full FMIP beats no-guidance on both the visible split (`0.0137` vs. `0.0350` mean relative gap) and held-out split (`0.0140` vs. `0.0366`), with feasible rate `1.0` on both.
 - Validation/test rows no longer expose optimal mixed assignments in `data/fixed_charge_instances.jsonl`; only training rows contain `optimal_y`/`optimal_x`. All rows retain `optimal_obj` for normalized gap scoring.
+- Packaging audit on 2026-06-11 fixed the target/scoring contract so `TARGETS.md` and `EXPERIMENTS.md` only list the validator-facing `fixed_charge_core` experiment, extended reproduction cleanup to remove all generated score artifacts, and refreshed `baseline_scores.json` to the current metric schema.
 
 ## Remaining
 
@@ -44,6 +45,7 @@
 - `mean_relative_gap` is the primary metric because absolute primal-gap magnitudes depend on the local synthetic objective scale, while the paper's GAP column is only directly comparable as a normalized gap pattern.
 - `scoring/scores.json` includes full FMIP, no-guidance, integer-only, and greedy artifacts. The greedy and integer-only baselines are weaker than the paper-reference magnitudes on this synthetic benchmark, but they are useful gym baselines and remain within the same normalized metric scale.
 - Final validation found that `reference.json` still mixed paper-table GAP units with the normalized synthetic benchmark scores. The reference contract now uses the validated local benchmark values and documents the unit mismatch so automated scoring compares like units.
+- Split diagnostics remain available through `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh`, but they are no longer listed as separate main scoring targets because `scores.json` and `reference.json` use a single validator-facing `fixed_charge_core` experiment.
 
 ## Deviations from Paper
 

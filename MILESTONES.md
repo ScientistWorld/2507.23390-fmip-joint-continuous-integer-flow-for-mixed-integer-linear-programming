@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-11 06:12] - core_claim_plus
+- Fixed a packaging audit issue: the main target/experiment documents now list only `fixed_charge_core`, matching `reference.json` and `scores.json`.
+- Extended `scripts/reproduce.sh` cleanup to remove all generated score artifacts before a fresh run.
+- Refreshed `scoring/baseline_scores.json` to the current seven-metric schema.
+
 ### [2026-06-11 06:11] - core_claim_plus
 - Fixed a scoring-reference scale mismatch: `reference.json` now documents that the gym uses normalized local synthetic-benchmark gaps rather than directly comparable paper-table GAP units.
 - Re-ran `python validate.py` and `python validate.py --compare`; both passed.
