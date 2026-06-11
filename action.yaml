@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final packaging audit fixed: target/experiment docs match scores.json/reference.json, reproduction cleanup removes all generated score artifacts, baseline_scores.json uses the current metric schema, and python validate.py --compare plus bash -n scripts/*.sh pass."
+notes: "Final verification passed at core_claim_plus: method-agnostic docs, artifact-based evaluators, scoring contract, train/test slices, and portability checks are ready."

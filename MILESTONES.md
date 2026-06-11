@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-11 06:20] - core_claim_plus
+- Completed final verification of folder structure, method/problem separation, scoring, reusable evaluators, and train/test split artifacts.
+- Removed generated trajectory/job/example artifacts from version control.
+- Confirmed lightweight validation and evaluation scripts pass; milestone remains `core_claim_plus`.
+
 ### [2026-06-11 06:12] - core_claim_plus
 - Fixed a packaging audit issue: the main target/experiment documents now list only `fixed_charge_core`, matching `reference.json` and `scores.json`.
 - Extended `scripts/reproduce.sh` cleanup to remove all generated score artifacts before a fresh run.
