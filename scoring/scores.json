@@ -3,23 +3,23 @@
     "fixed_charge_core": {
       "results": {
         "fmip_full": {
-          "mean_objective": 247.6087690428141,
-          "mean_primal_gap": 5.694649010175252,
-          "mean_relative_gap": 0.02343291866148759,
+          "mean_objective": 245.3481950194545,
+          "mean_primal_gap": 3.434074986815681,
+          "mean_relative_gap": 0.013818889439261415,
           "mean_constraint_violation": 1.1420060867806115e-06,
           "feasible_rate": 1.0
         },
         "fmip_no_guidance": {
-          "mean_objective": 252.91419289491256,
-          "mean_primal_gap": 11.0000728622737,
-          "mean_relative_gap": 0.04699014913536725,
+          "mean_objective": 250.39330323361753,
+          "mean_primal_gap": 8.479183200978689,
+          "mean_relative_gap": 0.03577052721774097,
           "mean_constraint_violation": 1.1420060867806115e-06,
           "feasible_rate": 1.0
         },
         "integer_only_flow": {
-          "mean_objective": 273.27351429335664,
-          "mean_primal_gap": 31.359394260717746,
-          "mean_relative_gap": 0.13523119055251676,
+          "mean_objective": 274.39889954847536,
+          "mean_primal_gap": 32.48477951583659,
+          "mean_relative_gap": 0.13868925959526124,
           "mean_constraint_violation": 1.1420060867806115e-06,
           "feasible_rate": 1.0
         },
