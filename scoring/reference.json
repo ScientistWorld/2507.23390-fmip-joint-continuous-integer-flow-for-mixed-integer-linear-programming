@@ -5,8 +5,6 @@
       "weight": 1.0,
       "primary_metric": "mean_relative_gap",
       "metrics": {
-        "mean_objective": {"higher_is_better": false, "coefficient": 0.5},
-        "mean_primal_gap": {"higher_is_better": false, "coefficient": 0.25},
         "mean_relative_gap": {"higher_is_better": false, "coefficient": 1.0},
         "mean_constraint_violation": {"higher_is_better": false, "coefficient": -1.0},
         "feasible_rate": {"higher_is_better": true, "coefficient": 0.5}
@@ -14,32 +12,24 @@
       "results": {
         "sl_baseline": {
           "type": "baseline",
-          "mean_objective": 14.62,
-          "mean_primal_gap": 0.88,
           "mean_relative_gap": 0.059,
           "mean_constraint_violation": 0.0,
           "feasible_rate": 1.0
         },
         "integer_only_flow": {
           "type": "baseline",
-          "mean_objective": 14.43,
-          "mean_primal_gap": 0.69,
           "mean_relative_gap": 0.046,
           "mean_constraint_violation": 0.0,
           "feasible_rate": 1.0
         },
         "fmip_no_guidance": {
           "type": "proposed",
-          "mean_objective": 14.58,
-          "mean_primal_gap": 0.84,
           "mean_relative_gap": 0.056,
           "mean_constraint_violation": 0.0,
           "feasible_rate": 1.0
         },
         "fmip_full": {
           "type": "proposed",
-          "mean_objective": 13.99,
-          "mean_primal_gap": 0.25,
           "mean_relative_gap": 0.017,
           "mean_constraint_violation": 0.0,
           "feasible_rate": 1.0

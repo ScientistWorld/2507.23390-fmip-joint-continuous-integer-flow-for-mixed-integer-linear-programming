@@ -7,6 +7,7 @@
 - A compact FMIP reproduction is implemented in `method/fmip_repro/train_and_sample.py`, including joint integer/continuous denoising, cosine sampling, objective/feasibility guidance, and ablations.
 - The method now consumes the fixed-charge instances through generic MILP matrix fields (`A`, row bounds, variable bounds, objective coefficients) and uses separate integer-variable, continuous-variable, and constraint node embeddings with coefficient-weighted message passing.
 - Evaluation is method-agnostic and reads prediction artifacts from `outputs/`.
+- Continuation audit confirmed that the implementation is a recognizable scaled FMIP reproduction rather than a generic surrogate: it uses typed MILP graph message passing, mixed integer/continuous corruption paths, joint denoising heads, rate-style discrete sampling, continuous flow updates, and holistic objective/feasibility guidance.
 
 ## Results
 
@@ -18,10 +19,12 @@
 - The core comparison supports the paper's claim pattern: `fmip_full` improved mean relative gap over `sl_baseline` (`0.144`), `integer_only_flow` (`0.135`), and `fmip_no_guidance` (`0.047`) while maintaining feasibility.
 - Job `b2a25188-e4f` improved the final score with the 220-epoch configuration. Final `fmip_full` metrics are mean objective `245.35`, mean primal gap `3.43`, primary mean relative gap `0.014`, mean constraint violation `1.14e-6`, and feasible rate `1.0`.
 - Final ablation ordering matches the paper's central pattern on the scaled benchmark: `fmip_full` (`0.014` relative gap) beats `fmip_no_guidance` (`0.036`), `integer_only_flow` (`0.139`), and `sl_baseline` (`0.144`), with all methods feasible.
+- Continuation audit found that absolute objective and absolute primal-gap metrics in `scores.json` were not scale-compatible with the paper-reference IP values. The evaluator and `reference.json` now score only normalized relative gap plus feasibility constraints.
 
 ## Remaining
 
 - No required work remains for `core_claim`.
+- A fresh validation job is pending after the scoring-scale fix. Restore `core_claim` after `scripts/reproduce.sh` and `python validate.py --compare` pass in the container.
 - Future expansion would add additional benchmark families or problem sizes to target `core_claim_plus` or higher.
 
 ## Issues

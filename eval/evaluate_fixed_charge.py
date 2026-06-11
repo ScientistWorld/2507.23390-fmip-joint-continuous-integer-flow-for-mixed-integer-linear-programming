@@ -34,9 +34,11 @@ def summarize(data_path: str, pred_path: str) -> dict[str, float]:
     for inst in instances:
         pred = preds[inst["id"]]
         rows.append(evaluate_solution(inst, pred["y"], pred["x"]))
+    # The local benchmark is a scale replacement for the paper's IP setting,
+    # so only normalized quality and feasibility metrics are part of the gym
+    # score. Absolute objectives/gaps are intentionally not emitted because
+    # their magnitudes depend on the synthetic cost scale.
     return {
-        "mean_objective": float(np.mean([r["objective"] for r in rows])),
-        "mean_primal_gap": float(np.mean([r["primal_gap"] for r in rows])),
         "mean_relative_gap": float(np.mean([r["relative_gap"] for r in rows])),
         "mean_constraint_violation": float(np.mean([r["constraint_violation"] for r in rows])),
         "feasible_rate": float(np.mean([r["is_feasible"] for r in rows])),

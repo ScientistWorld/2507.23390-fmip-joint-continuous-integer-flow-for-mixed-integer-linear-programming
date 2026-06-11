@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -14,4 +14,5 @@
 - The result supports the paper's central claim pattern on the scaled benchmark: joint mixed-variable generation with holistic guidance improves primal solution quality without sacrificing feasibility.
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Continuation audit reset the active milestone to `method_runs`.
+- A scoring-scale issue was found and fixed: absolute objective and absolute primal-gap metrics were removed from the gym score because the scaled synthetic benchmark has different objective magnitudes from the paper's IP table. The next submitted job will rerun reproduction and validation before restoring `core_claim`.
