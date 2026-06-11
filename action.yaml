@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Reached core_claim_plus: expanded official scoring to all generated baselines and split diagnostics, removed held-out assignment leakage, and validated FMIP's gap/feasibility gains on full and deterministic held-out splits."
+notes: "Final verification passed at core_claim_plus: evaluator is reusable for arbitrary prediction artifacts, method-safe docs were tightened, and validation checks passed."

@@ -10,10 +10,10 @@ Tests whether low objective gap is achieved without violating the MILP constrain
 - **Metrics**: `mean_constraint_violation` (lower is better), `feasible_rate` (higher is better)
 - **How to run**: `bash scripts/evaluate.sh` after prediction artifacts exist.
 
-## Ablation: fixed_charge_core
-Tests whether the full system improves over the variant that removes holistic guidance.
-- **Metric**: `mean_relative_gap` (lower is better)
-- **How to run**: `bash scripts/method.sh` trains and writes all ablation prediction artifacts.
+## Robustness: fixed_charge_core
+Tests whether gains come from solving the complete mixed-variable assignment problem rather than only a simpler subproblem.
+- **Metric**: `mean_relative_gap` (lower is better), interpreted together with feasibility metrics.
+- **How to run**: `bash scripts/evaluate.sh` after prediction artifacts exist.
 
 ## Generalization: deterministic split scoring
 Tests whether the core pattern holds on two deterministic halves of the test split rather than only on the aggregate score.

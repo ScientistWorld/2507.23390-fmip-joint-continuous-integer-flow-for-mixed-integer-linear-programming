@@ -22,4 +22,4 @@
 - `python validate.py --compare` passed in the packaged environment.
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.

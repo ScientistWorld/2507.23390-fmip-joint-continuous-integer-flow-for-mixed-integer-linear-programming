@@ -7,7 +7,7 @@ Improve learned primal heuristics for MILPs with both integer and continuous var
 Work within the family of learned mixed-variable solution generators. Improvements should address how integer and continuous variables are modeled, coupled, refined, or guided during generation.
 
 ## Approach Scope
-Methods may change the graph encoder, denoising model, mixed-variable path, guidance objective, sampling schedule, training curriculum, or postprocessing projection, as long as they remain learned primal heuristics for the same mixed-variable MILP task.
+Methods may change the representation, prediction model, generation process, training curriculum, or postprocessing step, as long as they remain learned primal heuristics for the same mixed-variable MILP task.
 
 ## Out of Bounds
 - Replacing the benchmark with a different optimization problem.

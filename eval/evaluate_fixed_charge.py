@@ -6,6 +6,14 @@ import argparse
 import json
 from pathlib import Path
 
+EXPERIMENT_NAME = "fixed_charge_core"
+STEM_ALIASES = {
+    "fmip": "fmip_full",
+    "no_guidance": "fmip_no_guidance",
+    "integer_only": "integer_only_flow",
+    "greedy": "sl_baseline",
+}
+
 
 def read_predictions(path: str | Path) -> dict[str, dict]:
     preds = {}
@@ -111,6 +119,49 @@ def summarize(data_path: str, pred_path: str) -> dict[str, float]:
     }
 
 
+def canonical_name(path: Path) -> str:
+    stem = path.stem
+    if stem.endswith("_predictions"):
+        stem = stem[: -len("_predictions")]
+    return STEM_ALIASES.get(stem, stem)
+
+
+def discover_prediction_paths(args: argparse.Namespace) -> dict[str, Path]:
+    paths: dict[str, Path] = {}
+    legacy_paths = {
+        "fmip_full": Path(args.fmip),
+        "fmip_no_guidance": Path(args.no_guidance),
+        "integer_only_flow": Path(args.integer_only),
+        "sl_baseline": Path(args.greedy),
+    }
+    for name, path in legacy_paths.items():
+        if path.exists():
+            paths[name] = path
+
+    prediction_dir = Path(args.prediction_dir)
+    if prediction_dir.exists():
+        for path in sorted(prediction_dir.glob("*_predictions.jsonl")):
+            paths.setdefault(canonical_name(path), path)
+        for path in sorted(prediction_dir.glob("*/predictions.jsonl")):
+            paths.setdefault(path.parent.name, path)
+
+    return paths
+
+
+def resolve_prediction_path(method_name: str, paths: dict[str, Path], prediction_dir: str | Path) -> Path | None:
+    if method_name in paths:
+        return paths[method_name]
+    prediction_dir = Path(prediction_dir)
+    candidates = [
+        prediction_dir / f"{method_name}_predictions.jsonl",
+        prediction_dir / method_name / "predictions.jsonl",
+    ]
+    for path in candidates:
+        if path.exists():
+            return path
+    return None
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", default="data/fixed_charge_instances.jsonl")
@@ -118,40 +169,41 @@ def main() -> None:
     parser.add_argument("--integer-only", default="outputs/integer_only_predictions.jsonl")
     parser.add_argument("--no-guidance", default="outputs/no_guidance_predictions.jsonl")
     parser.add_argument("--greedy", default="outputs/greedy_predictions.jsonl")
+    parser.add_argument("--prediction-dir", default="outputs")
     parser.add_argument("--output", default="scoring/scores.json")
     parser.add_argument(
         "--experiment-name",
-        default="fixed_charge_core",
+        default=EXPERIMENT_NAME,
         help="Experiment key to write in the scores file.",
     )
     parser.add_argument("--allow-partial", action="store_true", help="Score available artifacts without requiring every reference method.")
     parser.add_argument(
         "--methods",
         nargs="+",
-        choices=["fmip_full", "fmip_no_guidance", "integer_only_flow", "sl_baseline"],
-        default=["fmip_full", "fmip_no_guidance", "integer_only_flow", "sl_baseline"],
+        default=None,
         help=(
-            "Subset of method names to write to scoring/scores.json. The default "
-            "writes the scale-consistent core comparison: FMIP and its "
-            "no-guidance ablation. Pass additional method names for diagnostic "
-            "local comparisons."
+            "Optional method-name subset. By default every prediction artifact "
+            "under --prediction-dir is scored. Artifacts may be named "
+            "outputs/<method>_predictions.jsonl or outputs/<method>/predictions.jsonl."
         ),
     )
     args = parser.parse_args()
 
+    paths = discover_prediction_paths(args)
+    names = sorted(dict.fromkeys(args.methods)) if args.methods else sorted(paths)
+    if not names:
+        raise FileNotFoundError(
+            f"No prediction artifacts found under {args.prediction_dir}. "
+            "Expected files like outputs/<method>_predictions.jsonl or outputs/<method>/predictions.jsonl."
+        )
+
     results = {}
-    paths = {
-        "fmip_full": args.fmip,
-        "fmip_no_guidance": args.no_guidance,
-        "integer_only_flow": args.integer_only,
-        "sl_baseline": args.greedy,
-    }
-    paths = {name: paths[name] for name in args.methods}
-    for name, path in paths.items():
-        if Path(path).exists():
+    for name in names:
+        path = resolve_prediction_path(name, paths, args.prediction_dir)
+        if path is not None:
             results[name] = summarize(args.data, path)
         elif not args.allow_partial:
-            raise FileNotFoundError(f"Missing prediction artifact for {name}: {path}")
+            raise FileNotFoundError(f"Missing prediction artifact for {name}")
 
     scores = {"experiments": {args.experiment_name: {"results": results}}}
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
