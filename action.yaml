@@ -29,6 +29,6 @@
 
 action: submit
 gpus: 1
-test: true
-milestone: method_runs
-notes: "Retry GPU smoke test after clearing stale generated artifacts and limiting partial baseline evaluation to sl_baseline; expect full FMIP and ablations to regenerate predictions for the current test split."
+test: false
+milestone: core_claim
+notes: "Core claim is reproduced; run a longer 220-epoch single-GPU reproduction to improve or confirm the final fixed-charge benchmark scores before wrap-up."

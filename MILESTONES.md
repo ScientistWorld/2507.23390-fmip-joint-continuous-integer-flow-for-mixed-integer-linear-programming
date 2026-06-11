@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -30,5 +30,11 @@
 - Fixed the run scripts to clear generated artifacts before end-to-end reproduction and added explicit method selection for partial baseline evaluation.
 - Resubmitting a GPU test without changing the claimed milestone.
 
+### [2026-06-11 05:10] - core_claim
+- Job `7f0af19d-a44` completed successfully after the stale-artifact fix and wrote a complete `scoring/scores.json`.
+- Full FMIP achieved mean relative gap `0.023` with feasible rate `1.0`, improving over `sl_baseline` mean relative gap `0.144`, `integer_only_flow` `0.135`, and `fmip_no_guidance` `0.047`.
+- Constraint metrics are satisfied: full FMIP mean constraint violation was approximately `1.14e-6` and feasible rate was `1.0`.
+- Submitting one longer training run to strengthen the core benchmark before wrap-up.
+
 ## Stop Justification
-- Not stopped. Current milestone is `method_runs`; core-claim reproduction still requires the repaired full FMIP run to beat baselines while maintaining feasibility.
+- Not stopped. Current milestone is `core_claim`; one longer training run is queued to improve the reproduced scores if budget allows.

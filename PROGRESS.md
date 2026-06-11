@@ -14,12 +14,13 @@
 - The first complete scores did not support the core claim. `fmip_full` had mean primal gap `801.68`, mean constraint violation `7.69`, and feasible rate `0.025`; the simple baseline had mean primal gap `0.98` and feasible rate `1.0`.
 - The next run uses a harder benchmark, a feasible mixed-solution decoder, and a corrected ablation setup where only full FMIP uses holistic guidance.
 - Job `de0b2a27-3e2` failed before training the method because `baseline.sh` evaluated stale FMIP prediction files against a regenerated test split. No milestone change is claimed from this job.
+- Job `7f0af19d-a44` reached `core_claim`. On the regenerated fixed-charge benchmark, `fmip_full` achieved mean objective `247.61`, mean primal gap `5.69`, mean relative gap `0.023`, mean constraint violation `1.14e-6`, and feasible rate `1.0`.
+- The core comparison supports the paper's claim pattern: `fmip_full` improved mean relative gap over `sl_baseline` (`0.144`), `integer_only_flow` (`0.135`), and `fmip_no_guidance` (`0.047`) while maintaining feasibility.
 
 ## Remaining
 
-- Run the repaired end-to-end job.
-- Inspect `scoring/scores.json` and compare full FMIP against greedy, no-guidance, and integer-only variants.
-- If full FMIP does not beat the baselines while maintaining feasibility, tune training scale, guidance strength, or benchmark difficulty and resubmit.
+- Run one longer training job to see whether the core benchmark can be improved beyond the smoke-test numbers.
+- If the longer run improves or preserves the core claim, wrap up by recording the final scores and marking the environment done.
 
 ## Issues
 
