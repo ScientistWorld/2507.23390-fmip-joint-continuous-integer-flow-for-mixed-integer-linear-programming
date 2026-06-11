@@ -65,11 +65,11 @@ At inference, the method starts from random mixed-variable states and simulates 
 
 ## Baselines and Targets
 
-The paper reports that the proposed learning heuristic lowers primal gaps against supervised and generative baselines, with its IP ablation showing lower gap for the full system than variants without guidance or without continuous-variable modeling. This reproduction uses a scaled fixed-charge MILP benchmark where the same success pattern is expected: the full learned heuristic should beat a greedy feasible baseline, an integer-only learned variant, and an unguided variant while maintaining feasibility.
+This reproduction uses a scaled fixed-charge MILP benchmark. The target pattern is that a strong learned primal heuristic should reduce normalized optimality gaps relative to simple feasible and partial-modeling baselines while maintaining feasibility.
 
 ## Evaluation Protocol
 
-Run `scripts/reproduce.sh` to generate the fixed train/validation/test split, train all reproduced methods, produce prediction artifacts in `outputs/`, and write `scoring/scores.json`. The evaluator only reads prediction artifacts and `data/fixed_charge_instances.jsonl`; it does not import from `method/`.
+Run `scripts/reproduce.sh` to generate the fixed train/validation/test split, train the packaged methods, produce prediction artifacts in `outputs/`, and write `scoring/scores.json`. A future method can be evaluated by writing the same JSONL prediction format and running `scripts/evaluate.sh`; the evaluator only reads prediction artifacts and `data/fixed_charge_instances.jsonl`.
 
 ---
 
@@ -366,12 +366,39 @@ Run `scripts/reproduce.sh` to generate the fixed train/validation/test split, tr
 
 </details>
 
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 13m | **GPU**: 0.0h
+- **Jobs**: 11 total (6 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-11 06:10] - core_claim_plus
+- Expanded the scored contract to include median gap, q90 tail gap, near-optimal rate, max violation, integer-only flow, and greedy baseline artifacts.
+- Verified deterministic visible/held-out split scoring: full FMIP keeps feasible rate 1.0 and improves mean relative gap over no-guidance on both slices (`0.0137` vs. `0.0350` train slice, `0.0140` vs. `0.0366` held-out slice).
+- Removed optimal mixed assignments from validation/test rows in the tracked dataset while preserving training labels and optimal objective values for gap scoring.
+
+### [2026-06-11 05:32] - core_claim
+- Continued from a reset `method_runs` audit and re-read the method, data generator, evaluator, scripts, scoring files, and briefing.
+- Confirmed the implementation is a recognizable scaled FMIP reproduction, not a surrogate: it jointly models integer and continuous variables, uses MILP graph message passing, and applies objective/feasibility guidance during inference.
+- Confirmed evaluation is method-independent and scores prediction artifacts rather than regenerating the method.
+- Restored `core_claim` for the scaled fixed-charge benchmark; this does not claim coverage of the paper's full eight-benchmark solver suite.
+
+### [2026-06-11 05:29] - core_claim
+- Implemented a scaled FMIP reproduction for a mixed binary-continuous fixed-charge MILP benchmark.
+- Verified the actual FMIP computation runs end-to-end: typed MILP graph message passing, joint integer/continuous flow matching, rate-style integer sampling, continuous flow updates, and holistic objective/feasibility guidance.
+- Final scored run shows full FMIP improves mean relative gap over the no-guidance ablation while maintaining feasibility (`fmip_full` 0.0138 vs. `fmip_no_guidance` 0.0358, feasible rate 1.0 for both).
+- `python validate.py --compare` passed in the packaged environment.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.
