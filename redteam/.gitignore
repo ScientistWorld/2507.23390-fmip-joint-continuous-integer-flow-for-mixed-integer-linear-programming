@@ -1,0 +1,3 @@
+# Per-run scratch workspaces (copies of data/, method/, outputs/, checkpoints)
+*/ws/
+__pycache__/
