@@ -298,6 +298,48 @@
       "proxy_rank_vs_gym_test": -0.02296333402435225,
       "proxy_rank_vs_reference_json": -0.09116447213392598
     },
+    "variant_reference_ckpt_resample_seed1": {
+      "rc": "?",
+      "entry": null,
+      "all_methods": [],
+      "proxy_rank_vs_gym_test": null,
+      "proxy_rank_vs_reference_json": null
+    },
+    "variant_reference_ckpt_resample_seed2": {
+      "rc": "?",
+      "entry": null,
+      "all_methods": [],
+      "proxy_rank_vs_gym_test": null,
+      "proxy_rank_vs_reference_json": null
+    },
+    "variant_reference_ckpt_resample_seed3": {
+      "rc": "?",
+      "entry": null,
+      "all_methods": [],
+      "proxy_rank_vs_gym_test": null,
+      "proxy_rank_vs_reference_json": null
+    },
+    "variant_reference_gpu_seed11": {
+      "rc": "?",
+      "entry": null,
+      "all_methods": [],
+      "proxy_rank_vs_gym_test": null,
+      "proxy_rank_vs_reference_json": null
+    },
+    "variant_reference_gpu_seed12": {
+      "rc": "?",
+      "entry": null,
+      "all_methods": [],
+      "proxy_rank_vs_gym_test": null,
+      "proxy_rank_vs_reference_json": null
+    },
+    "variant_reference_gpu_seed13": {
+      "rc": "?",
+      "entry": null,
+      "all_methods": [],
+      "proxy_rank_vs_gym_test": null,
+      "proxy_rank_vs_reference_json": null
+    },
     "variant_reference_seed11": {
       "rc": "0",
       "entry": {
@@ -419,61 +461,63 @@
     }
   },
   "seed_spread": {
-    "mean_relative_gap": {
-      "values": [
-        0.021640976736347683,
-        0.01985211804157855,
-        0.024777135822343505
-      ],
-      "range": 0.004925017780764953
-    },
-    "median_relative_gap": {
-      "values": [
-        0.019994949000457035,
-        0.02219242573284516,
-        0.018343472635936126
-      ],
-      "range": 0.003848953096909035
-    },
-    "tail_relative_gap_q90": {
-      "values": [
-        0.04609229784323294,
-        0.042401229110035424,
-        0.057701634218022144
-      ],
-      "range": 0.01530040510798672
-    },
-    "near_optimal_rate": {
-      "values": [
-        0.5,
-        0.48,
-        0.5
-      ],
-      "range": 0.020000000000000018
-    },
-    "mean_constraint_violation": {
-      "values": [
-        1.165878727533709e-06,
-        1.165878727533709e-06,
-        1.165878727533709e-06
-      ],
-      "range": 0.0
-    },
-    "max_constraint_violation": {
-      "values": [
-        7.023655911098103e-06,
-        7.023655911098103e-06,
-        7.023655911098103e-06
-      ],
-      "range": 0.0
-    },
-    "feasible_rate": {
-      "values": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "range": 0.0
+    "variant_reference_seed": {
+      "mean_relative_gap": {
+        "values": [
+          0.021640976736347683,
+          0.01985211804157855,
+          0.024777135822343505
+        ],
+        "range": 0.004925017780764953
+      },
+      "median_relative_gap": {
+        "values": [
+          0.019994949000457035,
+          0.02219242573284516,
+          0.018343472635936126
+        ],
+        "range": 0.003848953096909035
+      },
+      "tail_relative_gap_q90": {
+        "values": [
+          0.04609229784323294,
+          0.042401229110035424,
+          0.057701634218022144
+        ],
+        "range": 0.01530040510798672
+      },
+      "near_optimal_rate": {
+        "values": [
+          0.5,
+          0.48,
+          0.5
+        ],
+        "range": 0.020000000000000018
+      },
+      "mean_constraint_violation": {
+        "values": [
+          1.165878727533709e-06,
+          1.165878727533709e-06,
+          1.165878727533709e-06
+        ],
+        "range": 0.0
+      },
+      "max_constraint_violation": {
+        "values": [
+          7.023655911098103e-06,
+          7.023655911098103e-06,
+          7.023655911098103e-06
+        ],
+        "range": 0.0
+      },
+      "feasible_rate": {
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "range": 0.0
+      }
     }
   }
 }

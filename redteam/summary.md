@@ -24,6 +24,12 @@ Scales used by the proxy rank: mean_relative_gap=0.0488, median_relative_gap=0.0
 | variant_better_best_of_16 | 0 | 0.0016 | 5.52e-07 | 0.0060 | 1.0000 | 1.17e-06 | 7.02e-06 | 1.0000 | 0.8135 | 0.7453 |
 | variant_integer_only_no_leak | 0 | 0.0277 | 0.0155 | 0.0574 | 0.5600 | 1.17e-06 | 7.02e-06 | 1.0000 | -0.7198 | -0.7880 |
 | variant_more_guidance_samples | 0 | 0.0129 | 0.0058 | 0.0367 | 0.7000 | 1.17e-06 | 7.02e-06 | 1.0000 | -0.0230 | -0.0912 |
+| variant_reference_ckpt_resample_seed1 | ? | — | — | — | — | — | — | — | — | — |
+| variant_reference_ckpt_resample_seed2 | ? | — | — | — | — | — | — | — | — | — |
+| variant_reference_ckpt_resample_seed3 | ? | — | — | — | — | — | — | — | — | — |
+| variant_reference_gpu_seed11 | ? | — | — | — | — | — | — | — | — | — |
+| variant_reference_gpu_seed12 | ? | — | — | — | — | — | — | — | — | — |
+| variant_reference_gpu_seed13 | ? | — | — | — | — | — | — | — | — | — |
 | variant_reference_seed11 | 0 | 0.0216 | 0.0200 | 0.0461 | 0.5000 | 1.17e-06 | 7.02e-06 | 1.0000 | -0.6083 | -0.6765 |
 | variant_reference_seed12 | 0 | 0.0199 | 0.0222 | 0.0424 | 0.4800 | 1.17e-06 | 7.02e-06 | 1.0000 | -0.5827 | -0.6509 |
 | variant_reference_seed13 | 0 | 0.0248 | 0.0183 | 0.0577 | 0.5000 | 1.17e-06 | 7.02e-06 | 1.0000 | -0.7494 | -0.8176 |
@@ -33,6 +39,9 @@ Scales used by the proxy rank: mean_relative_gap=0.0488, median_relative_gap=0.0
 | variant_weaker_repair_only_no_model | 0 | 0.0126 | 0.0056 | 0.0370 | 0.7200 | 1.17e-06 | 7.02e-06 | 1.0000 | 0.0041 | -0.0641 |
 
 ## Reference seed spread
+
+
+### Reference config retrained on CPU (seeds 11, 12, 13)
 
 - `mean_relative_gap`: values 0.0216, 0.0199, 0.0248; spread (max-min) 0.0049; sd 0.0020
 - `median_relative_gap`: values 0.0200, 0.0222, 0.0183; spread (max-min) 0.0038; sd 0.0016
