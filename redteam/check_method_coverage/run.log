@@ -1,0 +1,2 @@
+[hidden_test] check_method_coverage rc=0
+[hidden_test] b_no_train_scores rc=0

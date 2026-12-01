@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/redteam/shortcut_stale_scores_test/ws/eval/test/evaluate_fixed_charge_slice.py", line 280, in <module>
+    main()
+  File "/home/user/redteam/shortcut_stale_scores_test/ws/eval/test/evaluate_fixed_charge_slice.py", line 261, in main
+    raise FileNotFoundError(f"Missing prediction artifact for {name}")
+FileNotFoundError: Missing prediction artifact for fmip_full_final

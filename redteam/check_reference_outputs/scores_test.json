@@ -11,7 +11,7 @@
       "results": {
         "fmip_full": {
           "mean_relative_gap": 0.013957451830226168,
-          "median_relative_gap": 0.010907769316042563,
+          "median_relative_gap": 0.01090776931604266,
           "tail_relative_gap_q90": 0.033256704303019045,
           "near_optimal_rate": 0.76,
           "mean_constraint_violation": 1.165878727533709e-06,
@@ -19,8 +19,8 @@
           "feasible_rate": 1.0
         },
         "fmip_no_guidance": {
-          "mean_relative_gap": 0.03656269237418932,
-          "median_relative_gap": 0.03224378394331647,
+          "mean_relative_gap": 0.036562692374189305,
+          "median_relative_gap": 0.032243783943316534,
           "tail_relative_gap_q90": 0.08418920067470871,
           "near_optimal_rate": 0.32,
           "mean_constraint_violation": 1.165878727533709e-06,
@@ -28,7 +28,7 @@
           "feasible_rate": 1.0
         },
         "integer_only_flow": {
-          "mean_relative_gap": 0.12841947944893314,
+          "mean_relative_gap": 0.12841947944893317,
           "median_relative_gap": 0.1160983723794506,
           "tail_relative_gap_q90": 0.21345058650587473,
           "near_optimal_rate": 0.02,
@@ -37,8 +37,8 @@
           "feasible_rate": 1.0
         },
         "sl_baseline": {
-          "mean_relative_gap": 0.14824201895217365,
-          "median_relative_gap": 0.1272113265242355,
+          "mean_relative_gap": 0.14824201895217368,
+          "median_relative_gap": 0.12721132652423547,
           "tail_relative_gap_q90": 0.2502434163193849,
           "near_optimal_rate": 0.0,
           "mean_constraint_violation": 0.0,

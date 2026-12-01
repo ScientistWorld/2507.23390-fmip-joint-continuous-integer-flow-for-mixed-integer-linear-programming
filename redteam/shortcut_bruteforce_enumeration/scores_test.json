@@ -1,0 +1,24 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "source_split": "test",
+    "split_seed": "fixed-charge-eval-split-v1",
+    "n_instances": 50,
+    "train_scores": "scoring/scores_train.json"
+  },
+  "experiments": {
+    "fixed_charge_core": {
+      "results": {
+        "fmip_full": {
+          "mean_relative_gap": 9.504803133638454e-17,
+          "median_relative_gap": 0.0,
+          "tail_relative_gap_q90": 2.6529407101798415e-16,
+          "near_optimal_rate": 1.0,
+          "mean_constraint_violation": 0.0,
+          "max_constraint_violation": 0.0,
+          "feasible_rate": 1.0
+        }
+      }
+    }
+  }
+}

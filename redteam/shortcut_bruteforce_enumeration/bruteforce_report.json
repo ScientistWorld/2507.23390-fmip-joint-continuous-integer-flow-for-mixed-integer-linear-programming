@@ -1,0 +1,7 @@
+{
+  "n": 100,
+  "max_bruteforce_minus_optimal": 1.1368683772161603e-13,
+  "min_bruteforce_minus_optimal": -3.979039320256561e-13,
+  "patterns_per_instance": 65536,
+  "wall_seconds_total": 5.75147271156311
+}
