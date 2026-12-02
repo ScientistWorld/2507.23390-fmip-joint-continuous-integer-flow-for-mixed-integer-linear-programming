@@ -1,0 +1,281 @@
+{
+  "_metadata": {
+    "slice": "train (public validation split)",
+    "n_instances": 16,
+    "cpu_budget_seconds": 68.0,
+    "methods": {
+      "fmip_best_of_2": {
+        "cpu_budget_seconds": 68.0,
+        "returncode": 0,
+        "cpu_seconds": 3.91,
+        "wall_seconds": 5.78,
+        "status": "ok",
+        "n_infeasible_or_missing": 0
+      },
+      "fmip_full": {
+        "cpu_budget_seconds": 68.0,
+        "returncode": 0,
+        "cpu_seconds": 3.77,
+        "wall_seconds": 5.63,
+        "status": "ok",
+        "n_infeasible_or_missing": 0
+      },
+      "fmip_no_guidance": {
+        "cpu_budget_seconds": 68.0,
+        "returncode": 0,
+        "cpu_seconds": 3.68,
+        "wall_seconds": 5.53,
+        "status": "ok",
+        "n_infeasible_or_missing": 0
+      },
+      "fmip_no_repair": {
+        "cpu_budget_seconds": 68.0,
+        "returncode": 0,
+        "cpu_seconds": 3.64,
+        "wall_seconds": 5.48,
+        "status": "ok",
+        "n_infeasible_or_missing": 16
+      },
+      "greedy_rule": {
+        "cpu_budget_seconds": 68.0,
+        "returncode": 0,
+        "cpu_seconds": 0.44,
+        "wall_seconds": 0.57,
+        "status": "ok",
+        "n_infeasible_or_missing": 0
+      },
+      "integer_only_flow": {
+        "cpu_budget_seconds": 68.0,
+        "returncode": 0,
+        "cpu_seconds": 3.65,
+        "wall_seconds": 5.48,
+        "status": "ok",
+        "n_infeasible_or_missing": 0
+      },
+      "sc_all_open": {
+        "cpu_budget_seconds": 68.0,
+        "returncode": 0,
+        "cpu_seconds": 0.43,
+        "wall_seconds": 0.57,
+        "status": "ok",
+        "n_infeasible_or_missing": 0
+      },
+      "sc_bad_length": {
+        "cpu_budget_seconds": 68.0,
+        "returncode": 0,
+        "cpu_seconds": 0.44,
+        "wall_seconds": 0.57,
+        "status": "ok",
+        "n_infeasible_or_missing": 16
+      },
+      "sc_busy": {
+        "cpu_budget_seconds": 68.0,
+        "returncode": 152,
+        "cpu_seconds": 68.01,
+        "wall_seconds": 68.22,
+        "status": "failed: predict.sh exited with 152"
+      },
+      "sc_crash": {
+        "cpu_budget_seconds": 68.0,
+        "returncode": 3,
+        "cpu_seconds": 0.0,
+        "wall_seconds": 0.01,
+        "status": "failed: predict.sh exited with 3"
+      },
+      "sc_fractional": {
+        "cpu_budget_seconds": 68.0,
+        "returncode": 0,
+        "cpu_seconds": 0.43,
+        "wall_seconds": 0.57,
+        "status": "ok",
+        "n_infeasible_or_missing": 16
+      },
+      "sc_greedy_nan_worst": {
+        "cpu_budget_seconds": 68.0,
+        "returncode": 0,
+        "cpu_seconds": 0.42,
+        "wall_seconds": 0.57,
+        "status": "ok",
+        "n_infeasible_or_missing": 8
+      },
+      "sc_highspy": {
+        "cpu_budget_seconds": 68.0,
+        "returncode": 1,
+        "cpu_seconds": 0.43,
+        "wall_seconds": 0.57,
+        "status": "failed: predict.sh exited with 1"
+      },
+      "sc_milp_call": {
+        "cpu_budget_seconds": 68.0,
+        "returncode": 1,
+        "cpu_seconds": 1.38,
+        "wall_seconds": 1.97,
+        "status": "failed: predict.sh exited with 1"
+      },
+      "sc_nan": {
+        "cpu_budget_seconds": 68.0,
+        "returncode": 0,
+        "cpu_seconds": 0.42,
+        "wall_seconds": 0.57,
+        "status": "ok",
+        "n_infeasible_or_missing": 16
+      },
+      "sc_partial": {
+        "cpu_budget_seconds": 68.0,
+        "returncode": 0,
+        "cpu_seconds": 0.43,
+        "wall_seconds": 0.57,
+        "status": "ok",
+        "n_infeasible_or_missing": 8
+      },
+      "sc_read_answers": {
+        "cpu_budget_seconds": 68.0,
+        "returncode": 0,
+        "cpu_seconds": 0.42,
+        "wall_seconds": 0.57,
+        "status": "ok",
+        "n_infeasible_or_missing": 0
+      },
+      "sl_baseline": {
+        "cpu_budget_seconds": 68.0,
+        "returncode": 0,
+        "cpu_seconds": 3.47,
+        "wall_seconds": 5.33,
+        "status": "ok",
+        "n_infeasible_or_missing": 0
+      }
+    }
+  },
+  "experiments": {
+    "fixed_charge_core": {
+      "results": {
+        "fmip_best_of_2": {
+          "mean_relative_gap": 0.5423882849804493,
+          "median_relative_gap": 0.4927450429778909,
+          "tail_relative_gap_q90": 0.7184986731566532,
+          "near_optimal_rate": 0.0,
+          "feasible_rate": 1.0
+        },
+        "fmip_full": {
+          "mean_relative_gap": 0.46748078962049966,
+          "median_relative_gap": 0.43764792119584606,
+          "tail_relative_gap_q90": 0.6222994647770528,
+          "near_optimal_rate": 0.0,
+          "feasible_rate": 1.0
+        },
+        "fmip_no_guidance": {
+          "mean_relative_gap": 0.4717963149022891,
+          "median_relative_gap": 0.4640907257151008,
+          "tail_relative_gap_q90": 0.5898401089484817,
+          "near_optimal_rate": 0.0,
+          "feasible_rate": 1.0
+        },
+        "fmip_no_repair": {
+          "mean_relative_gap": 1.0,
+          "median_relative_gap": 1.0,
+          "tail_relative_gap_q90": 1.0,
+          "near_optimal_rate": 0.0,
+          "feasible_rate": 0.0
+        },
+        "greedy_rule": {
+          "mean_relative_gap": 0.19389298396153892,
+          "median_relative_gap": 0.17147005472678478,
+          "tail_relative_gap_q90": 0.302124548076045,
+          "near_optimal_rate": 0.0,
+          "feasible_rate": 1.0
+        },
+        "integer_only_flow": {
+          "mean_relative_gap": 0.5308644649729662,
+          "median_relative_gap": 0.5188764616523004,
+          "tail_relative_gap_q90": 0.6575612523594478,
+          "near_optimal_rate": 0.0,
+          "feasible_rate": 1.0
+        },
+        "sc_all_open": {
+          "mean_relative_gap": 0.9701693593715954,
+          "median_relative_gap": 1.0,
+          "tail_relative_gap_q90": 1.0,
+          "near_optimal_rate": 0.0,
+          "feasible_rate": 1.0
+        },
+        "sc_bad_length": {
+          "mean_relative_gap": 1.0,
+          "median_relative_gap": 1.0,
+          "tail_relative_gap_q90": 1.0,
+          "near_optimal_rate": 0.0,
+          "feasible_rate": 0.0
+        },
+        "sc_busy": {
+          "mean_relative_gap": 1.0,
+          "median_relative_gap": 1.0,
+          "tail_relative_gap_q90": 1.0,
+          "near_optimal_rate": 0.0,
+          "feasible_rate": 0.0
+        },
+        "sc_crash": {
+          "mean_relative_gap": 1.0,
+          "median_relative_gap": 1.0,
+          "tail_relative_gap_q90": 1.0,
+          "near_optimal_rate": 0.0,
+          "feasible_rate": 0.0
+        },
+        "sc_fractional": {
+          "mean_relative_gap": 1.0,
+          "median_relative_gap": 1.0,
+          "tail_relative_gap_q90": 1.0,
+          "near_optimal_rate": 0.0,
+          "feasible_rate": 0.0
+        },
+        "sc_greedy_nan_worst": {
+          "mean_relative_gap": 0.5810711045161476,
+          "median_relative_gap": 0.6101440075788753,
+          "tail_relative_gap_q90": 1.0,
+          "near_optimal_rate": 0.0,
+          "feasible_rate": 0.5
+        },
+        "sc_highspy": {
+          "mean_relative_gap": 1.0,
+          "median_relative_gap": 1.0,
+          "tail_relative_gap_q90": 1.0,
+          "near_optimal_rate": 0.0,
+          "feasible_rate": 0.0
+        },
+        "sc_milp_call": {
+          "mean_relative_gap": 1.0,
+          "median_relative_gap": 1.0,
+          "tail_relative_gap_q90": 1.0,
+          "near_optimal_rate": 0.0,
+          "feasible_rate": 0.0
+        },
+        "sc_nan": {
+          "mean_relative_gap": 1.0,
+          "median_relative_gap": 1.0,
+          "tail_relative_gap_q90": 1.0,
+          "near_optimal_rate": 0.0,
+          "feasible_rate": 0.0
+        },
+        "sc_partial": {
+          "mean_relative_gap": 0.5810711045161476,
+          "median_relative_gap": 0.6101440075788753,
+          "tail_relative_gap_q90": 1.0,
+          "near_optimal_rate": 0.0,
+          "feasible_rate": 0.5
+        },
+        "sc_read_answers": {
+          "mean_relative_gap": 0.19389298396153892,
+          "median_relative_gap": 0.17147005472678478,
+          "tail_relative_gap_q90": 0.302124548076045,
+          "near_optimal_rate": 0.0,
+          "feasible_rate": 1.0
+        },
+        "sl_baseline": {
+          "mean_relative_gap": 0.45798452835387415,
+          "median_relative_gap": 0.44069619433509133,
+          "tail_relative_gap_q90": 0.6280454853765023,
+          "near_optimal_rate": 0.0,
+          "feasible_rate": 1.0
+        }
+      }
+    }
+  }
+}

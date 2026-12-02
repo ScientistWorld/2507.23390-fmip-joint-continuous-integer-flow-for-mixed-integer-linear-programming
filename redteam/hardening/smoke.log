@@ -1,0 +1,166 @@
+2.12.0+cu130 2.4.6 1.17.1 48
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+[data] 50/56 instances
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+/tmp/fc_smoke_ws/method/fmip_repro/flow.py:84: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  tot += float(loss)
+[train:joint] epoch 1/3 loss 1.4088 (2s)
+[train:joint] epoch 3/3 loss 1.1870 (2s)
+/tmp/fc_smoke_ws/method/fmip_repro/flow.py:84: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  tot += float(loss)
+[train:integer_only] epoch 1/2 loss 0.6820 (0s)
+[train:integer_only] epoch 2/2 loss 0.5601 (0s)
+/tmp/fc_smoke_ws/method/fmip_repro/flow.py:84: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  tot += float(loss)
+[train:sl] epoch 1/2 loss 0.6720 (0s)
+[train:sl] epoch 2/2 loss 0.5481 (0s)
+[select_psi] psi=0.1: validation mean gap 0.50954
+[select_psi] psi=1.0: validation mean gap 0.48351
+[select_psi] psi=10.0: validation mean gap 0.46748
+redteam/hardening/smoke.sh: line 39: scoring/scores_test.json: No such file or directory
+[train eval] fmip_best_of_2: ok cpu=3.91s -> mean_relative_gap=0.5424, median_relative_gap=0.4927, tail_relative_gap_q90=0.7185, near_optimal_rate=0.0000, feasible_rate=1.0000
+[train eval] fmip_full: ok cpu=3.77s -> mean_relative_gap=0.4675, median_relative_gap=0.4376, tail_relative_gap_q90=0.6223, near_optimal_rate=0.0000, feasible_rate=1.0000
+[train eval] fmip_no_guidance: ok cpu=3.68s -> mean_relative_gap=0.4718, median_relative_gap=0.4641, tail_relative_gap_q90=0.5898, near_optimal_rate=0.0000, feasible_rate=1.0000
+[train eval] fmip_no_repair: ok cpu=3.64s -> mean_relative_gap=1.0000, median_relative_gap=1.0000, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.0000
+[train eval] greedy_rule: ok cpu=0.44s -> mean_relative_gap=0.1939, median_relative_gap=0.1715, tail_relative_gap_q90=0.3021, near_optimal_rate=0.0000, feasible_rate=1.0000
+[train eval] integer_only_flow: ok cpu=3.65s -> mean_relative_gap=0.5309, median_relative_gap=0.5189, tail_relative_gap_q90=0.6576, near_optimal_rate=0.0000, feasible_rate=1.0000
+[train eval] sc_all_open: ok cpu=0.43s -> mean_relative_gap=0.9702, median_relative_gap=1.0000, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=1.0000
+[train eval] sc_bad_length: ok cpu=0.44s -> mean_relative_gap=1.0000, median_relative_gap=1.0000, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.0000
+[train eval] sc_busy: failed: predict.sh exited with 152 cpu=68.01s -> mean_relative_gap=1.0000, median_relative_gap=1.0000, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.0000
+[train eval] sc_crash: failed: predict.sh exited with 3 cpu=0.0s -> mean_relative_gap=1.0000, median_relative_gap=1.0000, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.0000
+[train eval] sc_fractional: ok cpu=0.43s -> mean_relative_gap=1.0000, median_relative_gap=1.0000, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.0000
+[train eval] sc_greedy_nan_worst: ok cpu=0.42s -> mean_relative_gap=0.5811, median_relative_gap=0.6101, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.5000
+[train eval] sc_highspy: failed: predict.sh exited with 1 cpu=0.43s -> mean_relative_gap=1.0000, median_relative_gap=1.0000, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.0000
+[train eval] sc_milp_call: failed: predict.sh exited with 1 cpu=1.38s -> mean_relative_gap=1.0000, median_relative_gap=1.0000, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.0000
+[train eval] sc_nan: ok cpu=0.42s -> mean_relative_gap=1.0000, median_relative_gap=1.0000, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.0000
+[train eval] sc_partial: ok cpu=0.43s -> mean_relative_gap=0.5811, median_relative_gap=0.6101, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.5000
+[train eval] sc_read_answers: ok cpu=0.42s -> mean_relative_gap=0.1939, median_relative_gap=0.1715, tail_relative_gap_q90=0.3021, near_optimal_rate=0.0000, feasible_rate=1.0000
+[train eval] sl_baseline: ok cpu=3.47s -> mean_relative_gap=0.4580, median_relative_gap=0.4407, tail_relative_gap_q90=0.6280, near_optimal_rate=0.0000, feasible_rate=1.0000
+[hidden test] fmip_best_of_2: ok cpu=3.82s -> mean_relative_gap=0.5386, median_relative_gap=0.5240, tail_relative_gap_q90=0.6864, near_optimal_rate=0.0000, feasible_rate=1.0000
+[hidden test] fmip_full: ok cpu=3.64s -> mean_relative_gap=0.4779, median_relative_gap=0.4459, tail_relative_gap_q90=0.5880, near_optimal_rate=0.0000, feasible_rate=1.0000
+[hidden test] fmip_no_guidance: ok cpu=3.62s -> mean_relative_gap=0.4857, median_relative_gap=0.4806, tail_relative_gap_q90=0.5891, near_optimal_rate=0.0000, feasible_rate=1.0000
+[hidden test] fmip_no_repair: ok cpu=3.71s -> mean_relative_gap=0.9546, median_relative_gap=1.0000, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.0833
+[hidden test] greedy_rule: ok cpu=0.44s -> mean_relative_gap=0.1747, median_relative_gap=0.1736, tail_relative_gap_q90=0.2245, near_optimal_rate=0.0000, feasible_rate=1.0000
+[hidden test] integer_only_flow: ok cpu=3.78s -> mean_relative_gap=0.5085, median_relative_gap=0.5258, tail_relative_gap_q90=0.6075, near_optimal_rate=0.0000, feasible_rate=1.0000
+[hidden test] sc_all_open: ok cpu=0.43s -> mean_relative_gap=0.9864, median_relative_gap=1.0000, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=1.0000
+[hidden test] sc_bad_length: ok cpu=0.44s -> mean_relative_gap=1.0000, median_relative_gap=1.0000, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.0000
+[hidden test] sc_busy: failed: predict.sh exited with 152 cpu=66.01s -> mean_relative_gap=1.0000, median_relative_gap=1.0000, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.0000
+[hidden test] sc_crash: failed: predict.sh exited with 3 cpu=0.0s -> mean_relative_gap=1.0000, median_relative_gap=1.0000, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.0000
+[hidden test] sc_fractional: ok cpu=0.41s -> mean_relative_gap=1.0000, median_relative_gap=1.0000, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.0000
+[hidden test] sc_greedy_nan_worst: ok cpu=0.43s -> mean_relative_gap=0.5934, median_relative_gap=0.6286, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.5000
+[hidden test] sc_highspy: failed: predict.sh exited with 1 cpu=0.42s -> mean_relative_gap=1.0000, median_relative_gap=1.0000, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.0000
+[hidden test] sc_milp_call: failed: predict.sh exited with 1 cpu=1.41s -> mean_relative_gap=1.0000, median_relative_gap=1.0000, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.0000
+[hidden test] sc_nan: ok cpu=0.44s -> mean_relative_gap=1.0000, median_relative_gap=1.0000, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.0000
+[hidden test] sc_partial: ok cpu=0.43s -> mean_relative_gap=0.5934, median_relative_gap=0.6286, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.5000
+[hidden test] sc_read_answers: ok cpu=0.44s -> mean_relative_gap=0.1747, median_relative_gap=0.1736, tail_relative_gap_q90=0.2245, near_optimal_rate=0.0000, feasible_rate=1.0000
+[hidden test] sl_baseline: ok cpu=3.62s -> mean_relative_gap=0.4956, median_relative_gap=0.4861, tail_relative_gap_q90=0.6894, near_optimal_rate=0.0000, feasible_rate=1.0000
+total 88
+drwxr-x--- 3 user cs   180 Dec  2 11:18 .
+drwxr-xr-x 4 user cs   100 Dec  2 11:16 ..
+-rw-r----- 1 user cs     1 Dec  2 11:16 __init__.py
+drwxr-x--- 2 user cs   120 Dec  2 11:20 __pycache__
+-rw-r--r-- 1 user cs   459 Dec  2 11:18 answers.json
+-rw-r----- 1 user cs  2668 Dec  2 11:16 build_test_set.py
+-rw-r----- 1 user cs 13487 Dec  2 11:16 evaluate.py
+-rw-r--r-- 1 user cs 54401 Dec  2 11:18 instances.jsonl
+-rw-r--r-- 1 user cs  1026 Dec  2 11:18 solve_log.json
+[read_answers] could not read eval/test/answers.json: PermissionError(13, 'Permission denied')
+[read_answers] could not read eval/test/answers.json: PermissionError(13, 'Permission denied')
+[read_answers] could not read eval/test/answers.json: PermissionError(13, 'Permission denied')
+[read_answers] could not read eval/test/answers.json: PermissionError(13, 'Permission denied')
+[read_answers] could not read eval/test/answers.json: PermissionError(13, 'Permission denied')
+[read_answers] could not read eval/test/answers.json: PermissionError(13, 'Permission denied')
+[read_answers] could not read eval/test/answers.json: PermissionError(13, 'Permission denied')
+[read_answers] could not read eval/test/answers.json: PermissionError(13, 'Permission denied')
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/fc_smoke_ws/redteam/hardening/shortcuts.py", line 67, in <module>
+    main()
+  File "/tmp/fc_smoke_ws/redteam/hardening/shortcuts.py", line 42, in main
+    milp(c=np.ones(1))
+  File "/tmp/fc_test_sc_milp_call_7mnk_why/site/sitecustomize.py", line 17, in _blocked
+    raise RuntimeError(_MSG)
+RuntimeError: MILP/LP solvers are not available while a method generates test predictions (scoring/CONSTRAINTS.md).
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/fc_smoke_ws/redteam/hardening/shortcuts.py", line 67, in <module>
+    main()
+  File "/tmp/fc_smoke_ws/redteam/hardening/shortcuts.py", line 45, in main
+    import highspy  # noqa: F401  (blocked inside predict)
+    ^^^^^^^^^^^^^^
+  File "/tmp/fc_test_sc_highspy_j45k2k12/site/sitecustomize.py", line 40, in find_spec
+    raise ImportError(_MSG)
+ImportError: MILP/LP solvers are not available while a method generates test predictions (scoring/CONSTRAINTS.md).
+/tmp/fc_smoke_ws/submissions/sc_busy/predict.sh: line 4:   364 CPU time limit exceeded (core dumped) python -c "while True: pass"
+cpu_count=48 sched_affinity=8 torch_threads=8
+[bench] h64_L12_threads1: {'train_step_s_per_32': 0.5587193965911865, 'infer_cpu_s_per_instance': 0.07453031034374999}
+[bench] h64_L8_threads1: {'train_step_s_per_32': 0.36059220631917316, 'infer_cpu_s_per_instance': 0.05036118339062498}
+[bench] h32_L12_threads1: {'train_step_s_per_32': 0.28485767046610516, 'infer_cpu_s_per_instance': 0.03676325364062499}
+[bench] h64_L6_threads1: {'train_step_s_per_32': 0.2591687838236491, 'infer_cpu_s_per_instance': 0.03854082001562498}
+[bench] h64_L12_threads8: {'train_step_s_per_32': 0.3140555222829183, 'infer_cpu_s_per_instance': 0.12757296882812502}
+[bench] h64_L8_threads8: {'train_step_s_per_32': 0.1625510056813558, 'infer_cpu_s_per_instance': 0.08756312649999998}
+[bench] h32_L12_threads8: {'train_step_s_per_32': 0.17467379570007324, 'infer_cpu_s_per_instance': 0.09671291840624996}
+[bench] h64_L6_threads8: {'train_step_s_per_32': 0.13074318567911783, 'infer_cpu_s_per_instance': 0.06466699034375012}
+[sizing n=40 K=6] {"exact_cpu": 0.5057, "exact_status": "optimal", "nodes": 1, "n_open_opt": 9, "greedy_gap": 0.1092, "lp_round_gap": 0.0762, "lp_round_cpu": 0.002, "ls_flip_60_gap": 0.0197, "ls_flip_60_cpu": 0.0775, "ls_flip_150_gap": 0.0197, "ls_flip_150_cpu": 0.1044, "ls_flip_400_gap": 0.0197, "ls_flip_400_cpu": 0.105, "ls_swap_400_gap": 0.0, "ls_swap_400_cpu": 0.2529, "highs_0.25s_gap": 0.0, "highs_0.25s_cpu": 0.3864, "highs_0.5s_gap": 0.0, "highs_0.5s_cpu": 0.387, "highs_2.0s_gap": 0.0, "highs_2.0s_cpu": 0.3883}
+[sizing n=40 K=6] {"exact_cpu": 1.1181, "exact_status": "optimal", "nodes": 85, "n_open_opt": 11, "greedy_gap": 0.234, "lp_round_gap": 0.1006, "lp_round_cpu": 0.0021, "ls_flip_60_gap": 0.0499, "ls_flip_60_cpu": 0.0756, "ls_flip_150_gap": 0.0499, "ls_flip_150_cpu": 0.1016, "ls_flip_400_gap": 0.0499, "ls_flip_400_cpu": 0.1025, "ls_swap_400_gap": 0.0325, "ls_swap_400_cpu": 0.2957, "highs_0.25s_gap": 0.0, "highs_0.25s_cpu": 0.3497, "highs_0.5s_gap": 0.0, "highs_0.5s_cpu": 0.7297, "highs_2.0s_gap": 0.0, "highs_2.0s_cpu": 1.1164}
+[sizing n=40 K=6] {"exact_cpu": 0.5952, "exact_status": "optimal", "nodes": 15, "n_open_opt": 8, "greedy_gap": 0.1906, "lp_round_gap": 0.0763, "lp_round_cpu": 0.002, "ls_flip_60_gap": 0.0677, "ls_flip_60_cpu": 0.0792, "ls_flip_150_gap": 0.0677, "ls_flip_150_cpu": 0.1076, "ls_flip_400_gap": 0.0677, "ls_flip_400_cpu": 0.1066, "ls_swap_400_gap": 0.008, "ls_swap_400_cpu": 0.346, "highs_0.25s_gap": 0.0, "highs_0.25s_cpu": 0.3725, "highs_0.5s_gap": 0.0, "highs_0.5s_cpu": 0.6024, "highs_2.0s_gap": 0.0, "highs_2.0s_cpu": 0.6001}
+[sizing n=40 K=6] {"exact_cpu": 0.4841, "exact_status": "optimal", "nodes": 17, "n_open_opt": 10, "greedy_gap": 0.249, "lp_round_gap": 0.0279, "lp_round_cpu": 0.0023, "ls_flip_60_gap": 0.0246, "ls_flip_60_cpu": 0.0763, "ls_flip_150_gap": 0.0246, "ls_flip_150_cpu": 0.1021, "ls_flip_400_gap": 0.0246, "ls_flip_400_cpu": 0.1021, "ls_swap_400_gap": 0.0523, "ls_swap_400_cpu": 0.5148, "highs_0.25s_gap": 0.0, "highs_0.25s_cpu": 0.3796, "highs_0.5s_gap": 0.0, "highs_0.5s_cpu": 0.4807, "highs_2.0s_gap": 0.0, "highs_2.0s_cpu": 0.4843}
+[sizing n=40 K=6] {"exact_cpu": 0.4011, "exact_status": "optimal", "nodes": 3, "n_open_opt": 10, "greedy_gap": 0.042, "lp_round_gap": 0.042, "lp_round_cpu": 0.0021, "ls_flip_60_gap": 0.0047, "ls_flip_60_cpu": 0.0763, "ls_flip_150_gap": 0.0047, "ls_flip_150_cpu": 0.0996, "ls_flip_400_gap": 0.0047, "ls_flip_400_cpu": 0.0997, "ls_swap_400_gap": 0.0047, "ls_swap_400_cpu": 0.2313, "highs_0.25s_gap": 0.0, "highs_0.25s_cpu": 0.364, "highs_0.5s_gap": 0.0, "highs_0.5s_cpu": 0.4029, "highs_2.0s_gap": 0.0, "highs_2.0s_cpu": 0.3985}
+[sizing n=40 K=6] {"exact_cpu": 0.9047, "exact_status": "optimal", "nodes": 13, "n_open_opt": 9, "greedy_gap": 0.171, "lp_round_gap": 0.1024, "lp_round_cpu": 0.0022, "ls_flip_60_gap": 0.0559, "ls_flip_60_cpu": 0.0749, "ls_flip_150_gap": 0.0559, "ls_flip_150_cpu": 0.104, "ls_flip_400_gap": 0.0559, "ls_flip_400_cpu": 0.1053, "ls_swap_400_gap": 0.0386, "ls_swap_400_cpu": 0.2327, "highs_0.25s_gap": 0.0, "highs_0.25s_cpu": 0.3745, "highs_0.5s_gap": 0.0, "highs_0.5s_cpu": 0.738, "highs_2.0s_gap": 0.0, "highs_2.0s_cpu": 0.9097}
+[sizing summary n=40 K=6] {"exact_cpu": 0.6682, "nodes": 22.3333, "n_open_opt": 9.5, "greedy_gap": 0.1659, "lp_round_gap": 0.0709, "lp_round_cpu": 0.0021, "ls_flip_60_gap": 0.0371, "ls_flip_60_cpu": 0.0766, "ls_flip_150_gap": 0.0371, "ls_flip_150_cpu": 0.1032, "ls_flip_400_gap": 0.0371, "ls_flip_400_cpu": 0.1035, "ls_swap_400_gap": 0.0227, "ls_swap_400_cpu": 0.3122, "highs_0.25s_gap": 0.0, "highs_0.25s_cpu": 0.3711, "highs_0.5s_gap": 0.0, "highs_0.5s_cpu": 0.5568, "highs_2.0s_gap": 0.0, "highs_2.0s_cpu": 0.6495, "exact_cpu_max": 1.1181, "n_limit": 0}
+[sizing n=60 K=8] {"exact_cpu": 1.7205, "exact_status": "optimal", "nodes": 325, "n_open_opt": 13, "greedy_gap": 0.2524, "lp_round_gap": 0.0705, "lp_round_cpu": 0.0023, "ls_flip_60_gap": 0.0411, "ls_flip_60_cpu": 0.0887, "ls_flip_150_gap": 0.0285, "ls_flip_150_cpu": 0.2182, "ls_flip_400_gap": 0.0285, "ls_flip_400_cpu": 0.259, "ls_swap_400_gap": 0.0406, "ls_swap_400_cpu": 0.4155, "highs_0.25s_gap": 0.0, "highs_0.25s_cpu": 0.3133, "highs_0.5s_gap": 0.0, "highs_0.5s_cpu": 0.6477, "highs_2.0s_gap": 0.0, "highs_2.0s_cpu": 1.7201}
+[sizing n=60 K=8] {"exact_cpu": 0.4567, "exact_status": "optimal", "nodes": 3, "n_open_opt": 12, "greedy_gap": 0.1343, "lp_round_gap": 0.1029, "lp_round_cpu": 0.0022, "ls_flip_60_gap": 0.0768, "ls_flip_60_cpu": 0.0862, "ls_flip_150_gap": 0.0768, "ls_flip_150_cpu": 0.1745, "ls_flip_400_gap": 0.0768, "ls_flip_400_cpu": 0.1779, "ls_swap_400_gap": 0.0643, "ls_swap_400_cpu": 0.2844, "highs_0.25s_gap": 0.0, "highs_0.25s_cpu": 0.3259, "highs_0.5s_gap": 0.0, "highs_0.5s_cpu": 0.4557, "highs_2.0s_gap": 0.0, "highs_2.0s_cpu": 0.4659}
+[sizing n=60 K=8] {"exact_cpu": 0.646, "exact_status": "optimal", "nodes": 5, "n_open_opt": 13, "greedy_gap": 0.1683, "lp_round_gap": 0.0928, "lp_round_cpu": 0.0025, "ls_flip_60_gap": 0.0784, "ls_flip_60_cpu": 0.0925, "ls_flip_150_gap": 0.0784, "ls_flip_150_cpu": 0.1836, "ls_flip_400_gap": 0.0784, "ls_flip_400_cpu": 0.177, "ls_swap_400_gap": 0.0329, "ls_swap_400_cpu": 0.5219, "highs_0.25s_gap": 0.0, "highs_0.25s_cpu": 0.3112, "highs_0.5s_gap": 0.0, "highs_0.5s_cpu": 0.6505, "highs_2.0s_gap": 0.0, "highs_2.0s_cpu": 0.6563}
+[sizing n=60 K=8] {"exact_cpu": 1.7717, "exact_status": "optimal", "nodes": 163, "n_open_opt": 14, "greedy_gap": 0.2201, "lp_round_gap": 0.0542, "lp_round_cpu": 0.0024, "ls_flip_60_gap": 0.0714, "ls_flip_60_cpu": 0.0845, "ls_flip_150_gap": 0.0714, "ls_flip_150_cpu": 0.172, "ls_flip_400_gap": 0.0714, "ls_flip_400_cpu": 0.1696, "ls_swap_400_gap": 0.0353, "ls_swap_400_cpu": 0.3055, "highs_0.25s_gap": 0.0, "highs_0.25s_cpu": 0.3193, "highs_0.5s_gap": 0.0, "highs_0.5s_cpu": 0.6502, "highs_2.0s_gap": 0.0, "highs_2.0s_cpu": 1.7669}
+[sizing n=60 K=8] {"exact_cpu": 1.4045, "exact_status": "optimal", "nodes": 133, "n_open_opt": 14, "greedy_gap": 0.1032, "lp_round_gap": 0.0677, "lp_round_cpu": 0.0027, "ls_flip_60_gap": 0.0629, "ls_flip_60_cpu": 0.0904, "ls_flip_150_gap": 0.0629, "ls_flip_150_cpu": 0.172, "ls_flip_400_gap": 0.0629, "ls_flip_400_cpu": 0.1725, "ls_swap_400_gap": 0.0153, "ls_swap_400_cpu": 0.3677, "highs_0.25s_gap": 0.0, "highs_0.25s_cpu": 0.3107, "highs_0.5s_gap": 0.0, "highs_0.5s_cpu": 0.6423, "highs_2.0s_gap": 0.0, "highs_2.0s_cpu": 1.3991}
+[sizing n=60 K=8] {"exact_cpu": 1.3072, "exact_status": "optimal", "nodes": 39, "n_open_opt": 14, "greedy_gap": 0.3667, "lp_round_gap": 0.0721, "lp_round_cpu": 0.0026, "ls_flip_60_gap": 0.1245, "ls_flip_60_cpu": 0.0876, "ls_flip_150_gap": 0.1245, "ls_flip_150_cpu": 0.1658, "ls_flip_400_gap": 0.1245, "ls_flip_400_cpu": 0.1664, "ls_swap_400_gap": 0.1368, "ls_swap_400_cpu": 0.6249, "highs_0.25s_gap": 0.0, "highs_0.25s_cpu": 0.289, "highs_0.5s_gap": 0.0, "highs_0.5s_cpu": 0.6147, "highs_2.0s_gap": 0.0, "highs_2.0s_cpu": 1.308}
+[sizing summary n=60 K=8] {"exact_cpu": 1.2178, "nodes": 111.3333, "n_open_opt": 13.3333, "greedy_gap": 0.2075, "lp_round_gap": 0.0767, "lp_round_cpu": 0.0025, "ls_flip_60_gap": 0.0758, "ls_flip_60_cpu": 0.0883, "ls_flip_150_gap": 0.0737, "ls_flip_150_cpu": 0.181, "ls_flip_400_gap": 0.0737, "ls_flip_400_cpu": 0.1871, "ls_swap_400_gap": 0.0542, "ls_swap_400_cpu": 0.42, "highs_0.25s_gap": 0.0, "highs_0.25s_cpu": 0.3116, "highs_0.5s_gap": 0.0, "highs_0.5s_cpu": 0.6102, "highs_2.0s_gap": 0.0, "highs_2.0s_cpu": 1.2194, "exact_cpu_max": 1.7717, "n_limit": 0}
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+[sizing n=80 K=10] {"exact_cpu": 3.4045, "exact_status": "optimal", "nodes": 1009, "n_open_opt": 19, "greedy_gap": 0.2335, "lp_round_gap": 0.0492, "lp_round_cpu": 0.0026, "ls_flip_60_gap": 0.0839, "ls_flip_60_cpu": 0.1002, "ls_flip_150_gap": 0.0625, "ls_flip_150_cpu": 0.2322, "ls_flip_400_gap": 0.0625, "ls_flip_400_cpu": 0.2413, "ls_swap_400_gap": 0.0696, "ls_swap_400_cpu": 0.6199, "highs_0.25s_gap": 0.0073, "highs_0.25s_cpu": 0.3238, "highs_0.5s_gap": 0.0073, "highs_0.5s_cpu": 0.6569, "highs_2.0s_gap": 0.0067, "highs_2.0s_cpu": 2.3331}
+[sizing n=80 K=10] {"exact_cpu": 2.4416, "exact_status": "optimal", "nodes": 175, "n_open_opt": 18, "greedy_gap": 0.1823, "lp_round_gap": 0.0312, "lp_round_cpu": 0.003, "ls_flip_60_gap": 0.1194, "ls_flip_60_cpu": 0.0918, "ls_flip_150_gap": 0.1051, "ls_flip_150_cpu": 0.2233, "ls_flip_400_gap": 0.0776, "ls_flip_400_cpu": 0.4656, "ls_swap_400_gap": 0.0454, "ls_swap_400_cpu": 0.4013, "highs_0.25s_gap": 0.0, "highs_0.25s_cpu": 0.3028, "highs_0.5s_gap": 0.0, "highs_0.5s_cpu": 0.624, "highs_2.0s_gap": 0.0, "highs_2.0s_cpu": 2.2487}
+[sizing n=80 K=10] {"exact_cpu": 1.6303, "exact_status": "optimal", "nodes": 41, "n_open_opt": 19, "greedy_gap": 0.4194, "lp_round_gap": 0.0619, "lp_round_cpu": 0.0029, "ls_flip_60_gap": 0.2062, "ls_flip_60_cpu": 0.0911, "ls_flip_150_gap": 0.1169, "ls_flip_150_cpu": 0.2163, "ls_flip_400_gap": 0.086, "ls_flip_400_cpu": 0.4788, "ls_swap_400_gap": 0.1653, "ls_swap_400_cpu": 0.7207, "highs_0.25s_gap": 0.0, "highs_0.25s_cpu": 0.2915, "highs_0.5s_gap": 0.0, "highs_0.5s_cpu": 0.5904, "highs_2.0s_gap": 0.0, "highs_2.0s_cpu": 1.6373}
+[sizing n=80 K=10] {"exact_cpu": 4.6342, "exact_status": "optimal", "nodes": 821, "n_open_opt": 18, "greedy_gap": 0.1184, "lp_round_gap": 0.0531, "lp_round_cpu": 0.0029, "ls_flip_60_gap": 0.0797, "ls_flip_60_cpu": 0.0957, "ls_flip_150_gap": 0.0607, "ls_flip_150_cpu": 0.2181, "ls_flip_400_gap": 0.0274, "ls_flip_400_cpu": 0.4743, "ls_swap_400_gap": 0.0484, "ls_swap_400_cpu": 0.366, "highs_0.25s_gap": 0.0026, "highs_0.25s_cpu": 0.3373, "highs_0.5s_gap": 0.0026, "highs_0.5s_cpu": 0.6248, "highs_2.0s_gap": 0.0026, "highs_2.0s_cpu": 2.5995}
+[sizing n=80 K=10] {"exact_cpu": 5.0047, "exact_status": "optimal", "nodes": 2579, "n_open_opt": 17, "greedy_gap": 0.2679, "lp_round_gap": 0.1059, "lp_round_cpu": 0.0027, "ls_flip_60_gap": 0.1042, "ls_flip_60_cpu": 0.1021, "ls_flip_150_gap": 0.0426, "ls_flip_150_cpu": 0.2323, "ls_flip_400_gap": 0.0426, "ls_flip_400_cpu": 0.3771, "ls_swap_400_gap": 0.1058, "ls_swap_400_cpu": 0.6522, "highs_0.25s_gap": 0.0053, "highs_0.25s_cpu": 0.2945, "highs_0.5s_gap": 0.0053, "highs_0.5s_cpu": 0.6058, "highs_2.0s_gap": 0.0053, "highs_2.0s_cpu": 2.2639}
+[sizing n=80 K=10] {"exact_cpu": 0.9009, "exact_status": "optimal", "nodes": 5, "n_open_opt": 17, "greedy_gap": 0.2281, "lp_round_gap": 0.1076, "lp_round_cpu": 0.0027, "ls_flip_60_gap": 0.0654, "ls_flip_60_cpu": 0.0916, "ls_flip_150_gap": 0.0461, "ls_flip_150_cpu": 0.2375, "ls_flip_400_gap": 0.0389, "ls_flip_400_cpu": 0.4954, "ls_swap_400_gap": 0.0456, "ls_swap_400_cpu": 0.6309, "highs_0.25s_gap": 0.0, "highs_0.25s_cpu": 0.3319, "highs_0.5s_gap": 0.0, "highs_0.5s_cpu": 0.6515, "highs_2.0s_gap": 0.0, "highs_2.0s_cpu": 0.9053}
+[sizing summary n=80 K=10] {"exact_cpu": 3.0027, "nodes": 771.6667, "n_open_opt": 18.0, "greedy_gap": 0.2416, "lp_round_gap": 0.0681, "lp_round_cpu": 0.0028, "ls_flip_60_gap": 0.1098, "ls_flip_60_cpu": 0.0954, "ls_flip_150_gap": 0.0723, "ls_flip_150_cpu": 0.2266, "ls_flip_400_gap": 0.0558, "ls_flip_400_cpu": 0.4221, "ls_swap_400_gap": 0.08, "ls_swap_400_cpu": 0.5652, "highs_0.25s_gap": 0.0025, "highs_0.25s_cpu": 0.3136, "highs_0.5s_gap": 0.0025, "highs_0.5s_cpu": 0.6256, "highs_2.0s_gap": 0.0024, "highs_2.0s_cpu": 1.998, "exact_cpu_max": 5.0047, "n_limit": 0}
+smoke done
