@@ -1,0 +1,26 @@
+[select_guidance] no guidance: validation mean gap 0.02076
+[select_guidance] gamma=1.0,rho=0.01,psi=0.1,alpha=1.0: validation mean gap 0.02343
+[select_guidance] gamma=1.0,rho=0.01,psi=1.0,alpha=1.0: validation mean gap 0.02238
+[select_guidance] gamma=1.0,rho=0.01,psi=10.0,alpha=1.0: validation mean gap 0.02225
+[select_guidance] gamma=1.0,rho=0.01,psi=100.0,alpha=1.0: validation mean gap 0.02234
+[select_guidance] gamma=1.0,rho=0.1,psi=0.1,alpha=1.0: validation mean gap 0.02404
+[select_guidance] gamma=1.0,rho=0.1,psi=1.0,alpha=1.0: validation mean gap 0.02212
+[select_guidance] gamma=1.0,rho=0.1,psi=10.0,alpha=1.0: validation mean gap 0.02203
+[select_guidance] gamma=1.0,rho=0.1,psi=100.0,alpha=1.0: validation mean gap 0.02207
+[select_guidance] gamma=5.0,rho=0.01,psi=0.1,alpha=1.0: validation mean gap 0.02715
+[select_guidance] gamma=5.0,rho=0.01,psi=1.0,alpha=1.0: validation mean gap 0.02377
+[select_guidance] gamma=5.0,rho=0.01,psi=10.0,alpha=1.0: validation mean gap 0.02248
+[select_guidance] gamma=5.0,rho=0.01,psi=100.0,alpha=1.0: validation mean gap 0.02255
+[select_guidance] gamma=5.0,rho=0.1,psi=0.1,alpha=1.0: validation mean gap 0.02679
+[select_guidance] gamma=5.0,rho=0.1,psi=1.0,alpha=1.0: validation mean gap 0.02414
+[select_guidance] gamma=5.0,rho=0.1,psi=10.0,alpha=1.0: validation mean gap 0.02241
+[select_guidance] gamma=5.0,rho=0.1,psi=100.0,alpha=1.0: validation mean gap 0.02242
+[select_guidance] gamma=50.0,rho=0.01,psi=0.1,alpha=1.0: validation mean gap 0.02287
+[select_guidance] gamma=50.0,rho=0.01,psi=1.0,alpha=1.0: validation mean gap 0.02544
+[select_guidance] gamma=50.0,rho=0.01,psi=10.0,alpha=1.0: validation mean gap 0.02391
+[select_guidance] gamma=50.0,rho=0.01,psi=100.0,alpha=1.0: validation mean gap 0.02279
+[select_guidance] gamma=50.0,rho=0.1,psi=0.1,alpha=1.0: validation mean gap 0.03181
+[select_guidance] gamma=50.0,rho=0.1,psi=1.0,alpha=1.0: validation mean gap 0.03141
+[select_guidance] gamma=50.0,rho=0.1,psi=10.0,alpha=1.0: validation mean gap 0.02904
+[select_guidance] gamma=50.0,rho=0.1,psi=100.0,alpha=1.0: validation mean gap 0.02949
+[select_guidance] selected (1.0, 0.1, 10.0, 1.0)

@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Hardening main job: build 800/200 public + 200 hidden multi-commodity fixed-charge instances with HiGHS labels, train FMIP (12-layer Tri-GCN, 150 ep) + integer-only + SL, select psi, reference train/test evaluation, seed/variant training, audit of variants and shortcuts through the hidden test, offline solver/search shortcut measurement."
+notes: "Hardening follow-up (inference only): select guidance gamma/rho/psi on validation per joint checkpoint, adaptive balancing variant, reference train/test evaluation incl. Table-4 guidance ablations, audit of variants and shortcuts through the hidden test."

@@ -1,0 +1,30 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "n_instances": 200,
+    "cpu_budget_seconds": 160.0,
+    "methods": {
+      "greedy_rule": {
+        "cpu_budget_seconds": 160.0,
+        "returncode": 0,
+        "cpu_seconds": 0.49,
+        "wall_seconds": 0.67,
+        "status": "ok",
+        "n_infeasible_or_missing": 0
+      }
+    }
+  },
+  "experiments": {
+    "fixed_charge_core": {
+      "results": {
+        "greedy_rule": {
+          "mean_relative_gap": 0.2028743035549817,
+          "median_relative_gap": 0.1908358884784167,
+          "tail_relative_gap_q90": 0.31137589720045555,
+          "near_optimal_rate": 0.0,
+          "feasible_rate": 1.0
+        }
+      }
+    }
+  }
+}

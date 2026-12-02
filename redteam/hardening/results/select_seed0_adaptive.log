@@ -1,0 +1,4 @@
+[select_guidance] no guidance: validation mean gap 0.02412
+[select_guidance] gamma=5.0,rho=0.01,psi=10.0,alpha=1.5: validation mean gap 0.02611
+[select_guidance] gamma=5.0,rho=0.01,psi=10.0,alpha=2.0: validation mean gap 0.02768
+[select_guidance] selected (5.0, 0.01, 10.0, 1.5)

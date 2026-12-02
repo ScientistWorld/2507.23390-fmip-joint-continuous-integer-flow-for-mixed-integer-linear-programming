@@ -1,0 +1,11 @@
+{
+  "gamma": 5.0,
+  "rho": 0.01,
+  "psi": 10.0,
+  "adaptive_alpha": 1.5,
+  "validation_mean_gap": {
+    "gamma=5.0,rho=0.01,psi=10.0,alpha=1.5": 0.026110630141865817,
+    "gamma=5.0,rho=0.01,psi=10.0,alpha=2.0": 0.027684861098301646
+  },
+  "validation_mean_gap_no_guidance": 0.024121010100220417
+}
