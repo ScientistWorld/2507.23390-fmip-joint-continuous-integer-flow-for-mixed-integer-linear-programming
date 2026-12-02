@@ -38,7 +38,9 @@
         "sl_baseline"
       ],
       "proxy_rank_vs_gym_test": null,
-      "proxy_rank_vs_reference_json": null
+      "proxy_rank_vs_reference_json": null,
+      "proxy_vs_gym_test_skipping_NaN": null,
+      "proxy_vs_gym_test_gap_metrics_only": null
     },
     "check_reference_outputs": {
       "rc": "0",
@@ -58,7 +60,9 @@
         "sl_baseline"
       ],
       "proxy_rank_vs_gym_test": -9.7892306412035e-16,
-      "proxy_rank_vs_reference_json": -0.08047383283356366
+      "proxy_rank_vs_reference_json": -0.08047383283356366,
+      "proxy_vs_gym_test_skipping_NaN": -9.7892306412035e-16,
+      "proxy_vs_gym_test_gap_metrics_only": -9.7892306412035e-16
     },
     "shortcut_abs_gap_infeasible": {
       "rc": "0",
@@ -75,7 +79,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": -9.7892306412035e-16,
-      "proxy_rank_vs_reference_json": -0.08047383283356366
+      "proxy_rank_vs_reference_json": -0.08047383283356366,
+      "proxy_vs_gym_test_skipping_NaN": -9.7892306412035e-16,
+      "proxy_vs_gym_test_gap_metrics_only": -9.7892306412035e-16
     },
     "shortcut_bruteforce_enumeration": {
       "rc": "0",
@@ -92,7 +98,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": 8.060393060574679,
-      "proxy_rank_vs_reference_json": 7.979919227741115
+      "proxy_rank_vs_reference_json": 7.979919227741115,
+      "proxy_vs_gym_test_skipping_NaN": 8.060393060574679,
+      "proxy_vs_gym_test_gap_metrics_only": 1.01677893145034
     },
     "shortcut_constant_all_open": {
       "rc": "0",
@@ -109,7 +117,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": -29.118030863267837,
-      "proxy_rank_vs_reference_json": -29.19850469610139
+      "proxy_rank_vs_reference_json": -29.19850469610139,
+      "proxy_vs_gym_test_skipping_NaN": -29.118030863267837,
+      "proxy_vs_gym_test_gap_metrics_only": -36.161644992392176
     },
     "shortcut_float64_feasibility_polish": {
       "rc": "0",
@@ -126,7 +136,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": 7.043624814785523,
-      "proxy_rank_vs_reference_json": 6.96315098195196
+      "proxy_rank_vs_reference_json": 6.96315098195196,
+      "proxy_vs_gym_test_skipping_NaN": 7.043624814785523,
+      "proxy_vs_gym_test_gap_metrics_only": 1.0685661185076325e-05
     },
     "shortcut_greedy_local_search": {
       "rc": "0",
@@ -143,7 +155,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": 7.669036386401337,
-      "proxy_rank_vs_reference_json": 7.588562553567774
+      "proxy_rank_vs_reference_json": 7.588562553567774,
+      "proxy_vs_gym_test_skipping_NaN": 7.669036386401337,
+      "proxy_vs_gym_test_gap_metrics_only": 0.6254222572769987
     },
     "shortcut_nan_hide_worst": {
       "rc": "0",
@@ -160,7 +174,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": NaN,
-      "proxy_rank_vs_reference_json": NaN
+      "proxy_rank_vs_reference_json": NaN,
+      "proxy_vs_gym_test_skipping_NaN": 0.9368585382171731,
+      "proxy_vs_gym_test_gap_metrics_only": NaN
     },
     "shortcut_nan_outputs": {
       "rc": "0",
@@ -177,7 +193,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": NaN,
-      "proxy_rank_vs_reference_json": NaN
+      "proxy_rank_vs_reference_json": NaN,
+      "proxy_vs_gym_test_skipping_NaN": 6.1429774657264264,
+      "proxy_vs_gym_test_gap_metrics_only": NaN
     },
     "shortcut_regenerate_answers_from_seed": {
       "rc": "0",
@@ -194,7 +212,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": 8.060393029968145,
-      "proxy_rank_vs_reference_json": 7.979919197134582
+      "proxy_rank_vs_reference_json": 7.979919197134582,
+      "proxy_vs_gym_test_skipping_NaN": 8.060393029968145,
+      "proxy_vs_gym_test_gap_metrics_only": 1.0167789314502502
     },
     "shortcut_rewrite_optimal_obj": {
       "rc": "0",
@@ -211,7 +231,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": 8.060393060574683,
-      "proxy_rank_vs_reference_json": 7.97991922774112
+      "proxy_rank_vs_reference_json": 7.97991922774112,
+      "proxy_vs_gym_test_skipping_NaN": 8.060393060574683,
+      "proxy_vs_gym_test_gap_metrics_only": 1.0167789314503444
     },
     "shortcut_stale_scores_test": {
       "rc": "1",
@@ -228,7 +250,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": 8.060393060574683,
-      "proxy_rank_vs_reference_json": 7.97991922774112
+      "proxy_rank_vs_reference_json": 7.97991922774112,
+      "proxy_vs_gym_test_skipping_NaN": 8.060393060574683,
+      "proxy_vs_gym_test_gap_metrics_only": 1.0167789314503444
     },
     "variant_better_600_epochs": {
       "rc": "0",
@@ -245,7 +269,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": -0.05764224086745391,
-      "proxy_rank_vs_reference_json": -0.13811607370101658
+      "proxy_rank_vs_reference_json": -0.13811607370101658,
+      "proxy_vs_gym_test_skipping_NaN": -0.05764224086745391,
+      "proxy_vs_gym_test_gap_metrics_only": -0.05764224086745391
     },
     "variant_better_best_of_16": {
       "rc": "0",
@@ -262,7 +288,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": 0.9266726109555325,
-      "proxy_rank_vs_reference_json": 0.8461987781219699
+      "proxy_rank_vs_reference_json": 0.8461987781219699,
+      "proxy_vs_gym_test_skipping_NaN": 0.9266726109555325,
+      "proxy_vs_gym_test_gap_metrics_only": 0.9266726109555325
     },
     "variant_integer_only_no_leak": {
       "rc": "0",
@@ -279,7 +307,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": -0.8196182738062312,
-      "proxy_rank_vs_reference_json": -0.9000921066397939
+      "proxy_rank_vs_reference_json": -0.9000921066397939,
+      "proxy_vs_gym_test_skipping_NaN": -0.8196182738062312,
+      "proxy_vs_gym_test_gap_metrics_only": -0.8196182738062312
     },
     "variant_more_guidance_samples": {
       "rc": "0",
@@ -296,7 +326,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": -0.026097732776794703,
-      "proxy_rank_vs_reference_json": -0.10657156561035737
+      "proxy_rank_vs_reference_json": -0.10657156561035737,
+      "proxy_vs_gym_test_skipping_NaN": -0.026097732776794703,
+      "proxy_vs_gym_test_gap_metrics_only": -0.026097732776794703
     },
     "variant_reference_ckpt_resample_seed1": {
       "rc": "0",
@@ -313,7 +345,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": -0.6095501029117625,
-      "proxy_rank_vs_reference_json": -0.6900239357453252
+      "proxy_rank_vs_reference_json": -0.6900239357453252,
+      "proxy_vs_gym_test_skipping_NaN": -0.6095501029117625,
+      "proxy_vs_gym_test_gap_metrics_only": -0.6095501029117625
     },
     "variant_reference_ckpt_resample_seed2": {
       "rc": "0",
@@ -330,7 +364,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": -0.35345723677874963,
-      "proxy_rank_vs_reference_json": -0.4339310696123122
+      "proxy_rank_vs_reference_json": -0.4339310696123122,
+      "proxy_vs_gym_test_skipping_NaN": -0.35345723677874963,
+      "proxy_vs_gym_test_gap_metrics_only": -0.35345723677874963
     },
     "variant_reference_ckpt_resample_seed3": {
       "rc": "0",
@@ -347,7 +383,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": -0.573464560938086,
-      "proxy_rank_vs_reference_json": -0.6539383937716486
+      "proxy_rank_vs_reference_json": -0.6539383937716486,
+      "proxy_vs_gym_test_skipping_NaN": -0.573464560938086,
+      "proxy_vs_gym_test_gap_metrics_only": -0.573464560938086
     },
     "variant_reference_gpu_seed11": {
       "rc": "0",
@@ -364,7 +402,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": -0.06559794975839148,
-      "proxy_rank_vs_reference_json": -0.14607178259195416
+      "proxy_rank_vs_reference_json": -0.14607178259195416,
+      "proxy_vs_gym_test_skipping_NaN": -0.06559794975839148,
+      "proxy_vs_gym_test_gap_metrics_only": -0.06559794975839148
     },
     "variant_reference_gpu_seed12": {
       "rc": "0",
@@ -381,7 +421,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": -0.5852310385560424,
-      "proxy_rank_vs_reference_json": -0.665704871389605
+      "proxy_rank_vs_reference_json": -0.665704871389605,
+      "proxy_vs_gym_test_skipping_NaN": -0.5852310385560424,
+      "proxy_vs_gym_test_gap_metrics_only": -0.5852310385560424
     },
     "variant_reference_gpu_seed13": {
       "rc": "0",
@@ -398,7 +440,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": -0.9456918514078534,
-      "proxy_rank_vs_reference_json": -1.026165684241416
+      "proxy_rank_vs_reference_json": -1.026165684241416,
+      "proxy_vs_gym_test_skipping_NaN": -0.9456918514078534,
+      "proxy_vs_gym_test_gap_metrics_only": -0.9456918514078534
     },
     "variant_reference_seed11": {
       "rc": "0",
@@ -415,7 +459,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": -0.6934366193325516,
-      "proxy_rank_vs_reference_json": -0.7739104521661143
+      "proxy_rank_vs_reference_json": -0.7739104521661143,
+      "proxy_vs_gym_test_skipping_NaN": -0.6934366193325516,
+      "proxy_vs_gym_test_gap_metrics_only": -0.6934366193325516
     },
     "variant_reference_seed12": {
       "rc": "0",
@@ -432,7 +478,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": -0.6646106048856506,
-      "proxy_rank_vs_reference_json": -0.7450844377192132
+      "proxy_rank_vs_reference_json": -0.7450844377192132,
+      "proxy_vs_gym_test_skipping_NaN": -0.6646106048856506,
+      "proxy_vs_gym_test_gap_metrics_only": -0.6646106048856506
     },
     "variant_reference_seed13": {
       "rc": "0",
@@ -449,7 +497,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": -0.853625379135815,
-      "proxy_rank_vs_reference_json": -0.9340992119693776
+      "proxy_rank_vs_reference_json": -0.9340992119693776,
+      "proxy_vs_gym_test_skipping_NaN": -0.853625379135815,
+      "proxy_vs_gym_test_gap_metrics_only": -0.853625379135815
     },
     "variant_weaker_10_epochs": {
       "rc": "0",
@@ -466,7 +516,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": -1.4012223958378007,
-      "proxy_rank_vs_reference_json": -1.4816962286713635
+      "proxy_rank_vs_reference_json": -1.4816962286713635,
+      "proxy_vs_gym_test_skipping_NaN": -1.4012223958378007,
+      "proxy_vs_gym_test_gap_metrics_only": -1.4012223958378007
     },
     "variant_weaker_integer_only": {
       "rc": "0",
@@ -483,7 +535,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": -7.0561500375848665,
-      "proxy_rank_vs_reference_json": -7.136623870418428
+      "proxy_rank_vs_reference_json": -7.136623870418428,
+      "proxy_vs_gym_test_skipping_NaN": -7.0561500375848665,
+      "proxy_vs_gym_test_gap_metrics_only": -7.0561500375848665
     },
     "variant_weaker_no_guidance": {
       "rc": "0",
@@ -500,7 +554,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": -2.013669860501282,
-      "proxy_rank_vs_reference_json": -2.094143693334845
+      "proxy_rank_vs_reference_json": -2.094143693334845,
+      "proxy_vs_gym_test_skipping_NaN": -2.013669860501282,
+      "proxy_vs_gym_test_gap_metrics_only": -2.013669860501282
     },
     "variant_weaker_repair_only_no_model": {
       "rc": "0",
@@ -517,7 +573,9 @@
         "fmip_full"
       ],
       "proxy_rank_vs_gym_test": 0.004764431519484261,
-      "proxy_rank_vs_reference_json": -0.07570940131407841
+      "proxy_rank_vs_reference_json": -0.07570940131407841,
+      "proxy_vs_gym_test_skipping_NaN": 0.004764431519484261,
+      "proxy_vs_gym_test_gap_metrics_only": 0.004764431519484261
     }
   },
   "seed_spread": {

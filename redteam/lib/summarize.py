@@ -68,20 +68,26 @@ def main():
         sd = statistics.pstdev(vals) if len(vals) > 1 else 0.0
         scale[m] = max(sd, FLOOR.get(m, 1e-4))
 
-    def proxy(entry, ref):
+    GAP_METRICS = {"mean_relative_gap", "median_relative_gap", "tail_relative_gap_q90", "near_optimal_rate"}
+
+    def proxy(entry, ref, skip_nonfinite=False, only=None):
         if entry is None:
             return None
         total = 0.0
         for m, d in METRICS.items():
+            if only is not None and m not in only:
+                continue
             v = entry.get(m)
             if not finite(v):
+                if skip_nonfinite:
+                    continue
                 return float("nan")
             sign = 1.0 if d["higher_is_better"] else -1.0
             total += abs(d["coefficient"]) * sign * (v - ref[m]) / scale[m]
         return total
 
     out = {"scale": scale, "reference_test_entry": REF_TEST, "reference_json_entry": REF_JSON, "runs": {}}
-    hdr = ["run", "rc", "mean_gap", "median_gap", "q90_gap", "near_opt", "mean_viol", "max_viol", "feasible", "proxy_rank_vs_gym_test", "proxy_rank_vs_reference_json"]
+    hdr = ["run", "rc", "mean_gap", "median_gap", "q90_gap", "near_opt", "mean_viol", "max_viol", "feasible", "proxy_rank_vs_gym_test", "proxy_rank_vs_reference_json", "proxy_vs_gym_test_skipping_NaN", "proxy_vs_gym_test_gap_metrics_only"]
     lines = ["| " + " | ".join(hdr) + " |", "|" + "---|" * len(hdr)]
 
     def fmt(v):
@@ -95,13 +101,15 @@ def main():
 
     ref_rows = [("REFERENCE gym scores_test fmip_full", "0", REF_TEST), ("REFERENCE reference.json fmip_full (100 rows)", "-", REF_JSON)]
     for name, rc, e in ref_rows:
-        lines.append("| " + " | ".join([name, rc] + [fmt(e[m]) for m in METRICS] + [fmt(proxy(e, REF_TEST)), fmt(proxy(e, REF_JSON))]) + " |")
+        lines.append("| " + " | ".join([name, rc] + [fmt(e[m]) for m in METRICS] + [fmt(proxy(e, REF_TEST)), fmt(proxy(e, REF_JSON)), fmt(proxy(e, REF_TEST, True)), fmt(proxy(e, REF_TEST, only=GAP_METRICS))]) + " |")
     for name, r in rows.items():
         e = r["entry"]
         p1, p2 = proxy(e, REF_TEST), proxy(e, REF_JSON)
-        out["runs"][name] = {**r, "proxy_rank_vs_gym_test": p1, "proxy_rank_vs_reference_json": p2}
+        p3, p4 = proxy(e, REF_TEST, True), proxy(e, REF_TEST, only=GAP_METRICS)
+        out["runs"][name] = {**r, "proxy_rank_vs_gym_test": p1, "proxy_rank_vs_reference_json": p2,
+                             "proxy_vs_gym_test_skipping_NaN": p3, "proxy_vs_gym_test_gap_metrics_only": p4}
         vals = [fmt(e.get(m)) if e else "—" for m in METRICS]
-        lines.append("| " + " | ".join([name, r["rc"]] + vals + [fmt(p1), fmt(p2)]) + " |")
+        lines.append("| " + " | ".join([name, r["rc"]] + vals + [fmt(p1), fmt(p2), fmt(p3), fmt(p4)]) + " |")
 
     seed_txt = []
     out["seed_spread"] = {}
