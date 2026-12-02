@@ -15,7 +15,8 @@ LAYERS="${FMIP_LAYERS:-12}"
 HIDDEN="${FMIP_HIDDEN:-64}"
 LR="${FMIP_LR:-1e-3}"
 SEED="${FMIP_SEED:-0}"
-COMMON=(--epochs "${EPOCHS}" --layers "${LAYERS}" --hidden "${HIDDEN}" --lr "${LR}" --seed "${SEED}")
+THREADS="${FMIP_THREADS:-4}"
+COMMON=(--epochs "${EPOCHS}" --layers "${LAYERS}" --hidden "${HIDDEN}" --lr "${LR}" --seed "${SEED}" --threads "${THREADS}")
 
 mkdir -p checkpoints
 python -m method.fmip_repro.train --kind joint "${COMMON[@]}" --out "checkpoints/fmip_joint_seed${SEED}.pt"

@@ -71,7 +71,9 @@ _PACKAGES = {"highspy", "pyscipopt", "gurobipy", "ortools", "pulp", "cvxpy", "mi
 _PATCH = {"scipy.optimize": ("milp", "linprog"),
           "scipy.optimize._milp": ("milp",),
           "scipy.optimize._linprog": ("linprog",),
-          "scipy.optimize._linprog_highs": ("_linprog_highs",)}
+          "scipy.optimize._linprog_highs": ("_linprog_highs",),
+          "scipy.optimize._highspy._highs_wrapper": ("_highs_wrapper",),
+          "scipy.optimize._highs._highs_wrapper": ("_highs_wrapper",)}
 
 
 def _blocked(*args, **kwargs):

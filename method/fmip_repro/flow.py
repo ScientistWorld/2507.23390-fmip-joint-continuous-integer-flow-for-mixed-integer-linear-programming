@@ -81,7 +81,7 @@ def train_model(instances: list[dict], kind: str, hidden: int, layers: int, epoc
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
-            tot += float(loss)
+            tot += loss.item()
             nb += 1
         sched.step()
         if (epoch + 1) % log_every == 0 or epoch == 0 or epoch + 1 == epochs:

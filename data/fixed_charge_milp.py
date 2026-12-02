@@ -196,6 +196,22 @@ def solve_exact(params: dict, time_limit: float = 60.0, mip_rel_gap: float = 1e-
 # ---------------------------------------------------------------------------
 
 
+def _solve_row(args: tuple) -> dict:
+    rid, split, params, time_limit = args
+    sol = solve_exact(params, time_limit=time_limit)
+    row = {
+        "id": rid,
+        "split": split,
+        "params": params,
+        "best_known_obj": sol["obj"],
+        "solver_status": sol["status"],
+    }
+    if split == "train":
+        # Supervision labels exist only for the training split.
+        row["label"] = {"y": sol["y"], "x": sol["x"]}
+    return row
+
+
 def generate_dataset(
     output: Path,
     n_train: int,
@@ -204,8 +220,13 @@ def generate_dataset(
     n_commodities: int = DEFAULT_N_COMMODITIES,
     seed: int = DEFAULT_SEED,
     time_limit: float = 60.0,
+    workers: int = 1,
 ) -> None:
-    """Write ``output`` (JSONL).  Resumable: rows already present are kept."""
+    """Write ``output`` (JSONL).  Resumable: rows already present are kept.
+
+    Instances are sampled sequentially from ``seed``; the HiGHS solves can run
+    in parallel without changing the result.
+    """
     output.parent.mkdir(parents=True, exist_ok=True)
     done: dict[str, dict] = {}
     if output.exists():
@@ -216,31 +237,40 @@ def generate_dataset(
                     row = json.loads(line)
                     done[row["id"]] = row
     rng = np.random.default_rng(seed)
-    total = n_train + n_valid
+    jobs = []
+    for idx in range(n_train + n_valid):
+        split = "train" if idx < n_train else "valid"
+        params = make_params(rng, n_facilities, n_commodities)
+        jobs.append((f"mfc_{split}_{idx:05d}", split, params, time_limit))
+    todo = [j for j in jobs if j[0] not in done or done[j[0]].get("params") != j[2]]
+    print(f"[data] {len(jobs) - len(todo)} cached, {len(todo)} to solve with {workers} worker(s)", flush=True)
+    rows = {rid: done[rid] for rid, _, _, _ in jobs if rid in done and done[rid].get("params") is not None}
     tmp = output.with_suffix(".partial")
-    with tmp.open("w", encoding="utf-8") as f:
-        for idx in range(total):
-            split = "train" if idx < n_train else "valid"
-            params = make_params(rng, n_facilities, n_commodities)
-            rid = f"mfc_{split}_{idx:05d}"
-            row = done.get(rid)
-            if row is None or row.get("params") != params:
-                sol = solve_exact(params, time_limit=time_limit)
-                row = {
-                    "id": rid,
-                    "split": split,
-                    "params": params,
-                    "best_known_obj": sol["obj"],
-                    "solver_status": sol["status"],
-                }
-                if split == "train":
-                    # Supervision labels exist only for the training split.
-                    row["label"] = {"y": sol["y"], "x": sol["x"]}
-            f.write(json.dumps(row) + "\n")
-            f.flush()
-            if (idx + 1) % 50 == 0:
-                print(f"[data] {idx + 1}/{total} instances", flush=True)
-    tmp.replace(output)
+
+    def flush() -> None:
+        with tmp.open("w", encoding="utf-8") as f:
+            for rid, _, _, _ in jobs:
+                if rid in rows:
+                    f.write(json.dumps(rows[rid]) + "\n")
+        tmp.replace(output)
+
+    if workers > 1 and todo:
+        from multiprocessing import Pool
+
+        with Pool(workers) as pool:
+            for k, row in enumerate(pool.imap(_solve_row, todo, chunksize=4)):
+                rows[row["id"]] = row
+                if (k + 1) % 100 == 0:
+                    print(f"[data] solved {k + 1}/{len(todo)}", flush=True)
+                    flush()
+    else:
+        for k, job in enumerate(todo):
+            row = _solve_row(job)
+            rows[row["id"]] = row
+            if (k + 1) % 100 == 0:
+                print(f"[data] solved {k + 1}/{len(todo)}", flush=True)
+                flush()
+    flush()
 
 
 def load_instances(path: str | Path, split: str | None = None) -> list[dict]:
@@ -259,12 +289,13 @@ def load_instances(path: str | Path, split: str | None = None) -> list[dict]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", default="data/fixed_charge_instances.jsonl")
-    parser.add_argument("--n-train", type=int, default=600)
+    parser.add_argument("--n-train", type=int, default=800)
     parser.add_argument("--n-valid", type=int, default=200)
     parser.add_argument("--n-facilities", type=int, default=DEFAULT_N_FACILITIES)
     parser.add_argument("--n-commodities", type=int, default=DEFAULT_N_COMMODITIES)
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
     parser.add_argument("--time-limit", type=float, default=60.0)
+    parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
     generate_dataset(
         Path(args.output),
@@ -274,6 +305,7 @@ def main() -> None:
         n_commodities=args.n_commodities,
         seed=args.seed,
         time_limit=args.time_limit,
+        workers=args.workers,
     )
 
 

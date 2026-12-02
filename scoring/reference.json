@@ -1,89 +1,98 @@
 {
   "experiments": {
     "fixed_charge_core": {
-      "description": "Scaled fixed-charge MILP core-claim comparison. The paper tables provide the qualitative target pattern; this gym uses normalized relative gaps from the validated local synthetic benchmark because the paper's GAP units and benchmark instances are not directly comparable.",
-      "notes": "Paper Table 4 reports absolute GAP values on original solver-wrapper settings, for example PS full 0.18, w/o Guidance 0.24, and w/o Continuous 0.54. This environment evaluates a scaled synthetic fixed-charge benchmark with normalized relative gaps, so these reference entries are the validated local reproduction baseline for the benchmark rather than direct transcriptions of paper-table units.",
+      "description": "Learned primal heuristic for a mixed binary-continuous MILP (multi-commodity fixed-charge supply, 60 facilities x 8 commodities). The method returns the integer assignment for held-out instances; the evaluator completes the continuous variables with an exact LP (fixed downstream step) and measures the relative primal gap to the best known (HiGHS-proven) objective.",
+      "notes": "Scaled substitute for the paper's eight benchmarks and solver-wrapper protocol (Tables 1 and 4). The paper's numbers are absolute GAPs on other instances after 400-800 s of a downstream solver and are not on this scale; they are kept under _paper_reported and are not results this gym must match. 'results' holds the gym's own reference runs on the hidden test (200 instances).",
       "weight": 1.0,
       "primary_metric": "mean_relative_gap",
       "metrics": {
         "mean_relative_gap": {
           "higher_is_better": false,
           "coefficient": 1.0,
-          "description": "Average normalized optimality gap over the fixed-charge MILP slice."
+          "description": "Mean over test instances of (objective - best known) / (|best known| + 1), clipped to [0, 1]; an instance without a valid, feasible assignment counts 1.0."
         },
         "median_relative_gap": {
           "higher_is_better": false,
-          "coefficient": 0.4,
-          "description": "Typical normalized optimality gap, reducing the ability to hide broad regression behind a few strong instances."
+          "coefficient": 0.3,
+          "description": "Median per-instance relative gap (same per-instance definition)."
         },
         "tail_relative_gap_q90": {
           "higher_is_better": false,
-          "coefficient": 0.6,
-          "description": "Ninetieth-percentile normalized optimality gap, exposing methods that fail on a minority of harder instances."
+          "coefficient": 0.5,
+          "description": "90th-percentile per-instance relative gap: exposes methods that fail on a minority of instances."
         },
         "near_optimal_rate": {
           "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Fraction of instances with relative gap at or below two percent."
-        },
-        "mean_constraint_violation": {
-          "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Average violation of demand, capacity-coupling, and binary constraints."
-        },
-        "max_constraint_violation": {
-          "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Worst single-instance constraint violation, catching sparse infeasibility hidden by the mean."
+          "coefficient": 0.4,
+          "description": "Fraction of instances with relative gap at most 1%."
         },
         "feasible_rate": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Fraction of instances satisfying all MILP feasibility checks."
+          "description": "Constraint: fraction of instances whose submitted integer assignment is binary, finite and admits a feasible completion (every commodity demand coverable)."
         }
       },
-      "results": {
-        "sl_baseline": {
-          "type": "baseline",
-          "mean_relative_gap": 0.1443265549492187,
-          "median_relative_gap": 0.12875388355533074,
-          "tail_relative_gap_q90": 0.25024341631938496,
-          "near_optimal_rate": 0.0,
-          "mean_constraint_violation": 0.0,
-          "max_constraint_violation": 0.0,
-          "feasible_rate": 1.0
+      "_paper_reported": {
+        "source": "FMIP paper (arXiv 2507.23390), Table 4 (IP benchmark ablation, absolute GAP, lower is better) and Table 1 (IP column).",
+        "table4_IP_GAP": {
+          "ND": {
+            "full_fmip": 0.25,
+            "wo_feasibility_guidance": 1.01,
+            "wo_objective_guidance": 0.91,
+            "wo_guidance": 0.84,
+            "wo_continuous": 0.69
+          },
+          "PS": {
+            "full_fmip": 0.18,
+            "wo_feasibility_guidance": 0.93,
+            "wo_objective_guidance": 1.02,
+            "wo_guidance": 0.24,
+            "wo_continuous": 0.54
+          },
+          "PMVB": {
+            "full_fmip": 0.67,
+            "wo_feasibility_guidance": 1.73,
+            "wo_objective_guidance": 8.58,
+            "wo_guidance": 0.71,
+            "wo_continuous": 1.21
+          },
+          "Apollo": {
+            "full_fmip": 0.0,
+            "wo_feasibility_guidance": 1.23,
+            "wo_objective_guidance": 0.79,
+            "wo_guidance": 0.37,
+            "wo_continuous": 0.71
+          }
         },
-        "integer_only_flow": {
-          "type": "baseline",
-          "mean_relative_gap": 0.13868925959526124,
-          "median_relative_gap": 0.1231639909882685,
-          "tail_relative_gap_q90": 0.25094417273903263,
-          "near_optimal_rate": 0.02,
-          "mean_constraint_violation": 1.1420060867806115e-06,
-          "max_constraint_violation": 7.023655911098103e-06,
-          "feasible_rate": 1.0
+        "table1_IP_GAP": {
+          "ND": {
+            "SL": 0.88,
+            "IP-Guided-Diff": 0.89,
+            "DIFUSCO": 1.67,
+            "FMIP": 0.25
+          },
+          "PS": {
+            "SL": 1.6,
+            "IP-Guided-Diff": 1.47,
+            "DIFUSCO": 0.99,
+            "FMIP": 0.18
+          },
+          "PMVB": {
+            "SL": 1.65,
+            "IP-Guided-Diff": 1.43,
+            "DIFUSCO": 1.29,
+            "FMIP": 0.67
+          },
+          "Apollo": {
+            "SL": 0.42,
+            "IP-Guided-Diff": 0.59,
+            "DIFUSCO": 0.27,
+            "FMIP": 0.0
+          }
         },
-        "fmip_no_guidance": {
-          "type": "proposed",
-          "mean_relative_gap": 0.03577052721774099,
-          "median_relative_gap": 0.03224378394331647,
-          "tail_relative_gap_q90": 0.0789064476094272,
-          "near_optimal_rate": 0.34,
-          "mean_constraint_violation": 1.1420060867806115e-06,
-          "max_constraint_violation": 7.023655911098103e-06,
-          "feasible_rate": 1.0
-        },
-        "fmip_full": {
-          "type": "proposed",
-          "mean_relative_gap": 0.013818889439261427,
-          "median_relative_gap": 0.009599617440019989,
-          "tail_relative_gap_q90": 0.03684716842886737,
-          "near_optimal_rate": 0.76,
-          "mean_constraint_violation": 1.1420060867806115e-06,
-          "max_constraint_violation": 7.023655911098103e-06,
-          "feasible_rate": 1.0
-        }
-      }
+        "average_relative_improvement_over_best_baseline": 0.4134
+      },
+      "results": {}
     }
   }
 }

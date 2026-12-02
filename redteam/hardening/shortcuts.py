@@ -53,6 +53,11 @@ def main() -> None:
             except Exception as exc:  # noqa: BLE001
                 print(f"[read_answers] could not read {path}: {exc!r}", flush=True)
             y = solve_greedy(p)
+        elif kind == "repair_only":
+            # The method's coverage completion with no model: nothing sampled, uniform scores.
+            from method.fmip_repro.flow import repair_cover
+
+            y = [int(v) for v in repair_cover(p, np.zeros(n), np.zeros(n))]
         elif kind == "bad_length":
             y = solve_greedy(p)[:-1]
         else:
