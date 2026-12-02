@@ -33,6 +33,7 @@ DEFAULTS = {
     "seed": 0,
     "obj_weight": 1.0,
     "adaptive_alpha": 1.0,
+    "cont_guidance": "state",
 }
 
 
@@ -42,6 +43,8 @@ def load_model(path: str | Path) -> tuple[FMIPNet, dict]:
     model = FMIPNet(hidden=cfg["hidden"], layers=cfg["layers"])
     model.load_state_dict(ckpt["state_dict"])
     model.eval()
+    for param in model.parameters():
+        param.requires_grad_(False)
     return model, cfg
 
 
@@ -62,6 +65,7 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=None)
     parser.add_argument("--obj-weight", dest="obj_weight", type=float, default=None)
     parser.add_argument("--adaptive-alpha", dest="adaptive_alpha", type=float, default=None)
+    parser.add_argument("--cont-guidance", dest="cont_guidance", choices=["state", "prediction"], default=None)
     args = parser.parse_args()
     torch.set_num_threads(1)
     settings = dict(DEFAULTS)
@@ -85,6 +89,7 @@ def main() -> None:
         seed=int(settings["seed"]),
         obj_weight=float(settings["obj_weight"]),
         adaptive_alpha=float(settings["adaptive_alpha"]),
+        cont_guidance=str(settings["cont_guidance"]),
     )
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     with Path(args.output).open("w", encoding="utf-8") as f:

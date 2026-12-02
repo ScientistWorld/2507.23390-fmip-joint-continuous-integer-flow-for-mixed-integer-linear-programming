@@ -97,13 +97,18 @@ def _bern(p: torch.Tensor, gen: torch.Generator) -> torch.Tensor:
 @torch.no_grad()
 def sample_batch(model: FMIPNet, batch: dict, kind: str, guidance: bool, steps: int, n_samples: int,
                  psi: float, rho: float, gamma: float, gen: torch.Generator, obj_weight: float = 1.0,
-                 adaptive_alpha: float = 1.0):
+                 adaptive_alpha: float = 1.0, cont_guidance: str = "state"):
     """One generative trajectory per graph.  Returns (d_1, c_1, p) over the batch nodes.
 
     ``adaptive_alpha > 1`` enables the paper's adaptive guidance balancing
     (Sec. 5.5): per instance, gamma is multiplied by alpha when the objective
     term dominates the violation term and divided by alpha otherwise,
     cumulatively over the sampling steps.
+
+    ``cont_guidance="state"`` is the paper's continuous guidance (Eq. 6, Alg. 1):
+    a gradient step on the current state c_t of f(d_hat, c_hat_1(G_t)) taken
+    through the model, followed by a fresh prediction from the guided state.
+    ``"prediction"`` steps the predicted values c_hat_1 directly (cheaper).
     """
     nI, nC = batch["n_I"], batch["n_C"]
     if kind == "sl":
@@ -137,12 +142,26 @@ def sample_batch(model: FMIPNet, batch: dict, kind: str, guidance: bool, steps: 
             f = obj_weight * obj + gam * viol
             w = torch.softmax(-f / psi, dim=0)
             p = (w[:, batch["I_graph"]] * cand).sum(0)
-            # Continuous guidance (Eq. 6): gradient step on the predicted continuous values.
-            with torch.enable_grad():
-                cv = c_hat.detach().clone().requires_grad_(True)
-                fv = target_value(batch, p.detach().unsqueeze(0), cv.unsqueeze(0), gam, obj_weight).sum()
-                (g,) = torch.autograd.grad(fv, cv)
-            c_hat = torch.minimum(torch.maximum(c_hat - rho * g, lbC), ubC)
+            if cont_guidance == "state":
+                # Continuous guidance (Eq. 6 / Alg. 1): d_hat is drawn from the reweighted
+                # candidates; step the state c_t down the gradient of f(d_hat, c_hat_1(d_t, c_t))
+                # taken through the model, then re-predict c_hat_1 from the guided state.
+                idx = torch.multinomial(w.t().contiguous(), 1, generator=gen).squeeze(1)
+                d_hat = cand[idx[batch["I_graph"]], torch.arange(nI)]
+                with torch.enable_grad():
+                    cs = c.detach().clone().requires_grad_(True)
+                    _, ch = model(batch, d, cs, tg)
+                    fv = target_value(batch, d_hat.unsqueeze(0), ch.unsqueeze(0), gam, obj_weight).sum()
+                    (g,) = torch.autograd.grad(fv, cs)
+                c = torch.minimum(torch.maximum(c - rho * g, lbC), ubC)
+                _, c_hat = model(batch, d, c, tg)
+            else:
+                # Cheaper variant: gradient step on the predicted continuous values themselves.
+                with torch.enable_grad():
+                    cv = c_hat.detach().clone().requires_grad_(True)
+                    fv = target_value(batch, p.detach().unsqueeze(0), cv.unsqueeze(0), gam, obj_weight).sum()
+                    (g,) = torch.autograd.grad(fv, cv)
+                c_hat = torch.minimum(torch.maximum(c_hat - rho * g, lbC), ubC)
         ratio = (t1 - t0) / max(1.0 - t0, 1e-6)
         flip = torch.clamp(torch.where(d > 0.5, 1.0 - p, p) * ratio, 0.0, 1.0)
         d = torch.where(_bern(flip, gen) > 0.5, 1.0 - d, d)
@@ -170,7 +189,7 @@ def repair_cover(params: dict, y: np.ndarray, p: np.ndarray) -> np.ndarray:
 def predict(model: FMIPNet | None, instances: list[dict], kind: str, guidance: bool = True, steps: int = 12,
             n_samples: int = 32, psi: float = 1.0, rho: float = 0.1, gamma: float = 50.0, repair: bool = True,
             best_of: int = 1, seed: int = 0, batch_size: int = 64, obj_weight: float = 1.0,
-            adaptive_alpha: float = 1.0) -> list[dict]:
+            adaptive_alpha: float = 1.0, cont_guidance: str = "state") -> list[dict]:
     gen = torch.Generator().manual_seed(seed)
     preds = []
     for s in range(0, len(instances), batch_size):
@@ -180,7 +199,8 @@ def predict(model: FMIPNet | None, instances: list[dict], kind: str, guidance: b
         best = [None] * len(chunk)
         for _ in range(max(1, best_of)):
             d, c, p = sample_batch(model, batch, kind, guidance, steps, n_samples, psi, rho, gamma, gen,
-                                   obj_weight=obj_weight, adaptive_alpha=adaptive_alpha)
+                                   obj_weight=obj_weight, adaptive_alpha=adaptive_alpha,
+                                   cont_guidance=cont_guidance)
             ys = []
             for g, inst in enumerate(chunk):
                 a, b = batch["I_ptr"][g], batch["I_ptr"][g + 1]

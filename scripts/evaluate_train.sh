@@ -6,7 +6,7 @@
 # Method interface (identical on the hidden test):
 #   bash submissions/<name>/predict.sh INSTANCES.jsonl PREDICTIONS.jsonl
 #   -> one JSON line per instance: {"id": "...", "y": [0/1 for each facility]}
-# The method runs on CPU under a CPU-time budget (60 s + 0.5 s per instance)
+# The method runs on CPU under a CPU-time budget (60 s + 1.5 s per instance)
 # with MILP/LP solver entry points unavailable; the evaluator completes the
 # continuous variables with an exact LP and scores the mixed solution.
 # Takes no arguments.
