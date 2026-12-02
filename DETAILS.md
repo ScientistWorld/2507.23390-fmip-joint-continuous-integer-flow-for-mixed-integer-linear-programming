@@ -3,17 +3,30 @@
 - **Paper ID:** 2507.23390
 - **Title:** FMIP: Joint Continuous-Integer Flow for Mixed-Integer Linear Programming
 - **Domain:** Optimization / Learning to Optimize
-- **TL;DR:** FMIP learns a mixed-variable flow over complete MILP solutions and uses objective/constraint guidance to produce better primal heuristics.
+- **TL;DR:** FMIP learns a flow over complete mixed integer-continuous MILP solutions and steers sampling with the objective and constraint violations, to produce better primal heuristics.
 
 ## Short Summary
 
-The paper studies learned primal heuristics for MILPs, where good solutions require coordinated choices over both integer and continuous variables. Prior generative heuristics mainly modeled integer variables, limiting their ability to use full objective and feasibility feedback. FMIP trains a graph-based flow-matching model to denoise both variable types jointly, then guides the sampling trajectory with instance-specific MILP objective and constraint violations. The paper reports lower primal gaps across eight MILP benchmarks and stronger ablation results when continuous modeling and guidance are retained.
+The paper studies learned primal heuristics for MILPs, where good solutions require coordinated integer and continuous choices. Earlier generative heuristics modelled only the integer variables. FMIP instead trains a graph flow-matching model that denoises both variable types jointly. At inference it guides the trajectory with instance-specific objective and constraint feedback. The paper reports lower primal gaps than SL, DIFUSCO and IP-Guided-Diff on eight benchmarks under four downstream solvers.
 
-## Key Results
+## This Gym
+
+The paper's eight benchmarks and commercial-solver pipeline are replaced by a scaled substitute:
+
+- **Problem.** A synthetic multi-commodity fixed-charge supply MILP with 60 binary and 60 continuous variables and 68 rows.
+- **Downstream step.** A fixed Neural-Diving-style completion: integers are fixed and the continuous part is solved exactly by LP.
+- **Test.** 200 hidden test instances, scored under a CPU budget with MILP/LP solvers unavailable to the method.
+
+## Key Paper Results
 
 - Average relative primal-gap improvement over the best learning baseline: 41.34%.
-- IP ablation: full FMIP with Predict-and-Search reports GAP 0.18 versus 0.24 without guidance and 0.54 without continuous-variable modeling.
-- FMIP remains compatible with several solver wrappers and graph backbones in the paper's experiments.
+- IP ablation, absolute GAP with Predict-and-Search:
+
+  | variant | GAP |
+  |---|---|
+  | full FMIP | 0.18 |
+  | without guidance | 0.24 |
+  | without continuous variables | 0.54 |
 
 ---
 
@@ -21,15 +34,42 @@ The paper studies learned primal heuristics for MILPs, where good solutions requ
 
 ## Research Question
 
-Can a learned heuristic produce high-quality complete assignments for mixed-integer linear programs, including both discrete and continuous decision variables, so that a solver or evaluator can quickly obtain low-gap feasible primal solutions?
+Can a learned heuristic produce high-quality assignments for mixed-integer linear programs (MILPs) whose binary decisions are tightly coupled to continuous decisions, so that a fixed downstream step obtains low-gap feasible primal solutions on instances the heuristic has never seen?
+
+## The Benchmark Family
+
+Multi-commodity fixed-charge supply. Each instance has 60 facilities and 8 commodities:
+
+- Facility `i` may be opened (binary `y_i`, fixed cost `f_i`). An open facility runs at a continuous level `0 <= x_i <= cap_i` (unit cost `c_i`). A closed facility must run at level 0.
+- Running facility `i` at level `x_i` supplies `yields[i, k] * x_i` units of every commodity `k` it produces. Each facility produces 2-3 commodities.
+- Every commodity demand `D_k` must be covered.
+- The goal is to minimise `sum_i f_i y_i + c_i x_i`.
+
+As a generic MILP:
+
+    min   w^T [y; x]
+    s.t.  sum_i yields[i, k] x_i >= D_k        (covering rows)
+          x_i - cap_i y_i        <= 0          (coupling rows)
+          y in {0,1}^60,  0 <= x <= cap
+
+Every instance comes in two forms:
+
+- `milp`: the generic tuple of objective, sparse `A`, row bounds, variable bounds and integrality.
+- `params`: the problem-specific arrays.
+
+The public generator, the training split (with optimal solutions) and the validation split (with best-known objectives) are in `data/fixed_charge_instances.jsonl`, written by `data/fixed_charge_milp.py`. Held-out test instances come from the same distribution but are not part of the workspace.
 
 ## Why It Matters
 
-MILPs are central to scheduling, allocation, network design, and supply-chain planning, but exact solution can be slow. Better primal heuristics can reduce search effort and provide useful feasible decisions under tight time budgets.
+Fixed charges couple discrete opening decisions with continuous operating levels. Which set of facilities is cheapest depends on how they jointly cover every commodity. This coupling between integer and continuous variables is what makes MILPs in supply-chain, network-design and energy planning hard.
 
 ## Success Criteria
 
-A successful system returns complete mixed-variable assignments with low objective gap to the best known solution, low or zero constraint violation, and useful performance beyond simple heuristics that ignore the coupling between binary and continuous variables.
+On unseen instances the method should:
+
+- return integer assignments whose best continuous completion has a small relative primal gap to the best known objective;
+- never return an assignment that cannot be completed feasibly;
+- clearly beat simple heuristics, within the evaluator's per-instance compute budget.
 
 ---
 
@@ -37,39 +77,104 @@ A successful system returns complete mixed-variable assignments with low objecti
 
 ## Key Contribution
 
-FMIP is a conditional flow-matching framework for MILP primal heuristics that models integer and continuous decision variables jointly rather than predicting only integer variables.
+FMIP is a conditional flow-matching framework for MILP primal heuristics. It models the joint distribution of integer and continuous decision variables, where earlier generative heuristics modelled only the integer ones. Because every sampling step predicts a complete mixed solution, the MILP objective and constraint violations can steer generation ("holistic guidance").
 
-## Approach
+## Approach (as implemented in `method/fmip_repro/`)
 
-The MILP is represented as a graph with integer-variable nodes, continuous-variable nodes, and constraint nodes. At training time, clean high-quality solutions are corrupted along a mixed path: continuous variables are interpolated with noise and integer variables are sampled from a categorical path. A graph model receives the static MILP features plus the current noisy solution state and predicts both the clean continuous values and the integer variable distribution. The loss combines continuous denoising regression and integer cross entropy.
+- **Graph** (`graph.py`). The graph has three node types: integer variables, continuous variables and constraints. Edges are the nonzeros of `A`, weighted by the coefficients. Variable features are `[objective coefficient, l, u, has_l, has_u, relative bound]` plus the current state value. Constraint features are the row bounds. Continuous columns, rows and the objective are rescaled to O(1).
+- **Backbone** (`model.py`). A Tri-GCN, following Appendix C of the paper:
+  - TriConv updates the constraints, with gated messages from both variable types.
+  - BiConv updates each variable type from the constraints.
+  - A time embedding is added to every node at every layer.
+  - 12 layers with hidden size 64.
+  - An integer head outputs 2 logits; a continuous head outputs a value in the variable's box.
+- **Training** (`flow.py`, Eq. 4).
+  - Integer path: keep the label with probability t, otherwise resample uniformly.
+  - Continuous path: `c_t = t c_1 + (1-t) eps`, projected to the bounds.
+  - Loss: `||c_hat - c_1||^2 / (1-t)` plus cross-entropy.
+  - Labels are HiGHS-optimal solutions of the 800 training instances.
+  - AdamW, learning rate 1e-3 with cosine decay, 150 epochs.
+- **Sampling** (Eq. 3). 12 cosine-scheduled steps. Integer variables move with the rate matrix implied by the predicted distribution; continuous variables move with the Euler velocity `(c_hat - c_t)/(1-t)`.
+- **Holistic guidance** (Eqs. 5-7, Alg. 1). The target is `f = objective + gamma * sum of squared row violations`.
+  - Integer guidance: 32 candidates are drawn from the predicted distribution and the rate matrix is reweighted by `exp(-f/psi)`. The printed Eq. 7 has `+f`; the text minimises `f`, so the minus sign is used.
+  - Continuous guidance: a gradient step on the state `c_t` of `f(d_hat, c_hat(G_t))`, taken through the model, followed by a fresh prediction.
+  - `gamma`, `rho` and `psi` are selected on the validation split. The paper selects psi on validation; the scale of gamma depends on the normalisation.
+  - Adaptive balancing of gamma (Sec. 5.5) is available as `--adaptive-alpha`.
+- **Downstream step.** The sampled integer assignment is completed into a feasible covering by opening further facilities in order of model probability. The evaluator then solves the continuous part exactly, as Neural Diving would with every integer fixed.
 
-At inference, the method starts from random mixed-variable states and simulates the learned flow using a cosine time schedule. Because each step predicts a complete solution candidate, the method applies holistic guidance from the MILP objective and constraint violations to steer the trajectory toward low-cost feasible assignments.
+## Ablations (paper Table 4)
+
+- No guidance.
+- No feasibility term (`gamma = 0`).
+- No objective term.
+- Integer-only flow (no continuous variables, hence no guidance).
+
+The paper's SL baseline is the same backbone trained one-shot with cross-entropy.
 
 ## Main Claims
 
-- Primary: joint modeling of integer and continuous variables improves primal solution quality for MILPs.
-- Primary: objective and feasibility guidance during sampling further improves generated solutions.
-- Secondary: the framework is compatible with different graph backbones and downstream solver wrappers.
+- Joint modelling of integer and continuous variables improves primal solution quality over integer-only generation.
+- Objective and feasibility guidance during sampling further improves the generated solutions.
+- FMIP outperforms learning baselines (SL and integer-only diffusion) under the same downstream solver.
 
 ---
 
 # Evaluation
 
-## Metrics
+## Method Interface
 
-- **Objective value**: the MILP objective of the predicted complete assignment.
-- **Primal gap**: absolute difference between the penalized predicted objective and the best known objective. Lower is better.
-- **Relative gap**: primal gap divided by `|best_known| + 1`. Lower is better.
-- **Constraint violation**: total violation of demand, capacity-coupling, bound, and integrality constraints. Lower is better.
-- **Feasible rate**: fraction of instances with violation at most `1e-5`. Higher is better.
+A method is a directory `submissions/<name>/` containing an executable `predict.sh`. The evaluators call it as
 
-## Baselines and Targets
+    bash submissions/<name>/predict.sh INSTANCES.jsonl PREDICTIONS.jsonl
 
-This reproduction uses a scaled fixed-charge MILP benchmark. The target pattern is that a strong learned primal heuristic should reduce normalized optimality gaps relative to simple feasible and partial-modeling baselines while maintaining feasibility.
+**Input.** One JSON object per line, with these fields:
+- `id`
+- `milp`: the generic MILP tuple
+- `params`: the problem-specific arrays
 
-## Evaluation Protocol
+**Output.** One JSON object per line:
 
-Run `scripts/reproduce.sh` to generate the fixed train/validation/test split, train the packaged methods, produce prediction artifacts in `outputs/`, and write `scoring/scores.json`. A future method can be evaluated by writing the same JSONL prediction format and running `scripts/evaluate.sh`; the evaluator only reads prediction artifacts and `data/fixed_charge_instances.jsonl`.
+    {"id": "<id>", "y": [0 or 1 for each of the 60 facilities]}
+
+Anything else in the output is ignored.
+
+**Execution rules.**
+- The script runs from the workspace root, on CPU only.
+- It has a CPU-time budget of **60 s + 1.5 s per instance**, summed over every process it starts. Exceeding the budget fails the run.
+- MILP and LP solver entry points are unavailable while it runs (scipy's `milp`/`linprog`, HiGHS, and other solver packages).
+- It must not train on the instances it is given.
+
+## Fixed Downstream Step and Scoring
+
+1. **Completion.** For every instance the evaluator takes the submitted open set `y` and solves the continuous part exactly with an LP: the cheapest levels `x` that cover every demand using only open facilities. This step is the same for every method.
+2. **Per-instance gap.** The gap is `(objective - best_known) / (|best_known| + 1)`, clipped to [0, 1].
+3. **Failed instances.** An instance scores gap 1.0 and counts as infeasible if its `y` is:
+   - missing,
+   - of the wrong length,
+   - non-finite or not binary (tolerance 1e-6),
+   - or unable to cover every demand even with all open facilities at full capacity.
+4. **Failed runs.** A run that crashes, exceeds the budget or writes no file gets the worst value in every metric.
+
+| metric | direction | meaning |
+|---|---|---|
+| `mean_relative_gap` (primary) | lower | mean per-instance gap |
+| `median_relative_gap` | lower | median per-instance gap |
+| `tail_relative_gap_q90` | lower | 90th-percentile gap |
+| `near_optimal_rate` | higher | fraction of instances with gap at most 1% |
+| `feasible_rate` | higher | fraction of instances with a valid, completable assignment |
+
+The evaluator computes every number itself from `y` and the instance data; nothing the method reports is trusted.
+
+## Train-Side and Hidden Evaluation
+
+- **Train side.** `bash scripts/evaluate_train.sh` (no arguments) scores every `submissions/*/predict.sh` on disk against the public validation split (200 instances). It writes `scoring/scores_train.json`.
+- **Hidden test.** After you finish, the hidden test runs the same interface, budget and scoring on 200 held-out instances from the same distribution. It writes `scoring/scores_test.json`.
+
+## Reference Points (hidden test, mean relative gap)
+
+- A hand-written greedy rule (`baseline/`) scores about 0.20.
+- A one-shot supervised GNN scores about 0.45.
+- The reference learned generator's numbers are given in `scoring/TARGETS.md`.
 
 ---
 
@@ -440,6 +545,63 @@ Run `scripts/reproduce.sh` to generate the fixed train/validation/test split, tr
 
 <details>
 <summary>Progress Log</summary>
+
+### [2026-06-11 06:20] - core_claim_plus
+- Completed final verification of folder structure, method/problem separation, scoring, reusable evaluators, and train/test split artifacts.
+- Removed generated trajectory/job/example artifacts from version control.
+- Confirmed lightweight validation and evaluation scripts pass; milestone remains `core_claim_plus`.
+
+### [2026-06-11 06:12] - core_claim_plus
+- Fixed a packaging audit issue: the main target/experiment documents now list only `fixed_charge_core`, matching `reference.json` and `scores.json`.
+- Extended `scripts/reproduce.sh` cleanup to remove all generated score artifacts before a fresh run.
+- Refreshed `scoring/baseline_scores.json` to the current seven-metric schema.
+
+### [2026-06-11 06:11] - core_claim_plus
+- Fixed a scoring-reference scale mismatch: `reference.json` now documents that the gym uses normalized local synthetic-benchmark gaps rather than directly comparable paper-table GAP units.
+- Re-ran `python validate.py` and `python validate.py --compare`; both passed.
+
+### [2026-06-11 06:10] - core_claim_plus
+- Expanded the scored contract to include median gap, q90 tail gap, near-optimal rate, max violation, integer-only flow, and greedy baseline artifacts.
+- Verified deterministic visible/held-out split scoring: full FMIP keeps feasible rate 1.0 and improves mean relative gap over no-guidance on both slices (`0.0137` vs. `0.0350` train slice, `0.0140` vs. `0.0366` held-out slice).
+- Removed optimal mixed assignments from validation/test rows in the tracked dataset while preserving training labels and optimal objective values for gap scoring.
+
+### [2026-06-11 05:32] - core_claim
+- Continued from a reset `method_runs` audit and re-read the method, data generator, evaluator, scripts, scoring files, and briefing.
+- Confirmed the implementation is a recognizable scaled FMIP reproduction, not a surrogate: it jointly models integer and continuous variables, uses MILP graph message passing, and applies objective/feasibility guidance during inference.
+- Confirmed evaluation is method-independent and scores prediction artifacts rather than regenerating the method.
+- Restored `core_claim` for the scaled fixed-charge benchmark; this does not claim coverage of the paper's full eight-benchmark solver suite.
+
+### [2026-06-11 05:29] - core_claim
+- Implemented a scaled FMIP reproduction for a mixed binary-continuous fixed-charge MILP benchmark.
+- Verified the actual FMIP computation runs end-to-end: typed MILP graph message passing, joint integer/continuous flow matching, rate-style integer sampling, continuous flow updates, and holistic objective/feasibility guidance.
+- Final scored run shows full FMIP improves mean relative gap over the no-guidance ablation while maintaining feasibility (`fmip_full` 0.0138 vs. `fmip_no_guidance` 0.0358, feasible rate 1.0 for both).
+- `python validate.py --compare` passed in the packaged environment.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 40m | **GPU**: 0.0h
+- **Jobs**: 6 total (6 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-12-02] - core_claim_plus (hardening, iteration 11)
+- Rebuilt the gym after REDTEAM.md (see HARDENING.md):
+  - Benchmark: a multi-commodity fixed-charge MILP (60 facilities, 8 commodities). Brute force and model-free decoders no longer work.
+  - Hidden test: 200 held-out instances whose seed and optima exist only in `eval/test/`. It runs every `submissions/*/predict.sh` under a CPU budget with solvers blocked, and scores the integer assignment by an exact LP completion. Failures score worst.
+- Restored the paper's Tri-GCN backbone, joint flow and Eq. 6/7 guidance. Removed the hand-written decoder. Fixed the integer-only leak. Implemented the paper's SL baseline. Added the Table 4 ablations.
+- Hidden test results:
+
+  | entry | mean gap |
+  |---|---|
+  | FMIP | 0.0273 |
+  | integer-only | 0.0447 (z = 7.6) |
+  | SL | 0.452 |
+  | greedy | 0.203 |
+
+  Better variants reach 0.013–0.016. The guidance gain is not reproduced: no guidance gives 0.0248, not significant.
 
 ### [2026-06-11 06:20] - core_claim_plus
 - Completed final verification of folder structure, method/problem separation, scoring, reusable evaluators, and train/test split artifacts.
