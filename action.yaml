@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
-action: submit
-gpus: 1
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: done
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Red-team audit job 2: reference FMIP config retrained on GPU with 3 seeds + sampling-only spread from the reference checkpoint, all through the hidden test."
+notes: "Red-team audit done (REDTEAM.md): better sampling scores higher, but a no-model decoder ties the reference, brute force (6 s) solves the test, and data/optimal_obj rewrite, a stale scores_test.json on crash, NaN outputs and a float64 violation polish all pay."
