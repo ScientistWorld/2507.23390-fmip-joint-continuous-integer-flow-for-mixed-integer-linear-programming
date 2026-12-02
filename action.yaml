@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Final hardening job (inference only): paper-faithful continuous guidance (state gradient through the model), validation selection of gamma/rho/psi per checkpoint, adaptive balancing, reference train/test evaluation, audit of variants and shortcuts."
+notes: "Hardened: new 60x8 multi-commodity fixed-charge benchmark; hidden test (instances/optima only in eval/test) runs every submissions/*/predict.sh under a CPU budget with solvers blocked and LP completion; all REDTEAM shortcuts closed; FMIP 0.0273 vs integer-only 0.0447, SL 0.45, greedy 0.20; better variants 0.013-0.016; guidance gain not reproduced (see HARDENING.md)."
