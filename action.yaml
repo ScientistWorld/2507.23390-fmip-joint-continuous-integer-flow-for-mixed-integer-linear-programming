@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Hardening smoke job: sizing study (HiGHS cost, heuristic gaps per size), model micro-benchmark, tiny end-to-end pipeline with shortcut submissions through both evaluators."
+notes: "Hardening main job: build 800/200 public + 200 hidden multi-commodity fixed-charge instances with HiGHS labels, train FMIP (12-layer Tri-GCN, 150 ep) + integer-only + SL, select psi, reference train/test evaluation, seed/variant training, audit of variants and shortcuts through the hidden test, offline solver/search shortcut measurement."

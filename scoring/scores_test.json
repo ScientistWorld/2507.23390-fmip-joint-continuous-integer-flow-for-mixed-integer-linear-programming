@@ -1,48 +1,102 @@
 {
   "_metadata": {
     "slice": "test",
-    "source_split": "test",
-    "split_seed": "fixed-charge-eval-split-v1",
-    "n_instances": 50,
-    "train_scores": "scoring/scores_train.json"
+    "n_instances": 200,
+    "cpu_budget_seconds": 160.0,
+    "methods": {
+      "fmip_full": {
+        "cpu_budget_seconds": 160.0,
+        "returncode": 0,
+        "cpu_seconds": 20.1,
+        "wall_seconds": 22.7,
+        "status": "ok",
+        "n_infeasible_or_missing": 0
+      },
+      "fmip_no_guidance": {
+        "cpu_budget_seconds": 160.0,
+        "returncode": 0,
+        "cpu_seconds": 20.18,
+        "wall_seconds": 22.8,
+        "status": "ok",
+        "n_infeasible_or_missing": 0
+      },
+      "fmip_no_repair": {
+        "cpu_budget_seconds": 160.0,
+        "returncode": 0,
+        "cpu_seconds": 20.1,
+        "wall_seconds": 22.7,
+        "status": "ok",
+        "n_infeasible_or_missing": 57
+      },
+      "greedy_rule": {
+        "cpu_budget_seconds": 160.0,
+        "returncode": 0,
+        "cpu_seconds": 0.5,
+        "wall_seconds": 0.67,
+        "status": "ok",
+        "n_infeasible_or_missing": 0
+      },
+      "integer_only_flow": {
+        "cpu_budget_seconds": 160.0,
+        "returncode": 0,
+        "cpu_seconds": 20.03,
+        "wall_seconds": 22.65,
+        "status": "ok",
+        "n_infeasible_or_missing": 0
+      },
+      "sl_baseline": {
+        "cpu_budget_seconds": 160.0,
+        "returncode": 0,
+        "cpu_seconds": 4.79,
+        "wall_seconds": 7.33,
+        "status": "ok",
+        "n_infeasible_or_missing": 0
+      }
+    }
   },
   "experiments": {
     "fixed_charge_core": {
       "results": {
         "fmip_full": {
-          "mean_relative_gap": 0.013957451830226168,
-          "median_relative_gap": 0.010907769316042563,
-          "tail_relative_gap_q90": 0.033256704303019045,
-          "near_optimal_rate": 0.76,
-          "mean_constraint_violation": 1.165878727533709e-06,
-          "max_constraint_violation": 7.023655911098103e-06,
+          "mean_relative_gap": 0.03145687499634522,
+          "median_relative_gap": 0.025854796209032735,
+          "tail_relative_gap_q90": 0.060086373842277184,
+          "near_optimal_rate": 0.165,
           "feasible_rate": 1.0
         },
         "fmip_no_guidance": {
-          "mean_relative_gap": 0.03656269237418932,
-          "median_relative_gap": 0.03224378394331647,
-          "tail_relative_gap_q90": 0.08418920067470871,
-          "near_optimal_rate": 0.32,
-          "mean_constraint_violation": 1.165878727533709e-06,
-          "max_constraint_violation": 7.023655911098103e-06,
+          "mean_relative_gap": 0.024836408322741043,
+          "median_relative_gap": 0.02178392281110323,
+          "tail_relative_gap_q90": 0.05023656565355231,
+          "near_optimal_rate": 0.24,
+          "feasible_rate": 1.0
+        },
+        "fmip_no_repair": {
+          "mean_relative_gap": 0.30302425597939864,
+          "median_relative_gap": 0.032749666384403325,
+          "tail_relative_gap_q90": 1.0,
+          "near_optimal_rate": 0.15,
+          "feasible_rate": 0.715
+        },
+        "greedy_rule": {
+          "mean_relative_gap": 0.2028743035549817,
+          "median_relative_gap": 0.1908358884784167,
+          "tail_relative_gap_q90": 0.31137589720045555,
+          "near_optimal_rate": 0.0,
           "feasible_rate": 1.0
         },
         "integer_only_flow": {
-          "mean_relative_gap": 0.12841947944893314,
-          "median_relative_gap": 0.1160983723794506,
-          "tail_relative_gap_q90": 0.21345058650587473,
-          "near_optimal_rate": 0.02,
-          "mean_constraint_violation": 1.165878727533709e-06,
-          "max_constraint_violation": 7.023655911098103e-06,
+          "mean_relative_gap": 0.044711384473612024,
+          "median_relative_gap": 0.040644262030557335,
+          "tail_relative_gap_q90": 0.07317656307586475,
+          "near_optimal_rate": 0.045,
           "feasible_rate": 1.0
         },
         "sl_baseline": {
-          "mean_relative_gap": 0.14824201895217365,
-          "median_relative_gap": 0.1272113265242355,
-          "tail_relative_gap_q90": 0.2502434163193849,
+          "mean_relative_gap": 0.452358573991235,
+          "median_relative_gap": 0.4389661135263981,
+          "tail_relative_gap_q90": 0.6256614570998391,
           "near_optimal_rate": 0.0,
-          "mean_constraint_violation": 0.0,
-          "max_constraint_violation": 0.0,
           "feasible_rate": 1.0
         }
       }

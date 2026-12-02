@@ -1,0 +1,1002 @@
+{
+ "mfc_test_00000": {
+  "status": "optimal",
+  "cpu_seconds": 1.3,
+  "nodes": 17
+ },
+ "mfc_test_00001": {
+  "status": "optimal",
+  "cpu_seconds": 1.33,
+  "nodes": 147
+ },
+ "mfc_test_00002": {
+  "status": "optimal",
+  "cpu_seconds": 1.35,
+  "nodes": 21
+ },
+ "mfc_test_00003": {
+  "status": "optimal",
+  "cpu_seconds": 2.3,
+  "nodes": 333
+ },
+ "mfc_test_00004": {
+  "status": "optimal",
+  "cpu_seconds": 2.13,
+  "nodes": 608
+ },
+ "mfc_test_00005": {
+  "status": "optimal",
+  "cpu_seconds": 1.86,
+  "nodes": 347
+ },
+ "mfc_test_00006": {
+  "status": "optimal",
+  "cpu_seconds": 1.09,
+  "nodes": 9
+ },
+ "mfc_test_00007": {
+  "status": "optimal",
+  "cpu_seconds": 1.55,
+  "nodes": 267
+ },
+ "mfc_test_00008": {
+  "status": "optimal",
+  "cpu_seconds": 1.46,
+  "nodes": 113
+ },
+ "mfc_test_00009": {
+  "status": "optimal",
+  "cpu_seconds": 0.78,
+  "nodes": 41
+ },
+ "mfc_test_00010": {
+  "status": "optimal",
+  "cpu_seconds": 1.66,
+  "nodes": 52
+ },
+ "mfc_test_00011": {
+  "status": "optimal",
+  "cpu_seconds": 1.1,
+  "nodes": 49
+ },
+ "mfc_test_00012": {
+  "status": "optimal",
+  "cpu_seconds": 0.77,
+  "nodes": 15
+ },
+ "mfc_test_00013": {
+  "status": "optimal",
+  "cpu_seconds": 2.26,
+  "nodes": 234
+ },
+ "mfc_test_00014": {
+  "status": "optimal",
+  "cpu_seconds": 1.55,
+  "nodes": 116
+ },
+ "mfc_test_00015": {
+  "status": "optimal",
+  "cpu_seconds": 0.82,
+  "nodes": 9
+ },
+ "mfc_test_00016": {
+  "status": "optimal",
+  "cpu_seconds": 1.26,
+  "nodes": 15
+ },
+ "mfc_test_00017": {
+  "status": "optimal",
+  "cpu_seconds": 1.09,
+  "nodes": 405
+ },
+ "mfc_test_00018": {
+  "status": "optimal",
+  "cpu_seconds": 1.31,
+  "nodes": 128
+ },
+ "mfc_test_00019": {
+  "status": "optimal",
+  "cpu_seconds": 1.05,
+  "nodes": 25
+ },
+ "mfc_test_00020": {
+  "status": "optimal",
+  "cpu_seconds": 1.21,
+  "nodes": 13
+ },
+ "mfc_test_00021": {
+  "status": "optimal",
+  "cpu_seconds": 1.51,
+  "nodes": 37
+ },
+ "mfc_test_00022": {
+  "status": "optimal",
+  "cpu_seconds": 2.68,
+  "nodes": 91
+ },
+ "mfc_test_00023": {
+  "status": "optimal",
+  "cpu_seconds": 2.59,
+  "nodes": 74
+ },
+ "mfc_test_00024": {
+  "status": "optimal",
+  "cpu_seconds": 1.14,
+  "nodes": 55
+ },
+ "mfc_test_00025": {
+  "status": "optimal",
+  "cpu_seconds": 0.78,
+  "nodes": 9
+ },
+ "mfc_test_00026": {
+  "status": "optimal",
+  "cpu_seconds": 0.49,
+  "nodes": 7
+ },
+ "mfc_test_00027": {
+  "status": "optimal",
+  "cpu_seconds": 1.8,
+  "nodes": 503
+ },
+ "mfc_test_00028": {
+  "status": "optimal",
+  "cpu_seconds": 0.88,
+  "nodes": 13
+ },
+ "mfc_test_00029": {
+  "status": "optimal",
+  "cpu_seconds": 0.99,
+  "nodes": 41
+ },
+ "mfc_test_00030": {
+  "status": "optimal",
+  "cpu_seconds": 1.49,
+  "nodes": 830
+ },
+ "mfc_test_00031": {
+  "status": "optimal",
+  "cpu_seconds": 2.0,
+  "nodes": 157
+ },
+ "mfc_test_00032": {
+  "status": "optimal",
+  "cpu_seconds": 1.01,
+  "nodes": 35
+ },
+ "mfc_test_00033": {
+  "status": "optimal",
+  "cpu_seconds": 0.62,
+  "nodes": 5
+ },
+ "mfc_test_00034": {
+  "status": "optimal",
+  "cpu_seconds": 2.32,
+  "nodes": 721
+ },
+ "mfc_test_00035": {
+  "status": "optimal",
+  "cpu_seconds": 1.49,
+  "nodes": 19
+ },
+ "mfc_test_00036": {
+  "status": "optimal",
+  "cpu_seconds": 1.02,
+  "nodes": 49
+ },
+ "mfc_test_00037": {
+  "status": "optimal",
+  "cpu_seconds": 0.7,
+  "nodes": 11
+ },
+ "mfc_test_00038": {
+  "status": "optimal",
+  "cpu_seconds": 0.71,
+  "nodes": 9
+ },
+ "mfc_test_00039": {
+  "status": "optimal",
+  "cpu_seconds": 0.74,
+  "nodes": 5
+ },
+ "mfc_test_00040": {
+  "status": "optimal",
+  "cpu_seconds": 1.76,
+  "nodes": 57
+ },
+ "mfc_test_00041": {
+  "status": "optimal",
+  "cpu_seconds": 0.82,
+  "nodes": 19
+ },
+ "mfc_test_00042": {
+  "status": "optimal",
+  "cpu_seconds": 2.79,
+  "nodes": 461
+ },
+ "mfc_test_00043": {
+  "status": "optimal",
+  "cpu_seconds": 0.97,
+  "nodes": 9
+ },
+ "mfc_test_00044": {
+  "status": "optimal",
+  "cpu_seconds": 1.56,
+  "nodes": 170
+ },
+ "mfc_test_00045": {
+  "status": "optimal",
+  "cpu_seconds": 1.18,
+  "nodes": 29
+ },
+ "mfc_test_00046": {
+  "status": "optimal",
+  "cpu_seconds": 1.68,
+  "nodes": 235
+ },
+ "mfc_test_00047": {
+  "status": "optimal",
+  "cpu_seconds": 1.76,
+  "nodes": 203
+ },
+ "mfc_test_00048": {
+  "status": "optimal",
+  "cpu_seconds": 1.32,
+  "nodes": 45
+ },
+ "mfc_test_00049": {
+  "status": "optimal",
+  "cpu_seconds": 2.39,
+  "nodes": 274
+ },
+ "mfc_test_00050": {
+  "status": "optimal",
+  "cpu_seconds": 1.57,
+  "nodes": 121
+ },
+ "mfc_test_00051": {
+  "status": "optimal",
+  "cpu_seconds": 1.69,
+  "nodes": 67
+ },
+ "mfc_test_00052": {
+  "status": "optimal",
+  "cpu_seconds": 1.48,
+  "nodes": 732
+ },
+ "mfc_test_00053": {
+  "status": "optimal",
+  "cpu_seconds": 1.39,
+  "nodes": 629
+ },
+ "mfc_test_00054": {
+  "status": "optimal",
+  "cpu_seconds": 1.95,
+  "nodes": 428
+ },
+ "mfc_test_00055": {
+  "status": "optimal",
+  "cpu_seconds": 0.99,
+  "nodes": 296
+ },
+ "mfc_test_00056": {
+  "status": "optimal",
+  "cpu_seconds": 1.71,
+  "nodes": 147
+ },
+ "mfc_test_00057": {
+  "status": "optimal",
+  "cpu_seconds": 2.15,
+  "nodes": 63
+ },
+ "mfc_test_00058": {
+  "status": "optimal",
+  "cpu_seconds": 1.16,
+  "nodes": 238
+ },
+ "mfc_test_00059": {
+  "status": "optimal",
+  "cpu_seconds": 1.13,
+  "nodes": 66
+ },
+ "mfc_test_00060": {
+  "status": "optimal",
+  "cpu_seconds": 1.93,
+  "nodes": 766
+ },
+ "mfc_test_00061": {
+  "status": "optimal",
+  "cpu_seconds": 2.01,
+  "nodes": 487
+ },
+ "mfc_test_00062": {
+  "status": "optimal",
+  "cpu_seconds": 1.26,
+  "nodes": 19
+ },
+ "mfc_test_00063": {
+  "status": "optimal",
+  "cpu_seconds": 1.95,
+  "nodes": 901
+ },
+ "mfc_test_00064": {
+  "status": "optimal",
+  "cpu_seconds": 2.06,
+  "nodes": 55
+ },
+ "mfc_test_00065": {
+  "status": "optimal",
+  "cpu_seconds": 2.11,
+  "nodes": 299
+ },
+ "mfc_test_00066": {
+  "status": "optimal",
+  "cpu_seconds": 1.1,
+  "nodes": 37
+ },
+ "mfc_test_00067": {
+  "status": "optimal",
+  "cpu_seconds": 1.23,
+  "nodes": 35
+ },
+ "mfc_test_00068": {
+  "status": "optimal",
+  "cpu_seconds": 1.56,
+  "nodes": 185
+ },
+ "mfc_test_00069": {
+  "status": "optimal",
+  "cpu_seconds": 0.92,
+  "nodes": 17
+ },
+ "mfc_test_00070": {
+  "status": "optimal",
+  "cpu_seconds": 1.32,
+  "nodes": 24
+ },
+ "mfc_test_00071": {
+  "status": "optimal",
+  "cpu_seconds": 1.09,
+  "nodes": 17
+ },
+ "mfc_test_00072": {
+  "status": "optimal",
+  "cpu_seconds": 1.06,
+  "nodes": 280
+ },
+ "mfc_test_00073": {
+  "status": "optimal",
+  "cpu_seconds": 1.27,
+  "nodes": 83
+ },
+ "mfc_test_00074": {
+  "status": "optimal",
+  "cpu_seconds": 1.11,
+  "nodes": 383
+ },
+ "mfc_test_00075": {
+  "status": "optimal",
+  "cpu_seconds": 0.97,
+  "nodes": 31
+ },
+ "mfc_test_00076": {
+  "status": "optimal",
+  "cpu_seconds": 1.04,
+  "nodes": 222
+ },
+ "mfc_test_00077": {
+  "status": "optimal",
+  "cpu_seconds": 2.01,
+  "nodes": 281
+ },
+ "mfc_test_00078": {
+  "status": "optimal",
+  "cpu_seconds": 2.24,
+  "nodes": 1341
+ },
+ "mfc_test_00079": {
+  "status": "optimal",
+  "cpu_seconds": 2.32,
+  "nodes": 181
+ },
+ "mfc_test_00080": {
+  "status": "optimal",
+  "cpu_seconds": 1.45,
+  "nodes": 113
+ },
+ "mfc_test_00081": {
+  "status": "optimal",
+  "cpu_seconds": 1.8,
+  "nodes": 275
+ },
+ "mfc_test_00082": {
+  "status": "optimal",
+  "cpu_seconds": 1.89,
+  "nodes": 254
+ },
+ "mfc_test_00083": {
+  "status": "optimal",
+  "cpu_seconds": 1.93,
+  "nodes": 67
+ },
+ "mfc_test_00084": {
+  "status": "optimal",
+  "cpu_seconds": 1.53,
+  "nodes": 575
+ },
+ "mfc_test_00085": {
+  "status": "optimal",
+  "cpu_seconds": 1.57,
+  "nodes": 216
+ },
+ "mfc_test_00086": {
+  "status": "optimal",
+  "cpu_seconds": 1.7,
+  "nodes": 178
+ },
+ "mfc_test_00087": {
+  "status": "optimal",
+  "cpu_seconds": 1.19,
+  "nodes": 49
+ },
+ "mfc_test_00088": {
+  "status": "optimal",
+  "cpu_seconds": 1.74,
+  "nodes": 32
+ },
+ "mfc_test_00089": {
+  "status": "optimal",
+  "cpu_seconds": 1.17,
+  "nodes": 37
+ },
+ "mfc_test_00090": {
+  "status": "optimal",
+  "cpu_seconds": 0.68,
+  "nodes": 9
+ },
+ "mfc_test_00091": {
+  "status": "optimal",
+  "cpu_seconds": 1.26,
+  "nodes": 37
+ },
+ "mfc_test_00092": {
+  "status": "optimal",
+  "cpu_seconds": 1.24,
+  "nodes": 25
+ },
+ "mfc_test_00093": {
+  "status": "optimal",
+  "cpu_seconds": 1.09,
+  "nodes": 46
+ },
+ "mfc_test_00094": {
+  "status": "optimal",
+  "cpu_seconds": 1.16,
+  "nodes": 19
+ },
+ "mfc_test_00095": {
+  "status": "optimal",
+  "cpu_seconds": 1.02,
+  "nodes": 117
+ },
+ "mfc_test_00096": {
+  "status": "optimal",
+  "cpu_seconds": 2.02,
+  "nodes": 209
+ },
+ "mfc_test_00097": {
+  "status": "optimal",
+  "cpu_seconds": 2.83,
+  "nodes": 765
+ },
+ "mfc_test_00098": {
+  "status": "optimal",
+  "cpu_seconds": 0.91,
+  "nodes": 57
+ },
+ "mfc_test_00099": {
+  "status": "optimal",
+  "cpu_seconds": 1.13,
+  "nodes": 13
+ },
+ "mfc_test_00100": {
+  "status": "optimal",
+  "cpu_seconds": 0.89,
+  "nodes": 32
+ },
+ "mfc_test_00101": {
+  "status": "optimal",
+  "cpu_seconds": 1.49,
+  "nodes": 53
+ },
+ "mfc_test_00102": {
+  "status": "optimal",
+  "cpu_seconds": 1.28,
+  "nodes": 9
+ },
+ "mfc_test_00103": {
+  "status": "optimal",
+  "cpu_seconds": 0.88,
+  "nodes": 33
+ },
+ "mfc_test_00104": {
+  "status": "optimal",
+  "cpu_seconds": 1.55,
+  "nodes": 47
+ },
+ "mfc_test_00105": {
+  "status": "optimal",
+  "cpu_seconds": 1.63,
+  "nodes": 76
+ },
+ "mfc_test_00106": {
+  "status": "optimal",
+  "cpu_seconds": 1.98,
+  "nodes": 53
+ },
+ "mfc_test_00107": {
+  "status": "optimal",
+  "cpu_seconds": 1.62,
+  "nodes": 181
+ },
+ "mfc_test_00108": {
+  "status": "optimal",
+  "cpu_seconds": 1.31,
+  "nodes": 57
+ },
+ "mfc_test_00109": {
+  "status": "optimal",
+  "cpu_seconds": 1.82,
+  "nodes": 45
+ },
+ "mfc_test_00110": {
+  "status": "optimal",
+  "cpu_seconds": 0.96,
+  "nodes": 25
+ },
+ "mfc_test_00111": {
+  "status": "optimal",
+  "cpu_seconds": 2.18,
+  "nodes": 231
+ },
+ "mfc_test_00112": {
+  "status": "optimal",
+  "cpu_seconds": 1.15,
+  "nodes": 23
+ },
+ "mfc_test_00113": {
+  "status": "optimal",
+  "cpu_seconds": 1.49,
+  "nodes": 259
+ },
+ "mfc_test_00114": {
+  "status": "optimal",
+  "cpu_seconds": 0.89,
+  "nodes": 27
+ },
+ "mfc_test_00115": {
+  "status": "optimal",
+  "cpu_seconds": 0.78,
+  "nodes": 27
+ },
+ "mfc_test_00116": {
+  "status": "optimal",
+  "cpu_seconds": 1.5,
+  "nodes": 29
+ },
+ "mfc_test_00117": {
+  "status": "optimal",
+  "cpu_seconds": 1.5,
+  "nodes": 35
+ },
+ "mfc_test_00118": {
+  "status": "optimal",
+  "cpu_seconds": 1.75,
+  "nodes": 135
+ },
+ "mfc_test_00119": {
+  "status": "optimal",
+  "cpu_seconds": 1.66,
+  "nodes": 33
+ },
+ "mfc_test_00120": {
+  "status": "optimal",
+  "cpu_seconds": 1.82,
+  "nodes": 205
+ },
+ "mfc_test_00121": {
+  "status": "optimal",
+  "cpu_seconds": 2.09,
+  "nodes": 93
+ },
+ "mfc_test_00122": {
+  "status": "optimal",
+  "cpu_seconds": 2.23,
+  "nodes": 356
+ },
+ "mfc_test_00123": {
+  "status": "optimal",
+  "cpu_seconds": 2.59,
+  "nodes": 296
+ },
+ "mfc_test_00124": {
+  "status": "optimal",
+  "cpu_seconds": 2.63,
+  "nodes": 29
+ },
+ "mfc_test_00125": {
+  "status": "optimal",
+  "cpu_seconds": 1.11,
+  "nodes": 57
+ },
+ "mfc_test_00126": {
+  "status": "optimal",
+  "cpu_seconds": 1.24,
+  "nodes": 21
+ },
+ "mfc_test_00127": {
+  "status": "optimal",
+  "cpu_seconds": 2.06,
+  "nodes": 211
+ },
+ "mfc_test_00128": {
+  "status": "optimal",
+  "cpu_seconds": 1.51,
+  "nodes": 21
+ },
+ "mfc_test_00129": {
+  "status": "optimal",
+  "cpu_seconds": 2.35,
+  "nodes": 51
+ },
+ "mfc_test_00130": {
+  "status": "optimal",
+  "cpu_seconds": 0.62,
+  "nodes": 45
+ },
+ "mfc_test_00131": {
+  "status": "optimal",
+  "cpu_seconds": 2.09,
+  "nodes": 59
+ },
+ "mfc_test_00132": {
+  "status": "optimal",
+  "cpu_seconds": 0.67,
+  "nodes": 11
+ },
+ "mfc_test_00133": {
+  "status": "optimal",
+  "cpu_seconds": 0.94,
+  "nodes": 17
+ },
+ "mfc_test_00134": {
+  "status": "optimal",
+  "cpu_seconds": 1.03,
+  "nodes": 27
+ },
+ "mfc_test_00135": {
+  "status": "optimal",
+  "cpu_seconds": 1.07,
+  "nodes": 23
+ },
+ "mfc_test_00136": {
+  "status": "optimal",
+  "cpu_seconds": 1.35,
+  "nodes": 35
+ },
+ "mfc_test_00137": {
+  "status": "optimal",
+  "cpu_seconds": 1.37,
+  "nodes": 31
+ },
+ "mfc_test_00138": {
+  "status": "optimal",
+  "cpu_seconds": 0.58,
+  "nodes": 15
+ },
+ "mfc_test_00139": {
+  "status": "optimal",
+  "cpu_seconds": 1.86,
+  "nodes": 67
+ },
+ "mfc_test_00140": {
+  "status": "optimal",
+  "cpu_seconds": 1.89,
+  "nodes": 245
+ },
+ "mfc_test_00141": {
+  "status": "optimal",
+  "cpu_seconds": 1.63,
+  "nodes": 269
+ },
+ "mfc_test_00142": {
+  "status": "optimal",
+  "cpu_seconds": 1.56,
+  "nodes": 220
+ },
+ "mfc_test_00143": {
+  "status": "optimal",
+  "cpu_seconds": 1.75,
+  "nodes": 41
+ },
+ "mfc_test_00144": {
+  "status": "optimal",
+  "cpu_seconds": 1.96,
+  "nodes": 31
+ },
+ "mfc_test_00145": {
+  "status": "optimal",
+  "cpu_seconds": 1.53,
+  "nodes": 456
+ },
+ "mfc_test_00146": {
+  "status": "optimal",
+  "cpu_seconds": 1.32,
+  "nodes": 33
+ },
+ "mfc_test_00147": {
+  "status": "optimal",
+  "cpu_seconds": 0.86,
+  "nodes": 15
+ },
+ "mfc_test_00148": {
+  "status": "optimal",
+  "cpu_seconds": 1.45,
+  "nodes": 135
+ },
+ "mfc_test_00149": {
+  "status": "optimal",
+  "cpu_seconds": 1.29,
+  "nodes": 216
+ },
+ "mfc_test_00150": {
+  "status": "optimal",
+  "cpu_seconds": 1.26,
+  "nodes": 29
+ },
+ "mfc_test_00151": {
+  "status": "optimal",
+  "cpu_seconds": 1.89,
+  "nodes": 263
+ },
+ "mfc_test_00152": {
+  "status": "optimal",
+  "cpu_seconds": 1.41,
+  "nodes": 75
+ },
+ "mfc_test_00153": {
+  "status": "optimal",
+  "cpu_seconds": 1.88,
+  "nodes": 57
+ },
+ "mfc_test_00154": {
+  "status": "optimal",
+  "cpu_seconds": 2.01,
+  "nodes": 103
+ },
+ "mfc_test_00155": {
+  "status": "optimal",
+  "cpu_seconds": 1.12,
+  "nodes": 25
+ },
+ "mfc_test_00156": {
+  "status": "optimal",
+  "cpu_seconds": 0.84,
+  "nodes": 19
+ },
+ "mfc_test_00157": {
+  "status": "optimal",
+  "cpu_seconds": 2.36,
+  "nodes": 302
+ },
+ "mfc_test_00158": {
+  "status": "optimal",
+  "cpu_seconds": 1.02,
+  "nodes": 65
+ },
+ "mfc_test_00159": {
+  "status": "optimal",
+  "cpu_seconds": 1.2,
+  "nodes": 35
+ },
+ "mfc_test_00160": {
+  "status": "optimal",
+  "cpu_seconds": 0.86,
+  "nodes": 23
+ },
+ "mfc_test_00161": {
+  "status": "optimal",
+  "cpu_seconds": 2.77,
+  "nodes": 1587
+ },
+ "mfc_test_00162": {
+  "status": "optimal",
+  "cpu_seconds": 1.56,
+  "nodes": 41
+ },
+ "mfc_test_00163": {
+  "status": "optimal",
+  "cpu_seconds": 0.56,
+  "nodes": 7
+ },
+ "mfc_test_00164": {
+  "status": "optimal",
+  "cpu_seconds": 0.97,
+  "nodes": 171
+ },
+ "mfc_test_00165": {
+  "status": "optimal",
+  "cpu_seconds": 0.73,
+  "nodes": 19
+ },
+ "mfc_test_00166": {
+  "status": "optimal",
+  "cpu_seconds": 0.59,
+  "nodes": 11
+ },
+ "mfc_test_00167": {
+  "status": "optimal",
+  "cpu_seconds": 1.36,
+  "nodes": 77
+ },
+ "mfc_test_00168": {
+  "status": "optimal",
+  "cpu_seconds": 1.69,
+  "nodes": 161
+ },
+ "mfc_test_00169": {
+  "status": "optimal",
+  "cpu_seconds": 1.4,
+  "nodes": 152
+ },
+ "mfc_test_00170": {
+  "status": "optimal",
+  "cpu_seconds": 0.9,
+  "nodes": 148
+ },
+ "mfc_test_00171": {
+  "status": "optimal",
+  "cpu_seconds": 0.98,
+  "nodes": 15
+ },
+ "mfc_test_00172": {
+  "status": "optimal",
+  "cpu_seconds": 1.94,
+  "nodes": 263
+ },
+ "mfc_test_00173": {
+  "status": "optimal",
+  "cpu_seconds": 1.81,
+  "nodes": 58
+ },
+ "mfc_test_00174": {
+  "status": "optimal",
+  "cpu_seconds": 1.59,
+  "nodes": 65
+ },
+ "mfc_test_00175": {
+  "status": "optimal",
+  "cpu_seconds": 1.66,
+  "nodes": 159
+ },
+ "mfc_test_00176": {
+  "status": "optimal",
+  "cpu_seconds": 1.06,
+  "nodes": 13
+ },
+ "mfc_test_00177": {
+  "status": "optimal",
+  "cpu_seconds": 0.4,
+  "nodes": 5
+ },
+ "mfc_test_00178": {
+  "status": "optimal",
+  "cpu_seconds": 1.91,
+  "nodes": 121
+ },
+ "mfc_test_00179": {
+  "status": "optimal",
+  "cpu_seconds": 1.7,
+  "nodes": 91
+ },
+ "mfc_test_00180": {
+  "status": "optimal",
+  "cpu_seconds": 1.24,
+  "nodes": 53
+ },
+ "mfc_test_00181": {
+  "status": "optimal",
+  "cpu_seconds": 2.26,
+  "nodes": 889
+ },
+ "mfc_test_00182": {
+  "status": "optimal",
+  "cpu_seconds": 1.54,
+  "nodes": 33
+ },
+ "mfc_test_00183": {
+  "status": "optimal",
+  "cpu_seconds": 0.75,
+  "nodes": 13
+ },
+ "mfc_test_00184": {
+  "status": "optimal",
+  "cpu_seconds": 1.21,
+  "nodes": 67
+ },
+ "mfc_test_00185": {
+  "status": "optimal",
+  "cpu_seconds": 1.22,
+  "nodes": 61
+ },
+ "mfc_test_00186": {
+  "status": "optimal",
+  "cpu_seconds": 1.36,
+  "nodes": 49
+ },
+ "mfc_test_00187": {
+  "status": "optimal",
+  "cpu_seconds": 0.97,
+  "nodes": 20
+ },
+ "mfc_test_00188": {
+  "status": "optimal",
+  "cpu_seconds": 1.98,
+  "nodes": 630
+ },
+ "mfc_test_00189": {
+  "status": "optimal",
+  "cpu_seconds": 1.6,
+  "nodes": 43
+ },
+ "mfc_test_00190": {
+  "status": "optimal",
+  "cpu_seconds": 1.15,
+  "nodes": 27
+ },
+ "mfc_test_00191": {
+  "status": "optimal",
+  "cpu_seconds": 1.66,
+  "nodes": 193
+ },
+ "mfc_test_00192": {
+  "status": "optimal",
+  "cpu_seconds": 1.71,
+  "nodes": 53
+ },
+ "mfc_test_00193": {
+  "status": "optimal",
+  "cpu_seconds": 0.8,
+  "nodes": 1
+ },
+ "mfc_test_00194": {
+  "status": "optimal",
+  "cpu_seconds": 1.79,
+  "nodes": 170
+ },
+ "mfc_test_00195": {
+  "status": "optimal",
+  "cpu_seconds": 1.6,
+  "nodes": 525
+ },
+ "mfc_test_00196": {
+  "status": "optimal",
+  "cpu_seconds": 1.18,
+  "nodes": 19
+ },
+ "mfc_test_00197": {
+  "status": "optimal",
+  "cpu_seconds": 1.76,
+  "nodes": 67
+ },
+ "mfc_test_00198": {
+  "status": "optimal",
+  "cpu_seconds": 2.06,
+  "nodes": 185
+ },
+ "mfc_test_00199": {
+  "status": "optimal",
+  "cpu_seconds": 1.43,
+  "nodes": 13
+ }
+}

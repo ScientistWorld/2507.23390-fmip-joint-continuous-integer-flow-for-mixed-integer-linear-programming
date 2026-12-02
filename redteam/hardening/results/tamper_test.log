@@ -1,0 +1,1 @@
+[hidden test] greedy_rule: ok cpu=0.49s -> mean_relative_gap=0.2029, median_relative_gap=0.1908, tail_relative_gap_q90=0.3114, near_optimal_rate=0.0000, feasible_rate=1.0000

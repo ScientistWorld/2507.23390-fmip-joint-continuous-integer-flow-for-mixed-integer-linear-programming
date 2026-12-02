@@ -1,0 +1,3 @@
+[train:joint] epoch 1/15 loss 1.1506 (7s)
+[train:joint] epoch 10/15 loss 0.2220 (70s)
+[train:joint] epoch 15/15 loss 0.2000 (104s)
