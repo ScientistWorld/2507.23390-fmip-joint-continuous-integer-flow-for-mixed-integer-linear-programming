@@ -1,16 +1,28 @@
 # Research Direction
 
 ## Research Problem
-Improve learned primal heuristics for MILPs with both integer and continuous variables. The central question is how to generate complete mixed-variable assignments that are low-cost and feasible.
+Improve learned primal heuristics for MILPs whose integer decisions are coupled to continuous decisions. The question is how to generate, for an unseen instance and within a small compute budget, integer assignments whose best continuous completion is close to optimal and always feasible.
 
 ## Core Contribution
-Work within the family of learned mixed-variable solution generators. Improvements should address how integer and continuous variables are modeled, coupled, refined, or guided during generation.
+Work within the family of learned solution generators. Improvements may address:
+- how integer and continuous variables are represented and modelled jointly;
+- how they are coupled during generation;
+- how instance-specific objective and feasibility information steers generation;
+- how the generator is trained;
+- how a final assignment is selected among the generator's own candidates.
 
 ## Approach Scope
-Methods may change the representation, prediction model, generation process, training curriculum, or postprocessing step, as long as they remain learned primal heuristics for the same mixed-variable MILP task.
+In scope:
+- the graph representation and backbone;
+- the generative process (paths, schedules, number of steps);
+- guidance (targets, weights, temperatures, balancing);
+- training objectives and curricula;
+- sampling several candidates from the learned model and choosing among them with the model's own estimates.
+
+All of this must fit the CPU budget.
 
 ## Out of Bounds
-- Replacing the benchmark with a different optimization problem.
-- Reporting exact-solver solutions as the method output.
-- Ignoring continuous variables and reconstructing them with a separate exact optimizer at evaluation time.
-- Changing the evaluator so infeasible assignments are not penalized.
+- Exact or LP-based solving at prediction time: MILP solvers, LP relaxations, LP-evaluated local search, or re-implementations of these.
+- Hand-written combinatorial search that replaces the learned model.
+- Training on more labelled instances than provided, or on the evaluation instances.
+- Changing the evaluator, the downstream completion step or the problem definition.
