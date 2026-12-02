@@ -2,9 +2,10 @@
 
     python -m method.fmip_repro.predict --checkpoint C --instances IN --output OUT [--config cfg.json]
 
-Inference settings (paper defaults: 12 cosine steps, 32 guidance samples,
-rho 0.1, gamma 50) can be overridden on the command line or by a JSON config
-whose keys match the option names (e.g. the validation-selected ``psi``).
+Inference settings (12 cosine steps, 32 guidance samples; guidance
+gamma / rho / psi selected on validation, see select_guidance.py) can be
+overridden on the command line or by a JSON config whose keys match the
+option names.
 """
 
 from __future__ import annotations
@@ -30,6 +31,8 @@ DEFAULTS = {
     "repair": True,
     "best_of": 1,
     "seed": 0,
+    "obj_weight": 1.0,
+    "adaptive_alpha": 1.0,
 }
 
 
@@ -57,6 +60,8 @@ def main() -> None:
     parser.add_argument("--repair", type=int, default=None)
     parser.add_argument("--best-of", dest="best_of", type=int, default=None)
     parser.add_argument("--seed", type=int, default=None)
+    parser.add_argument("--obj-weight", dest="obj_weight", type=float, default=None)
+    parser.add_argument("--adaptive-alpha", dest="adaptive_alpha", type=float, default=None)
     args = parser.parse_args()
     torch.set_num_threads(1)
     settings = dict(DEFAULTS)
@@ -78,6 +83,8 @@ def main() -> None:
         repair=bool(settings["repair"]),
         best_of=int(settings["best_of"]),
         seed=int(settings["seed"]),
+        obj_weight=float(settings["obj_weight"]),
+        adaptive_alpha=float(settings["adaptive_alpha"]),
     )
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     with Path(args.output).open("w", encoding="utf-8") as f:

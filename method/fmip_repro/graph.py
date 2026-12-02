@@ -152,11 +152,10 @@ def collate(encs: list[dict], device: torch.device | str = "cpu") -> dict:
     return batch
 
 
-def target_value(batch: dict, d: torch.Tensor, c: torch.Tensor, gamma: float) -> torch.Tensor:
-    """Guidance target (Eq. 5): objective + gamma * squared row violation.
+def target_parts(batch: dict, d: torch.Tensor, c: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    """Objective and squared row violation of candidates in the scaled space.
 
-    ``d`` is ``[S, n_I]`` and ``c`` is ``[S, n_C]`` in the scaled space;
-    returns ``[S, n_graphs]``.
+    ``d`` is ``[S, n_I]`` and ``c`` is ``[S, n_C]``; both parts are ``[S, n_graphs]``.
     """
     s = d.shape[0]
     b = batch["n_graphs"]
@@ -170,4 +169,13 @@ def target_value(batch: dict, d: torch.Tensor, c: torch.Tensor, gamma: float) ->
     lo = torch.where(torch.isnan(clb), torch.zeros_like(act), torch.relu(torch.nan_to_num(clb) - act))
     hi = torch.where(torch.isnan(cub), torch.zeros_like(act), torch.relu(act - torch.nan_to_num(cub)))
     viol = torch.zeros(s, b, dtype=d.dtype, device=d.device).index_add(1, batch["R_graph"], lo.square() + hi.square())
-    return obj + gamma * viol
+    return obj, viol
+
+
+def target_value(batch: dict, d: torch.Tensor, c: torch.Tensor, gamma, obj_weight: float = 1.0) -> torch.Tensor:
+    """Guidance target (Eq. 5): objective + gamma * squared row violation.
+
+    ``gamma`` is a float or a per-graph tensor ``[n_graphs]``; returns ``[S, n_graphs]``.
+    """
+    obj, viol = target_parts(batch, d, c)
+    return obj_weight * obj + gamma * viol

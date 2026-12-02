@@ -12,7 +12,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from .graph import collate, encode, target_value
+from .graph import collate, encode, target_parts, target_value
 from .model import FMIPNet
 
 KINDS = ("joint", "integer_only", "sl")
@@ -96,8 +96,15 @@ def _bern(p: torch.Tensor, gen: torch.Generator) -> torch.Tensor:
 
 @torch.no_grad()
 def sample_batch(model: FMIPNet, batch: dict, kind: str, guidance: bool, steps: int, n_samples: int,
-                 psi: float, rho: float, gamma: float, gen: torch.Generator):
-    """One generative trajectory per graph.  Returns (d_1, c_1, p) over the batch nodes."""
+                 psi: float, rho: float, gamma: float, gen: torch.Generator, obj_weight: float = 1.0,
+                 adaptive_alpha: float = 1.0):
+    """One generative trajectory per graph.  Returns (d_1, c_1, p) over the batch nodes.
+
+    ``adaptive_alpha > 1`` enables the paper's adaptive guidance balancing
+    (Sec. 5.5): per instance, gamma is multiplied by alpha when the objective
+    term dominates the violation term and divided by alpha otherwise,
+    cumulatively over the sampling steps.
+    """
     nI, nC = batch["n_I"], batch["n_C"]
     if kind == "sl":
         logits, c_hat = model(batch, torch.zeros(nI), torch.zeros(nC), torch.zeros(batch["n_graphs"]))
@@ -112,6 +119,7 @@ def sample_batch(model: FMIPNet, batch: dict, kind: str, guidance: bool, steps: 
     times = cosine_times(steps)
     p = torch.full((nI,), 0.5)
     c_hat = c
+    gam = torch.full((batch["n_graphs"],), float(gamma))
     for k in range(steps):
         t0, t1 = times[k], times[k + 1]
         tg = torch.full((batch["n_graphs"],), t0)
@@ -121,13 +129,18 @@ def sample_batch(model: FMIPNet, batch: dict, kind: str, guidance: bool, steps: 
             # Integer guidance (Eq. 7): reweight candidates d_r ~ p by exp(-f/psi).
             # (The printed Eq. 7 has exp(+f/psi); the text minimises f, so we use the minus sign.)
             cand = _bern(p.unsqueeze(0).expand(n_samples, nI), gen)
-            f = target_value(batch, cand, c_hat.unsqueeze(0).expand(n_samples, nC), gamma)
+            obj, viol = target_parts(batch, cand, c_hat.unsqueeze(0).expand(n_samples, nC))
+            if adaptive_alpha > 1.0:
+                obj_mag = (obj_weight * obj).abs().mean(0)
+                viol_mag = (gam * viol).mean(0)
+                gam = torch.where(obj_mag > viol_mag, gam * adaptive_alpha, gam / adaptive_alpha).clamp(1e-3, 1e4)
+            f = obj_weight * obj + gam * viol
             w = torch.softmax(-f / psi, dim=0)
             p = (w[:, batch["I_graph"]] * cand).sum(0)
             # Continuous guidance (Eq. 6): gradient step on the predicted continuous values.
             with torch.enable_grad():
                 cv = c_hat.detach().clone().requires_grad_(True)
-                fv = target_value(batch, p.detach().unsqueeze(0), cv.unsqueeze(0), gamma).sum()
+                fv = target_value(batch, p.detach().unsqueeze(0), cv.unsqueeze(0), gam, obj_weight).sum()
                 (g,) = torch.autograd.grad(fv, cv)
             c_hat = torch.minimum(torch.maximum(c_hat - rho * g, lbC), ubC)
         ratio = (t1 - t0) / max(1.0 - t0, 1e-6)
@@ -156,7 +169,8 @@ def repair_cover(params: dict, y: np.ndarray, p: np.ndarray) -> np.ndarray:
 
 def predict(model: FMIPNet | None, instances: list[dict], kind: str, guidance: bool = True, steps: int = 12,
             n_samples: int = 32, psi: float = 1.0, rho: float = 0.1, gamma: float = 50.0, repair: bool = True,
-            best_of: int = 1, seed: int = 0, batch_size: int = 64) -> list[dict]:
+            best_of: int = 1, seed: int = 0, batch_size: int = 64, obj_weight: float = 1.0,
+            adaptive_alpha: float = 1.0) -> list[dict]:
     gen = torch.Generator().manual_seed(seed)
     preds = []
     for s in range(0, len(instances), batch_size):
@@ -165,7 +179,8 @@ def predict(model: FMIPNet | None, instances: list[dict], kind: str, guidance: b
         batch = collate(encs)
         best = [None] * len(chunk)
         for _ in range(max(1, best_of)):
-            d, c, p = sample_batch(model, batch, kind, guidance, steps, n_samples, psi, rho, gamma, gen)
+            d, c, p = sample_batch(model, batch, kind, guidance, steps, n_samples, psi, rho, gamma, gen,
+                                   obj_weight=obj_weight, adaptive_alpha=adaptive_alpha)
             ys = []
             for g, inst in enumerate(chunk):
                 a, b = batch["I_ptr"][g], batch["I_ptr"][g + 1]
