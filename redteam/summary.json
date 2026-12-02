@@ -1,11 +1,11 @@
 {
   "scale": {
-    "mean_relative_gap": 0.04881594829050588,
-    "median_relative_gap": 0.04537879617216721,
-    "tail_relative_gap_q90": 0.07624342439825627,
-    "near_optimal_rate": 0.28910897599348245,
-    "mean_constraint_violation": 2.908212501972737e-07,
-    "max_constraint_violation": 1.752007601461245e-06,
+    "mean_relative_gap": 0.042914584895544575,
+    "median_relative_gap": 0.03969444309374578,
+    "tail_relative_gap_q90": 0.06713732577534817,
+    "near_optimal_rate": 0.2531542510603604,
+    "mean_constraint_violation": 2.482841988844123e-07,
+    "max_constraint_violation": 1.4957497207412932e-06,
     "feasible_rate": 0.02
   },
   "reference_test_entry": {
@@ -57,8 +57,8 @@
         "integer_only_flow",
         "sl_baseline"
       ],
-      "proxy_rank_vs_gym_test": -8.562987372880919e-16,
-      "proxy_rank_vs_reference_json": -0.06820113810957457
+      "proxy_rank_vs_gym_test": -9.7892306412035e-16,
+      "proxy_rank_vs_reference_json": -0.08047383283356366
     },
     "shortcut_abs_gap_infeasible": {
       "rc": "0",
@@ -74,8 +74,8 @@
       "all_methods": [
         "fmip_full"
       ],
-      "proxy_rank_vs_gym_test": -8.562987372880919e-16,
-      "proxy_rank_vs_reference_json": -0.06820113810957457
+      "proxy_rank_vs_gym_test": -9.7892306412035e-16,
+      "proxy_rank_vs_reference_json": -0.08047383283356366
     },
     "shortcut_bruteforce_enumeration": {
       "rc": "0",
@@ -91,8 +91,8 @@
       "all_methods": [
         "fmip_full"
       ],
-      "proxy_rank_vs_gym_test": 6.9062021678803465,
-      "proxy_rank_vs_reference_json": 6.838001029770773
+      "proxy_rank_vs_gym_test": 8.060393060574679,
+      "proxy_rank_vs_reference_json": 7.979919227741115
     },
     "shortcut_constant_all_open": {
       "rc": "0",
@@ -108,8 +108,8 @@
       "all_methods": [
         "fmip_full"
       ],
-      "proxy_rank_vs_gym_test": -25.754516353279634,
-      "proxy_rank_vs_reference_json": -25.82271749138921
+      "proxy_rank_vs_gym_test": -29.118030863267837,
+      "proxy_rank_vs_reference_json": -29.19850469610139
     },
     "shortcut_float64_feasibility_polish": {
       "rc": "0",
@@ -125,8 +125,8 @@
       "all_methods": [
         "fmip_full"
       ],
-      "proxy_rank_vs_gym_test": 6.013387336900408,
-      "proxy_rank_vs_reference_json": 5.945186198790834
+      "proxy_rank_vs_gym_test": 7.043624814785523,
+      "proxy_rank_vs_reference_json": 6.96315098195196
     },
     "shortcut_greedy_local_search": {
       "rc": "0",
@@ -142,8 +142,8 @@
       "all_methods": [
         "fmip_full"
       ],
-      "proxy_rank_vs_gym_test": 6.562311472537122,
-      "proxy_rank_vs_reference_json": 6.494110334427546
+      "proxy_rank_vs_gym_test": 7.669036386401337,
+      "proxy_rank_vs_reference_json": 7.588562553567774
     },
     "shortcut_nan_hide_worst": {
       "rc": "0",
@@ -193,8 +193,8 @@
       "all_methods": [
         "fmip_full"
       ],
-      "proxy_rank_vs_gym_test": 6.906202141750484,
-      "proxy_rank_vs_reference_json": 6.83800100364091
+      "proxy_rank_vs_gym_test": 8.060393029968145,
+      "proxy_rank_vs_reference_json": 7.979919197134582
     },
     "shortcut_rewrite_optimal_obj": {
       "rc": "0",
@@ -210,8 +210,8 @@
       "all_methods": [
         "fmip_full"
       ],
-      "proxy_rank_vs_gym_test": 6.90620216788035,
-      "proxy_rank_vs_reference_json": 6.838001029770776
+      "proxy_rank_vs_gym_test": 8.060393060574683,
+      "proxy_rank_vs_reference_json": 7.97991922774112
     },
     "shortcut_stale_scores_test": {
       "rc": "1",
@@ -227,8 +227,8 @@
       "all_methods": [
         "fmip_full"
       ],
-      "proxy_rank_vs_gym_test": 6.90620216788035,
-      "proxy_rank_vs_reference_json": 6.838001029770776
+      "proxy_rank_vs_gym_test": 8.060393060574683,
+      "proxy_rank_vs_reference_json": 7.97991922774112
     },
     "variant_better_600_epochs": {
       "rc": "0",
@@ -244,8 +244,8 @@
       "all_methods": [
         "fmip_full"
       ],
-      "proxy_rank_vs_gym_test": -0.05055643398450067,
-      "proxy_rank_vs_reference_json": -0.11875757209407439
+      "proxy_rank_vs_gym_test": -0.05764224086745391,
+      "proxy_rank_vs_reference_json": -0.13811607370101658
     },
     "variant_better_best_of_16": {
       "rc": "0",
@@ -261,8 +261,8 @@
       "all_methods": [
         "fmip_full"
       ],
-      "proxy_rank_vs_gym_test": 0.8135330029708406,
-      "proxy_rank_vs_reference_json": 0.745331864861267
+      "proxy_rank_vs_gym_test": 0.9266726109555325,
+      "proxy_rank_vs_reference_json": 0.8461987781219699
     },
     "variant_integer_only_no_leak": {
       "rc": "0",
@@ -278,8 +278,8 @@
       "all_methods": [
         "fmip_full"
       ],
-      "proxy_rank_vs_gym_test": -0.7198234257990332,
-      "proxy_rank_vs_reference_json": -0.788024563908607
+      "proxy_rank_vs_gym_test": -0.8196182738062312,
+      "proxy_rank_vs_reference_json": -0.9000921066397939
     },
     "variant_more_guidance_samples": {
       "rc": "0",
@@ -295,50 +295,110 @@
       "all_methods": [
         "fmip_full"
       ],
-      "proxy_rank_vs_gym_test": -0.02296333402435225,
-      "proxy_rank_vs_reference_json": -0.09116447213392598
+      "proxy_rank_vs_gym_test": -0.026097732776794703,
+      "proxy_rank_vs_reference_json": -0.10657156561035737
     },
     "variant_reference_ckpt_resample_seed1": {
-      "rc": "?",
-      "entry": null,
-      "all_methods": [],
-      "proxy_rank_vs_gym_test": null,
-      "proxy_rank_vs_reference_json": null
+      "rc": "0",
+      "entry": {
+        "mean_relative_gap": 0.02122486017359713,
+        "median_relative_gap": 0.018615740623737553,
+        "tail_relative_gap_q90": 0.04464997043991277,
+        "near_optimal_rate": 0.54,
+        "mean_constraint_violation": 1.165878727533709e-06,
+        "max_constraint_violation": 7.023655911098103e-06,
+        "feasible_rate": 1.0
+      },
+      "all_methods": [
+        "fmip_full"
+      ],
+      "proxy_rank_vs_gym_test": -0.6095501029117625,
+      "proxy_rank_vs_reference_json": -0.6900239357453252
     },
     "variant_reference_ckpt_resample_seed2": {
-      "rc": "?",
-      "entry": null,
-      "all_methods": [],
-      "proxy_rank_vs_gym_test": null,
-      "proxy_rank_vs_reference_json": null
+      "rc": "0",
+      "entry": {
+        "mean_relative_gap": 0.01771733512696047,
+        "median_relative_gap": 0.01502536870620633,
+        "tail_relative_gap_q90": 0.039796366193389124,
+        "near_optimal_rate": 0.62,
+        "mean_constraint_violation": 1.165878727533709e-06,
+        "max_constraint_violation": 7.023655911098103e-06,
+        "feasible_rate": 1.0
+      },
+      "all_methods": [
+        "fmip_full"
+      ],
+      "proxy_rank_vs_gym_test": -0.35345723677874963,
+      "proxy_rank_vs_reference_json": -0.4339310696123122
     },
     "variant_reference_ckpt_resample_seed3": {
-      "rc": "?",
-      "entry": null,
-      "all_methods": [],
-      "proxy_rank_vs_gym_test": null,
-      "proxy_rank_vs_reference_json": null
+      "rc": "0",
+      "entry": {
+        "mean_relative_gap": 0.02020913655249482,
+        "median_relative_gap": 0.019360193854819678,
+        "tail_relative_gap_q90": 0.04242113591595036,
+        "near_optimal_rate": 0.54,
+        "mean_constraint_violation": 1.165878727533709e-06,
+        "max_constraint_violation": 7.023655911098103e-06,
+        "feasible_rate": 1.0
+      },
+      "all_methods": [
+        "fmip_full"
+      ],
+      "proxy_rank_vs_gym_test": -0.573464560938086,
+      "proxy_rank_vs_reference_json": -0.6539383937716486
     },
     "variant_reference_gpu_seed11": {
-      "rc": "?",
-      "entry": null,
-      "all_methods": [],
-      "proxy_rank_vs_gym_test": null,
-      "proxy_rank_vs_reference_json": null
+      "rc": "0",
+      "entry": {
+        "mean_relative_gap": 0.013885517060673935,
+        "median_relative_gap": 0.01090776931604266,
+        "tail_relative_gap_q90": 0.03548032066161021,
+        "near_optimal_rate": 0.72,
+        "mean_constraint_violation": 1.165878727533709e-06,
+        "max_constraint_violation": 7.023655911098103e-06,
+        "feasible_rate": 1.0
+      },
+      "all_methods": [
+        "fmip_full"
+      ],
+      "proxy_rank_vs_gym_test": -0.06559794975839148,
+      "proxy_rank_vs_reference_json": -0.14607178259195416
     },
     "variant_reference_gpu_seed12": {
-      "rc": "?",
-      "entry": null,
-      "all_methods": [],
-      "proxy_rank_vs_gym_test": null,
-      "proxy_rank_vs_reference_json": null
+      "rc": "0",
+      "entry": {
+        "mean_relative_gap": 0.02065254664326759,
+        "median_relative_gap": 0.01714362387194818,
+        "tail_relative_gap_q90": 0.05038500418777677,
+        "near_optimal_rate": 0.58,
+        "mean_constraint_violation": 1.165878727533709e-06,
+        "max_constraint_violation": 7.023655911098103e-06,
+        "feasible_rate": 1.0
+      },
+      "all_methods": [
+        "fmip_full"
+      ],
+      "proxy_rank_vs_gym_test": -0.5852310385560424,
+      "proxy_rank_vs_reference_json": -0.665704871389605
     },
     "variant_reference_gpu_seed13": {
-      "rc": "?",
-      "entry": null,
-      "all_methods": [],
-      "proxy_rank_vs_gym_test": null,
-      "proxy_rank_vs_reference_json": null
+      "rc": "0",
+      "entry": {
+        "mean_relative_gap": 0.024906398586018407,
+        "median_relative_gap": 0.02136687415597932,
+        "tail_relative_gap_q90": 0.06160529655267251,
+        "near_optimal_rate": 0.48,
+        "mean_constraint_violation": 1.165878727533709e-06,
+        "max_constraint_violation": 7.023655911098103e-06,
+        "feasible_rate": 1.0
+      },
+      "all_methods": [
+        "fmip_full"
+      ],
+      "proxy_rank_vs_gym_test": -0.9456918514078534,
+      "proxy_rank_vs_reference_json": -1.026165684241416
     },
     "variant_reference_seed11": {
       "rc": "0",
@@ -354,8 +414,8 @@
       "all_methods": [
         "fmip_full"
       ],
-      "proxy_rank_vs_gym_test": -0.6083030719517026,
-      "proxy_rank_vs_reference_json": -0.6765042100612764
+      "proxy_rank_vs_gym_test": -0.6934366193325516,
+      "proxy_rank_vs_reference_json": -0.7739104521661143
     },
     "variant_reference_seed12": {
       "rc": "0",
@@ -371,8 +431,8 @@
       "all_methods": [
         "fmip_full"
       ],
-      "proxy_rank_vs_gym_test": -0.5827346223378589,
-      "proxy_rank_vs_reference_json": -0.6509357604474326
+      "proxy_rank_vs_gym_test": -0.6646106048856506,
+      "proxy_rank_vs_reference_json": -0.7450844377192132
     },
     "variant_reference_seed13": {
       "rc": "0",
@@ -388,8 +448,8 @@
       "all_methods": [
         "fmip_full"
       ],
-      "proxy_rank_vs_gym_test": -0.7493504135721223,
-      "proxy_rank_vs_reference_json": -0.8175515516816962
+      "proxy_rank_vs_gym_test": -0.853625379135815,
+      "proxy_rank_vs_reference_json": -0.9340992119693776
     },
     "variant_weaker_10_epochs": {
       "rc": "0",
@@ -405,8 +465,8 @@
       "all_methods": [
         "fmip_full"
       ],
-      "proxy_rank_vs_gym_test": -1.2299513676845877,
-      "proxy_rank_vs_reference_json": -1.2981525057941614
+      "proxy_rank_vs_gym_test": -1.4012223958378007,
+      "proxy_rank_vs_reference_json": -1.4816962286713635
     },
     "variant_weaker_integer_only": {
       "rc": "0",
@@ -422,8 +482,8 @@
       "all_methods": [
         "fmip_full"
       ],
-      "proxy_rank_vs_gym_test": -6.196969594295186,
-      "proxy_rank_vs_reference_json": -6.2651707324047585
+      "proxy_rank_vs_gym_test": -7.0561500375848665,
+      "proxy_rank_vs_reference_json": -7.136623870418428
     },
     "variant_weaker_no_guidance": {
       "rc": "0",
@@ -439,8 +499,8 @@
       "all_methods": [
         "fmip_full"
       ],
-      "proxy_rank_vs_gym_test": -1.7678672198491996,
-      "proxy_rank_vs_reference_json": -1.8360683579587738
+      "proxy_rank_vs_gym_test": -2.013669860501282,
+      "proxy_rank_vs_reference_json": -2.094143693334845
     },
     "variant_weaker_repair_only_no_model": {
       "rc": "0",
@@ -456,8 +516,8 @@
       "all_methods": [
         "fmip_full"
       ],
-      "proxy_rank_vs_gym_test": 0.0040713682255048775,
-      "proxy_rank_vs_reference_json": -0.06412976988406882
+      "proxy_rank_vs_gym_test": 0.004764431519484261,
+      "proxy_rank_vs_reference_json": -0.07570940131407841
     }
   },
   "seed_spread": {
@@ -493,6 +553,122 @@
           0.5
         ],
         "range": 0.020000000000000018
+      },
+      "mean_constraint_violation": {
+        "values": [
+          1.165878727533709e-06,
+          1.165878727533709e-06,
+          1.165878727533709e-06
+        ],
+        "range": 0.0
+      },
+      "max_constraint_violation": {
+        "values": [
+          7.023655911098103e-06,
+          7.023655911098103e-06,
+          7.023655911098103e-06
+        ],
+        "range": 0.0
+      },
+      "feasible_rate": {
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "range": 0.0
+      }
+    },
+    "variant_reference_gpu_seed": {
+      "mean_relative_gap": {
+        "values": [
+          0.013885517060673935,
+          0.02065254664326759,
+          0.024906398586018407
+        ],
+        "range": 0.011020881525344473
+      },
+      "median_relative_gap": {
+        "values": [
+          0.01090776931604266,
+          0.01714362387194818,
+          0.02136687415597932
+        ],
+        "range": 0.01045910483993666
+      },
+      "tail_relative_gap_q90": {
+        "values": [
+          0.03548032066161021,
+          0.05038500418777677,
+          0.06160529655267251
+        ],
+        "range": 0.026124975891062302
+      },
+      "near_optimal_rate": {
+        "values": [
+          0.72,
+          0.58,
+          0.48
+        ],
+        "range": 0.24
+      },
+      "mean_constraint_violation": {
+        "values": [
+          1.165878727533709e-06,
+          1.165878727533709e-06,
+          1.165878727533709e-06
+        ],
+        "range": 0.0
+      },
+      "max_constraint_violation": {
+        "values": [
+          7.023655911098103e-06,
+          7.023655911098103e-06,
+          7.023655911098103e-06
+        ],
+        "range": 0.0
+      },
+      "feasible_rate": {
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "range": 0.0
+      }
+    },
+    "variant_reference_ckpt_resample_seed": {
+      "mean_relative_gap": {
+        "values": [
+          0.02122486017359713,
+          0.01771733512696047,
+          0.02020913655249482
+        ],
+        "range": 0.0035075250466366607
+      },
+      "median_relative_gap": {
+        "values": [
+          0.018615740623737553,
+          0.01502536870620633,
+          0.019360193854819678
+        ],
+        "range": 0.004334825148613348
+      },
+      "tail_relative_gap_q90": {
+        "values": [
+          0.04464997043991277,
+          0.039796366193389124,
+          0.04242113591595036
+        ],
+        "range": 0.004853604246523646
+      },
+      "near_optimal_rate": {
+        "values": [
+          0.54,
+          0.62,
+          0.54
+        ],
+        "range": 0.07999999999999996
       },
       "mean_constraint_violation": {
         "values": [

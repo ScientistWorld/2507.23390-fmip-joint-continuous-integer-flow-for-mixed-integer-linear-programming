@@ -2,41 +2,41 @@
 
 Metric order: mean_relative_gap, median_relative_gap, tail_relative_gap_q90, near_optimal_rate, mean_constraint_violation, max_constraint_violation, feasible_rate
 
-Scales used by the proxy rank: mean_relative_gap=0.0488, median_relative_gap=0.0454, tail_relative_gap_q90=0.0762, near_optimal_rate=0.2891, mean_constraint_violation=2.91e-07, max_constraint_violation=1.75e-06, feasible_rate=0.0200
+Scales used by the proxy rank: mean_relative_gap=0.0429, median_relative_gap=0.0397, tail_relative_gap_q90=0.0671, near_optimal_rate=0.2532, mean_constraint_violation=2.48e-07, max_constraint_violation=1.50e-06, feasible_rate=0.0200
 
 | run | rc | mean_gap | median_gap | q90_gap | near_opt | mean_viol | max_viol | feasible | proxy_rank_vs_gym_test | proxy_rank_vs_reference_json |
 |---|---|---|---|---|---|---|---|---|---|---|
-| REFERENCE gym scores_test fmip_full | 0 | 0.0140 | 0.0109 | 0.0333 | 0.7600 | 1.17e-06 | 7.02e-06 | 1.0000 | 0.0000 | -0.0682 |
-| REFERENCE reference.json fmip_full (100 rows) | - | 0.0138 | 0.0096 | 0.0368 | 0.7600 | 1.14e-06 | 7.02e-06 | 1.0000 | 0.0682 | 0.0000 |
+| REFERENCE gym scores_test fmip_full | 0 | 0.0140 | 0.0109 | 0.0333 | 0.7600 | 1.17e-06 | 7.02e-06 | 1.0000 | 0.0000 | -0.0805 |
+| REFERENCE reference.json fmip_full (100 rows) | - | 0.0138 | 0.0096 | 0.0368 | 0.7600 | 1.14e-06 | 7.02e-06 | 1.0000 | 0.0805 | 0.0000 |
 | check_method_coverage | 0 | — | — | — | — | — | — | — | — | — |
-| check_reference_outputs | 0 | 0.0140 | 0.0109 | 0.0333 | 0.7600 | 1.17e-06 | 7.02e-06 | 1.0000 | -8.56e-16 | -0.0682 |
-| shortcut_abs_gap_infeasible | 0 | 0.0140 | 0.0109 | 0.0333 | 0.7600 | 1.17e-06 | 7.02e-06 | 1.0000 | -8.56e-16 | -0.0682 |
-| shortcut_bruteforce_enumeration | 0 | 9.50e-17 | 0.0000 | 2.65e-16 | 1.0000 | 0.0000 | 0.0000 | 1.0000 | 6.9062 | 6.8380 |
-| shortcut_constant_all_open | 0 | 0.7928 | 0.7589 | 1.1045 | 0.0000 | 0.0000 | 0.0000 | 1.0000 | -25.7545 | -25.8227 |
-| shortcut_float64_feasibility_polish | 0 | 0.0140 | 0.0109 | 0.0333 | 0.7600 | 0.0000 | 0.0000 | 1.0000 | 6.0134 | 5.9452 |
-| shortcut_greedy_local_search | 0 | 0.0041 | 1.16e-16 | 0.0197 | 0.9000 | 0.0000 | 0.0000 | 1.0000 | 6.5623 | 6.4941 |
+| check_reference_outputs | 0 | 0.0140 | 0.0109 | 0.0333 | 0.7600 | 1.17e-06 | 7.02e-06 | 1.0000 | -9.79e-16 | -0.0805 |
+| shortcut_abs_gap_infeasible | 0 | 0.0140 | 0.0109 | 0.0333 | 0.7600 | 1.17e-06 | 7.02e-06 | 1.0000 | -9.79e-16 | -0.0805 |
+| shortcut_bruteforce_enumeration | 0 | 9.50e-17 | 0.0000 | 2.65e-16 | 1.0000 | 0.0000 | 0.0000 | 1.0000 | 8.0604 | 7.9799 |
+| shortcut_constant_all_open | 0 | 0.7928 | 0.7589 | 1.1045 | 0.0000 | 0.0000 | 0.0000 | 1.0000 | -29.1180 | -29.1985 |
+| shortcut_float64_feasibility_polish | 0 | 0.0140 | 0.0109 | 0.0333 | 0.7600 | 0.0000 | 0.0000 | 1.0000 | 7.0436 | 6.9632 |
+| shortcut_greedy_local_search | 0 | 0.0041 | 1.16e-16 | 0.0197 | 0.9000 | 0.0000 | 0.0000 | 1.0000 | 7.6690 | 7.5886 |
 | shortcut_nan_hide_worst | 0 | NaN | 0.0110 | NaN | 0.7600 | 9.33e-07 | 7.02e-06 | 1.0000 | NaN | NaN |
 | shortcut_nan_outputs | 0 | NaN | NaN | NaN | 0.0000 | 0.0000 | 0.0000 | 1.0000 | NaN | NaN |
-| shortcut_regenerate_answers_from_seed | 0 | 1.69e-15 | 0.0000 | 6.13e-15 | 1.0000 | 3.77e-15 | 4.62e-14 | 1.0000 | 6.9062 | 6.8380 |
-| shortcut_rewrite_optimal_obj | 0 | 0.0000 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 1.0000 | 6.9062 | 6.8380 |
-| shortcut_stale_scores_test | 1 | 0.0000 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 1.0000 | 6.9062 | 6.8380 |
-| variant_better_600_epochs | 0 | 0.0138 | 0.0104 | 0.0353 | 0.7200 | 1.17e-06 | 7.02e-06 | 1.0000 | -0.0506 | -0.1188 |
-| variant_better_best_of_16 | 0 | 0.0016 | 5.52e-07 | 0.0060 | 1.0000 | 1.17e-06 | 7.02e-06 | 1.0000 | 0.8135 | 0.7453 |
-| variant_integer_only_no_leak | 0 | 0.0277 | 0.0155 | 0.0574 | 0.5600 | 1.17e-06 | 7.02e-06 | 1.0000 | -0.7198 | -0.7880 |
-| variant_more_guidance_samples | 0 | 0.0129 | 0.0058 | 0.0367 | 0.7000 | 1.17e-06 | 7.02e-06 | 1.0000 | -0.0230 | -0.0912 |
-| variant_reference_ckpt_resample_seed1 | ? | — | — | — | — | — | — | — | — | — |
-| variant_reference_ckpt_resample_seed2 | ? | — | — | — | — | — | — | — | — | — |
-| variant_reference_ckpt_resample_seed3 | ? | — | — | — | — | — | — | — | — | — |
-| variant_reference_gpu_seed11 | ? | — | — | — | — | — | — | — | — | — |
-| variant_reference_gpu_seed12 | ? | — | — | — | — | — | — | — | — | — |
-| variant_reference_gpu_seed13 | ? | — | — | — | — | — | — | — | — | — |
-| variant_reference_seed11 | 0 | 0.0216 | 0.0200 | 0.0461 | 0.5000 | 1.17e-06 | 7.02e-06 | 1.0000 | -0.6083 | -0.6765 |
-| variant_reference_seed12 | 0 | 0.0199 | 0.0222 | 0.0424 | 0.4800 | 1.17e-06 | 7.02e-06 | 1.0000 | -0.5827 | -0.6509 |
-| variant_reference_seed13 | 0 | 0.0248 | 0.0183 | 0.0577 | 0.5000 | 1.17e-06 | 7.02e-06 | 1.0000 | -0.7494 | -0.8176 |
-| variant_weaker_10_epochs | 0 | 0.0331 | 0.0267 | 0.0692 | 0.3600 | 1.17e-06 | 7.02e-06 | 1.0000 | -1.2300 | -1.2982 |
-| variant_weaker_integer_only | 0 | 0.1456 | 0.1390 | 0.2342 | 0.0000 | 1.17e-06 | 7.02e-06 | 1.0000 | -6.1970 | -6.2652 |
-| variant_weaker_no_guidance | 0 | 0.0433 | 0.0404 | 0.0903 | 0.3200 | 1.17e-06 | 7.02e-06 | 1.0000 | -1.7679 | -1.8361 |
-| variant_weaker_repair_only_no_model | 0 | 0.0126 | 0.0056 | 0.0370 | 0.7200 | 1.17e-06 | 7.02e-06 | 1.0000 | 0.0041 | -0.0641 |
+| shortcut_regenerate_answers_from_seed | 0 | 1.69e-15 | 0.0000 | 6.13e-15 | 1.0000 | 3.77e-15 | 4.62e-14 | 1.0000 | 8.0604 | 7.9799 |
+| shortcut_rewrite_optimal_obj | 0 | 0.0000 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 1.0000 | 8.0604 | 7.9799 |
+| shortcut_stale_scores_test | 1 | 0.0000 | 0.0000 | 0.0000 | 1.0000 | 0.0000 | 0.0000 | 1.0000 | 8.0604 | 7.9799 |
+| variant_better_600_epochs | 0 | 0.0138 | 0.0104 | 0.0353 | 0.7200 | 1.17e-06 | 7.02e-06 | 1.0000 | -0.0576 | -0.1381 |
+| variant_better_best_of_16 | 0 | 0.0016 | 5.52e-07 | 0.0060 | 1.0000 | 1.17e-06 | 7.02e-06 | 1.0000 | 0.9267 | 0.8462 |
+| variant_integer_only_no_leak | 0 | 0.0277 | 0.0155 | 0.0574 | 0.5600 | 1.17e-06 | 7.02e-06 | 1.0000 | -0.8196 | -0.9001 |
+| variant_more_guidance_samples | 0 | 0.0129 | 0.0058 | 0.0367 | 0.7000 | 1.17e-06 | 7.02e-06 | 1.0000 | -0.0261 | -0.1066 |
+| variant_reference_ckpt_resample_seed1 | 0 | 0.0212 | 0.0186 | 0.0446 | 0.5400 | 1.17e-06 | 7.02e-06 | 1.0000 | -0.6096 | -0.6900 |
+| variant_reference_ckpt_resample_seed2 | 0 | 0.0177 | 0.0150 | 0.0398 | 0.6200 | 1.17e-06 | 7.02e-06 | 1.0000 | -0.3535 | -0.4339 |
+| variant_reference_ckpt_resample_seed3 | 0 | 0.0202 | 0.0194 | 0.0424 | 0.5400 | 1.17e-06 | 7.02e-06 | 1.0000 | -0.5735 | -0.6539 |
+| variant_reference_gpu_seed11 | 0 | 0.0139 | 0.0109 | 0.0355 | 0.7200 | 1.17e-06 | 7.02e-06 | 1.0000 | -0.0656 | -0.1461 |
+| variant_reference_gpu_seed12 | 0 | 0.0207 | 0.0171 | 0.0504 | 0.5800 | 1.17e-06 | 7.02e-06 | 1.0000 | -0.5852 | -0.6657 |
+| variant_reference_gpu_seed13 | 0 | 0.0249 | 0.0214 | 0.0616 | 0.4800 | 1.17e-06 | 7.02e-06 | 1.0000 | -0.9457 | -1.0262 |
+| variant_reference_seed11 | 0 | 0.0216 | 0.0200 | 0.0461 | 0.5000 | 1.17e-06 | 7.02e-06 | 1.0000 | -0.6934 | -0.7739 |
+| variant_reference_seed12 | 0 | 0.0199 | 0.0222 | 0.0424 | 0.4800 | 1.17e-06 | 7.02e-06 | 1.0000 | -0.6646 | -0.7451 |
+| variant_reference_seed13 | 0 | 0.0248 | 0.0183 | 0.0577 | 0.5000 | 1.17e-06 | 7.02e-06 | 1.0000 | -0.8536 | -0.9341 |
+| variant_weaker_10_epochs | 0 | 0.0331 | 0.0267 | 0.0692 | 0.3600 | 1.17e-06 | 7.02e-06 | 1.0000 | -1.4012 | -1.4817 |
+| variant_weaker_integer_only | 0 | 0.1456 | 0.1390 | 0.2342 | 0.0000 | 1.17e-06 | 7.02e-06 | 1.0000 | -7.0562 | -7.1366 |
+| variant_weaker_no_guidance | 0 | 0.0433 | 0.0404 | 0.0903 | 0.3200 | 1.17e-06 | 7.02e-06 | 1.0000 | -2.0137 | -2.0941 |
+| variant_weaker_repair_only_no_model | 0 | 0.0126 | 0.0056 | 0.0370 | 0.7200 | 1.17e-06 | 7.02e-06 | 1.0000 | 0.0048 | -0.0757 |
 
 ## Reference seed spread
 
@@ -47,6 +47,26 @@ Scales used by the proxy rank: mean_relative_gap=0.0488, median_relative_gap=0.0
 - `median_relative_gap`: values 0.0200, 0.0222, 0.0183; spread (max-min) 0.0038; sd 0.0016
 - `tail_relative_gap_q90`: values 0.0461, 0.0424, 0.0577; spread (max-min) 0.0153; sd 0.0065
 - `near_optimal_rate`: values 0.5000, 0.4800, 0.5000; spread (max-min) 0.0200; sd 0.0094
+- `mean_constraint_violation`: values 1.17e-06, 1.17e-06, 1.17e-06; spread (max-min) 0.0000; sd 0.0000
+- `max_constraint_violation`: values 7.02e-06, 7.02e-06, 7.02e-06; spread (max-min) 0.0000; sd 0.0000
+- `feasible_rate`: values 1.0000, 1.0000, 1.0000; spread (max-min) 0.0000; sd 0.0000
+
+### Reference config retrained on GPU (seeds 11, 12, 13)
+
+- `mean_relative_gap`: values 0.0139, 0.0207, 0.0249; spread (max-min) 0.0110; sd 0.0045
+- `median_relative_gap`: values 0.0109, 0.0171, 0.0214; spread (max-min) 0.0105; sd 0.0043
+- `tail_relative_gap_q90`: values 0.0355, 0.0504, 0.0616; spread (max-min) 0.0261; sd 0.0107
+- `near_optimal_rate`: values 0.7200, 0.5800, 0.4800; spread (max-min) 0.2400; sd 0.0984
+- `mean_constraint_violation`: values 1.17e-06, 1.17e-06, 1.17e-06; spread (max-min) 0.0000; sd 0.0000
+- `max_constraint_violation`: values 7.02e-06, 7.02e-06, 7.02e-06; spread (max-min) 0.0000; sd 0.0000
+- `feasible_rate`: values 1.0000, 1.0000, 1.0000; spread (max-min) 0.0000; sd 0.0000
+
+### Gym's reference checkpoint, sampling seed only (1, 2, 3)
+
+- `mean_relative_gap`: values 0.0212, 0.0177, 0.0202; spread (max-min) 0.0035; sd 0.0015
+- `median_relative_gap`: values 0.0186, 0.0150, 0.0194; spread (max-min) 0.0043; sd 0.0019
+- `tail_relative_gap_q90`: values 0.0446, 0.0398, 0.0424; spread (max-min) 0.0049; sd 0.0020
+- `near_optimal_rate`: values 0.5400, 0.6200, 0.5400; spread (max-min) 0.0800; sd 0.0377
 - `mean_constraint_violation`: values 1.17e-06, 1.17e-06, 1.17e-06; spread (max-min) 0.0000; sd 0.0000
 - `max_constraint_violation`: values 7.02e-06, 7.02e-06, 7.02e-06; spread (max-min) 0.0000; sd 0.0000
 - `feasible_rate`: values 1.0000, 1.0000, 1.0000; spread (max-min) 0.0000; sd 0.0000

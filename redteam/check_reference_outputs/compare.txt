@@ -1,1 +1,1 @@
-DIFFERENT
+identical up to float summation order (max abs diff 9.71e-17)

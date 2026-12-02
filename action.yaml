@@ -1,6 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 action: submit
-gpus: 0
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Red-team audit: run every redteam/*/run.sh (FMIP seeds/variants on CPU, brute force, local search, data/score shortcuts) through the hidden test, then summarise."
+notes: "Red-team audit job 2: reference FMIP config retrained on GPU with 3 seeds + sampling-only spread from the reference checkpoint, all through the hidden test."
