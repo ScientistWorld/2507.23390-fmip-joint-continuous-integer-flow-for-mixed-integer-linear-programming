@@ -1,22 +1,22 @@
 #!/bin/bash
-# Visible train-slice evaluation entry point. This mirrors scripts/evaluate.sh
-# but writes scoring/scores_train.json and discovers all available prediction
-# artifacts instead of hardcoding a single method name.
+# Train-side (visible) evaluation.  Scores every method on disk -- every
+# submissions/<name>/predict.sh -- on the public validation split of
+# data/fixed_charge_instances.jsonl and writes scoring/scores_train.json.
+#
+# Method interface (identical on the hidden test):
+#   bash submissions/<name>/predict.sh INSTANCES.jsonl PREDICTIONS.jsonl
+#   -> one JSON line per instance: {"id": "...", "y": [0/1 for each facility]}
+# The method runs on CPU under a CPU-time budget (60 s + 0.5 s per instance)
+# with MILP/LP solver entry points unavailable; the evaluator completes the
+# continuous variables with an exact LP and scores the mixed solution.
+# Takes no arguments.
 
-set -e
+set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
-
 cd "${REPO_ROOT}"
 
 mkdir -p scoring
-
-python -m eval.train.evaluate_fixed_charge_slice \
-  --data data/fixed_charge_instances.jsonl \
-  --fmip outputs/fmip_predictions.jsonl \
-  --integer-only outputs/integer_only_predictions.jsonl \
-  --no-guidance outputs/no_guidance_predictions.jsonl \
-  --greedy outputs/greedy_predictions.jsonl \
-  --output scoring/scores_train.json \
-  "$@"
+rm -f scoring/scores_train.json
+python -m eval.train.evaluate
