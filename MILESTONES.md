@@ -4,6 +4,22 @@
 
 ## Progress Log
 
+### [2026-12-02] - core_claim_plus (hardening, iteration 11)
+- Rebuilt the gym after REDTEAM.md (see HARDENING.md):
+  - Benchmark: a multi-commodity fixed-charge MILP (60 facilities, 8 commodities). Brute force and model-free decoders no longer work.
+  - Hidden test: 200 held-out instances whose seed and optima exist only in `eval/test/`. It runs every `submissions/*/predict.sh` under a CPU budget with solvers blocked, and scores the integer assignment by an exact LP completion. Failures score worst.
+- Restored the paper's Tri-GCN backbone, joint flow and Eq. 6/7 guidance. Removed the hand-written decoder. Fixed the integer-only leak. Implemented the paper's SL baseline. Added the Table 4 ablations.
+- Hidden test results:
+
+  | entry | mean gap |
+  |---|---|
+  | FMIP | 0.0273 |
+  | integer-only | 0.0447 (z = 7.6) |
+  | SL | 0.452 |
+  | greedy | 0.203 |
+
+  Better variants reach 0.013–0.016. The guidance gain is not reproduced: no guidance gives 0.0248, not significant.
+
 ### [2026-06-11 06:20] - core_claim_plus
 - Completed final verification of folder structure, method/problem separation, scoring, reusable evaluators, and train/test split artifacts.
 - Removed generated trajectory/job/example artifacts from version control.

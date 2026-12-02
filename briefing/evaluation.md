@@ -53,4 +53,4 @@ The evaluator computes every number itself from `y` and the instance data; nothi
 
 - A hand-written greedy rule (`baseline/`) scores about 0.20.
 - A one-shot supervised GNN scores about 0.45.
-- The reference learned generator, and the best result reached so far, are given in `scoring/TARGETS.md`.
+- The reference learned generator's numbers are given in `scoring/TARGETS.md`.

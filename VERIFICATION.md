@@ -1,3 +1,5 @@
+> **Superseded.** This file describes the pre-hardening gym (iteration ≤ 10). See HARDENING.md for the current benchmark, harness and results.
+
 # Verification Report
 
 ## Initial Assessment

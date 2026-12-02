@@ -19,7 +19,7 @@ cd "${REPO_ROOT}"
 mkdir -p data/downloads
 OUTPUT="data/fixed_charge_instances.jsonl"
 if [[ -s "${OUTPUT}" ]] && head -c 200 "${OUTPUT}" | grep -q '"params"'; then
-  echo "[download] ${OUTPUT} present"
+  echo "[download] ${OUTPUT} exists; skipping regeneration"
 else
   python -m data.fixed_charge_milp --output "${OUTPUT}" \
     --n-train "${FC_N_TRAIN:-800}" --n-valid "${FC_N_VALID:-200}" --workers "${FC_WORKERS:-4}"

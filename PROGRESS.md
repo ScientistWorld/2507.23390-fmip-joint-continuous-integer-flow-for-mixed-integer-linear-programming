@@ -1,5 +1,32 @@
 # Progress
 
+**Iteration 11 (hardening) replaced the benchmark, test harness and reproduction. HARDENING.md is the current state; the sections below this note describe the pre-hardening gym (16-facility single-demand problem) and are kept for history.**
+
+## Current state (iteration 11)
+- **Data.** `data/fixed_charge_instances.jsonl`: 800 train instances (HiGHS-optimal labels) and 200 validation instances (best-known objectives) of a 60-facility, 8-commodity fixed-charge MILP.
+- **Hidden test.** `eval/test/`: 200 instances with proven optima, built by `eval/test/build_test_set.py` from a seed that exists only there.
+- **Method interface.** `submissions/<name>/predict.sh IN OUT` → `{"id", "y"}`. Both evaluators run every submission on disk under a CPU budget (60 s + 1.5 s/instance), with MILP/LP solvers blocked, and score via an exact LP completion.
+- **Method** (`method/fmip_repro/`):
+  - Tri-GCN backbone (12 layers, hidden 64).
+  - Joint flow trained for 150 epochs.
+  - Paper guidance with γ/ρ/ψ selected on validation.
+  - Table 4 ablations.
+  - Integer-only flow; SL baseline.
+- **Results** (hidden test, mean relative gap):
+
+  | entry | mean gap |
+  |---|---|
+  | FMIP | 0.0273 |
+  | no guidance | 0.0248 |
+  | integer-only | 0.0447 |
+  | SL | 0.452 |
+  | greedy | 0.203 |
+
+  Best-of-K variants reach 0.013–0.016.
+- **Audit.** `redteam/hardening/` holds the variants and shortcuts, and `results/summary.md` the final audit.
+
+# Progress
+
 ## What Works
 
 - Paper analysis is complete for the core FMIP method.
