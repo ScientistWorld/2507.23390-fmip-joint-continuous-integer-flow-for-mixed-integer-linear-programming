@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Hardening follow-up (inference only): select guidance gamma/rho/psi on validation per joint checkpoint, adaptive balancing variant, reference train/test evaluation incl. Table-4 guidance ablations, audit of variants and shortcuts through the hidden test."
+notes: "Final hardening job (inference only): paper-faithful continuous guidance (state gradient through the model), validation selection of gamma/rho/psi per checkpoint, adaptive balancing, reference train/test evaluation, audit of variants and shortcuts."

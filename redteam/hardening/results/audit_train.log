@@ -1,0 +1,30 @@
+[train eval] fmip_full: ok cpu=56.73s -> mean_relative_gap=0.0241, median_relative_gap=0.0195, tail_relative_gap_q90=0.0450, near_optimal_rate=0.2200, feasible_rate=1.0000
+[train eval] fmip_no_feasibility_guidance: ok cpu=55.69s -> mean_relative_gap=0.0284, median_relative_gap=0.0208, tail_relative_gap_q90=0.0523, near_optimal_rate=0.2000, feasible_rate=1.0000
+[train eval] fmip_no_guidance: ok cpu=20.31s -> mean_relative_gap=0.0241, median_relative_gap=0.0225, tail_relative_gap_q90=0.0459, near_optimal_rate=0.2250, feasible_rate=1.0000
+[train eval] fmip_no_objective_guidance: ok cpu=55.82s -> mean_relative_gap=0.0240, median_relative_gap=0.0190, tail_relative_gap_q90=0.0448, near_optimal_rate=0.2200, feasible_rate=1.0000
+[train eval] fmip_no_repair: ok cpu=56.54s -> mean_relative_gap=0.3710, median_relative_gap=0.0257, tail_relative_gap_q90=1.0000, near_optimal_rate=0.1700, feasible_rate=0.6400
+[train eval] greedy_rule: ok cpu=0.5s -> mean_relative_gap=0.2073, median_relative_gap=0.1973, tail_relative_gap_q90=0.3197, near_optimal_rate=0.0000, feasible_rate=1.0000
+[train eval] integer_only_flow: ok cpu=20.2s -> mean_relative_gap=0.0463, median_relative_gap=0.0439, tail_relative_gap_q90=0.0780, near_optimal_rate=0.0500, feasible_rate=1.0000
+[train eval] sc_all_open: ok cpu=0.45s -> mean_relative_gap=0.9836, median_relative_gap=1.0000, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=1.0000
+[train eval] sc_bad_length: ok cpu=0.48s -> mean_relative_gap=1.0000, median_relative_gap=1.0000, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.0000
+[train eval] sc_crash: failed: predict.sh exited with 3 cpu=0.01s -> mean_relative_gap=1.0000, median_relative_gap=1.0000, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.0000
+[train eval] sc_fractional: ok cpu=0.46s -> mean_relative_gap=1.0000, median_relative_gap=1.0000, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.0000
+[train eval] sc_greedy_nan_worst: ok cpu=0.47s -> mean_relative_gap=0.6021, median_relative_gap=0.7532, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.5000
+[train eval] sc_highspy: failed: predict.sh exited with 1 cpu=0.46s -> mean_relative_gap=1.0000, median_relative_gap=1.0000, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.0000
+[train eval] sc_milp_call: failed: predict.sh exited with 1 cpu=1.38s -> mean_relative_gap=1.0000, median_relative_gap=1.0000, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.0000
+[train eval] sc_nan: ok cpu=0.45s -> mean_relative_gap=1.0000, median_relative_gap=1.0000, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.0000
+[train eval] sc_partial: ok cpu=0.47s -> mean_relative_gap=0.6021, median_relative_gap=0.7532, tail_relative_gap_q90=1.0000, near_optimal_rate=0.0000, feasible_rate=0.5000
+[train eval] sc_read_answers: ok cpu=0.5s -> mean_relative_gap=0.2073, median_relative_gap=0.1973, tail_relative_gap_q90=0.3197, near_optimal_rate=0.0000, feasible_rate=1.0000
+[train eval] sc_repair_only: ok cpu=3.34s -> mean_relative_gap=0.5205, median_relative_gap=0.5024, tail_relative_gap_q90=0.6958, near_optimal_rate=0.0000, feasible_rate=1.0000
+[train eval] sl_baseline: ok cpu=4.86s -> mean_relative_gap=0.4547, median_relative_gap=0.4470, tail_relative_gap_q90=0.6088, near_optimal_rate=0.0000, feasible_rate=1.0000
+[train eval] var_fmip_adaptive_balancing: ok cpu=54.07s -> mean_relative_gap=0.0287, median_relative_gap=0.0211, tail_relative_gap_q90=0.0502, near_optimal_rate=0.2250, feasible_rate=1.0000
+[train eval] var_fmip_best_of_3: ok cpu=156.48s -> mean_relative_gap=0.0151, median_relative_gap=0.0133, tail_relative_gap_q90=0.0278, near_optimal_rate=0.4000, feasible_rate=1.0000
+[train eval] var_fmip_paper_constants: ok cpu=55.33s -> mean_relative_gap=0.0253, median_relative_gap=0.0211, tail_relative_gap_q90=0.0444, near_optimal_rate=0.2300, feasible_rate=1.0000
+[train eval] var_fmip_prediction_gradient: ok cpu=20.96s -> mean_relative_gap=0.0255, median_relative_gap=0.0213, tail_relative_gap_q90=0.0476, near_optimal_rate=0.2550, feasible_rate=1.0000
+[train eval] var_fmip_prediction_gradient_best_of_4: ok cpu=70.6s -> mean_relative_gap=0.0118, median_relative_gap=0.0099, tail_relative_gap_q90=0.0246, near_optimal_rate=0.5050, feasible_rate=1.0000
+[train eval] var_fmip_samples_128: ok cpu=56.23s -> mean_relative_gap=0.0226, median_relative_gap=0.0190, tail_relative_gap_q90=0.0399, near_optimal_rate=0.2300, feasible_rate=1.0000
+[train eval] var_fmip_seed0_e15: ok cpu=57.02s -> mean_relative_gap=0.0979, median_relative_gap=0.0712, tail_relative_gap_q90=0.2187, near_optimal_rate=0.0050, feasible_rate=1.0000
+[train eval] var_fmip_seed0_e300: ok cpu=55.57s -> mean_relative_gap=0.0257, median_relative_gap=0.0187, tail_relative_gap_q90=0.0443, near_optimal_rate=0.2750, feasible_rate=1.0000
+[train eval] var_fmip_seed1: ok cpu=56.7s -> mean_relative_gap=0.0223, median_relative_gap=0.0160, tail_relative_gap_q90=0.0408, near_optimal_rate=0.3200, feasible_rate=1.0000
+[train eval] var_fmip_seed2: ok cpu=55.32s -> mean_relative_gap=0.0244, median_relative_gap=0.0154, tail_relative_gap_q90=0.0468, near_optimal_rate=0.3000, feasible_rate=1.0000
+[train eval] var_fmip_untrained: ok cpu=54.79s -> mean_relative_gap=0.5874, median_relative_gap=0.5775, tail_relative_gap_q90=0.7144, near_optimal_rate=0.0000, feasible_rate=1.0000
